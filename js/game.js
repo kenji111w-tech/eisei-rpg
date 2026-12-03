@@ -736,6 +736,14 @@ class Game {
     const s = this.state;
     if (ev.id === 'firehouse' || ev.id === 'mentor') return this.roshi();
     if (ev.id === 'koshujo') return say([['講習所の係員', 'ここでは都道府県知事等が行う保安講習を開いています。'], ['講習所の係員', '製造所等で危険物の仕事をしている危険物取扱者は、決まった時期に受講してくださいね。受講しないと、免状の返納を命じられることがありますよ。']]);
+    if (ev.id === 'elevator') { // 本社ビルのエレベーター：解決した職場の次の階まで行ける
+      const F = this.world.floors || [], here = this.field.mapId;
+      const opts = F.map(f => { const ok = !f.need || s.cleared[f.need]; return { label: f.label + (f.map === here ? '（いまの階）' : ''), value: f.map, disabled: !ok || f.map === here, note: ok ? '' : 'まだ行けない' }; });
+      const v = await choose('エレベーター（行き先の階）', opts); if (!v) return;
+      const f = F.find(x => x.map === v); Sound.se && Sound.se('ok'); this.field.load(f.map, f.x, f.y); s.map = f.map; s.x = f.x; s.y = f.y; Sound.bgm(this.mapBgm());
+      const A = (this.world.maps[f.map] || {}).arrive; if (A && !s.flags['arr_' + f.map]) { s.flags['arr_' + f.map] = true; await say(this.lines(A)); } else await say(`${f.label.replace(/（.*）/, '')}に着いた。`);
+      return;
+    }
     if (ev.id === 'inn') {
       const v = await choose(this.story ? (ev.label || '休憩室') : '宿屋「旅人のやすらぎ」', [{ label: this.story ? '休む（無料）' : '泊まる（無料）', value: 'stay' }]);
       if (v) { this.healAll(); Sound.jingle('inn', this.mapBgm()); s.lastInn = { map: this.field.mapId, x: ev.x, y: ev.y + 1 }; await say('ぐっすり眠った。HPとMPが回復した！'); await this.letter(); }

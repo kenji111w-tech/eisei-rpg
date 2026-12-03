@@ -233,6 +233,9 @@ W = dict(
     },
     recipes={'keshi': dict(need=[['yakusou', 2]]), 'jouyaku': dict(need=[['yakusou', 2], ['mizu', 1]])},
 )
+# 地図を「本社ビルの階」と「工場の敷地」に作りかえる
+import eisei_layout
+W = eisei_layout.build(W)
 # def は Python の予約語なので def_ と書いて、ここで直す
 for m in W['base'].values(): m['def'] = m.pop('def_')
 json.dump(W, open(os.path.join(H, '..', 'data', 'world.json'), 'w'), ensure_ascii=False, indent=1)

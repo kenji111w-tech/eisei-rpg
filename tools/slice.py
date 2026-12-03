@@ -48,8 +48,8 @@ async def main():
             await pg.evaluate("(ts) => { const g=window.__game, s=g.state; ts.forEach(t=>['1','2','3','4','boss'].forEach(k=>s.cleared[t+'-'+k]=true)); s.flags.join_seiri=true; s.flags.hoan=true; s.members.seiri=JSON.parse(JSON.stringify(g.world.base.seiri)); s.party= ts.length>=17 ? ['hero','houki'] : ts.length>=13 ? ['hero','sokutei'] : ts.length>=9 ? ['hero','kanki'] : ts.length>=8 ? ['hero'] : ts.length>=5 ? ['hero','houki'] : ts.length>=4 ? ['hero'] : ['hero','seiri']; if (ts.length>=13) { s.flags.join_sokutei=true; s.members.sokutei=JSON.parse(JSON.stringify(g.world.base.sokutei)); } if (ts.length>=17) { s.flags.join_houki2=true; } if (ts.length>=9) { s.flags.join_kanki=true; s.members.kanki=JSON.parse(JSON.stringify(g.world.base.kanki)); } if (ts.length>=5) { s.flags.join_houki=true; s.members.houki=JSON.parse(JSON.stringify(g.world.base.houki)); } s.skills=['mitate','kakuho']; Object.assign(s.members.hero,{lv:12,mhp:80,hp:80,mmp:30,mp:30,atk:20,def:12}); Object.assign(s.members.seiri,{lv:12,mhp:70,hp:70,mmp:30,mp:30,atk:18,def:12}); }", towns)
             FLD = {'S2': 'yume2', 'S3': 'yume3', 'S4': 'yume4', 'K1': 'yume5', 'K2': 'yume6', 'K3': 'yume7', 'K4': 'yume8', 'E1': 'yume9', 'E2': 'yume10', 'E3': 'yume11', 'E4': 'yume12', 'Y1': 'yume13', 'Y2': 'yume14', 'Y3': 'yume15', 'Y4': 'yume16', 'Z1': 'yume17', 'Z2': 'yume18', 'Z3': 'yume19'}
             for T, fld in [(t, FLD[t]) for t in ONLY]:
-                for to in [fld, 't' + T]:
-                    await pg.evaluate("(to) => { const g=window.__game; window.__dd=false; g.field.busy=true; g.onEvent({type:'exit',to,tx:9,ty:14}).then(()=>{window.__dd=true; g.field.busy=false;}); }", to)
+                for to in ['t' + T]:
+                    await pg.evaluate("""(to) => { const g=window.__game; window.__dd=false; g.field.busy=true; const f=(g.world.floors||[]).find(f=>f.map===to), e=(g.world.maps.site.events||[]).find(e=>e.to===to), p=f||{x:e.tx,y:e.ty}; g.onEvent({type:'exit',to,tx:p.x,ty:p.y}).then(()=>{window.__dd=true; g.field.busy=false;}); }""", to)
                     await run(80, "window.__dd===true")
                 await pg.screenshot(path=f'/tmp/e_town_{T}.png')
                 await pg.evaluate("() => { const g=window.__game; window.__dd=false; g.field.busy=true; g.onEvent({type:'building',id:'office',x:8,y:3,label:'役所'}).then(()=>{window.__dd=true; g.field.busy=false;}); }")
@@ -67,9 +67,7 @@ async def main():
                 ok = await run(2500, "window.__dd===true"); print(T, 'boss', ok, await pg.evaluate("JSON.stringify([window.__game.state.map, !!window.__game.state.flags.cleared, !!window.__game.state.flags.endingSeen])"), await pg.evaluate("JSON.stringify(Object.keys(window.__game.state.cleared).length)"), await pg.evaluate("JSON.stringify(window.__game.state.party)"))
             print('noq', await pg.evaluate('window.__noq||[]')); print('\n'.join(errs) or 'no errors'); await b.close(); return
         # 草原→町
-        await pg.evaluate("() => { const g=window.__game; g.field.busy=true; g.onEvent({type:'exit',to:'yume1',tx:9,ty:16}).then(()=>{window.__d2=true; g.field.busy=false;}); }")
-        await run(50, "window.__d2===true")
-        await pg.evaluate("() => { const g=window.__game; g.field.busy=true; g.onEvent({type:'exit',to:'tS1',tx:8,ty:14}).then(()=>{window.__d3=true; g.field.busy=false;}); }")
+        await pg.evaluate("() => { const g=window.__game; g.field.busy=true; const f=g.world.floors.find(f=>f.map==='tS1'); g.onEvent({type:'exit',to:'tS1',tx:f.x,ty:f.y}).then(()=>{window.__d3=true; g.field.busy=false;}); }")
         await run(50, "window.__d3===true")
         await pg.screenshot(path='/tmp/e_town.png')
         # 保健センター（仲間）
@@ -95,8 +93,8 @@ async def main():
         await run(40); await pg.screenshot(path='/tmp/e_boss.png')
         ok = await run(2500, "window.__dd===true"); print('boss', ok, await pg.evaluate("JSON.stringify([window.__game.state.cleared, window.__game.state.flags])"))
         for T, fld in [('S2', 'yume2'), ('S3', 'yume3')]:
-            for to in [fld, 't' + T]:
-                await pg.evaluate("(to) => { const g=window.__game; window.__dd=false; g.field.busy=true; g.onEvent({type:'exit',to,tx:9,ty:14}).then(()=>{window.__dd=true; g.field.busy=false;}); }", to)
+            for to in ['t' + T]:
+                await pg.evaluate("""(to) => { const g=window.__game; window.__dd=false; g.field.busy=true; const f=(g.world.floors||[]).find(f=>f.map===to), e=(g.world.maps.site.events||[]).find(e=>e.to===to), p=f||{x:e.tx,y:e.ty}; g.onEvent({type:'exit',to,tx:p.x,ty:p.y}).then(()=>{window.__dd=true; g.field.busy=false;}); }""", to)
                 await run(80, "window.__dd===true")
             for k in ['1', '2', '3', '4']:
                 sid = T + '-' + k

@@ -49,7 +49,7 @@ export class Battle {
   unmount() { if (this.root) this.root.remove(); this.root = null; }
   drawScene() {
     const c = this.cv.getContext('2d'), W = this.cv.width, H = this.cv.height, e = this.e;
-    const F = this.g.field, bk = F && F.indoor ? F.indoor : this.g.story && F && (/^yume|^company/.test(F.mapId)) ? 'campus' : F && F.map && F.map.dungeon ? (this.g.field.map.theme === 'pass' ? 'grass' : 'fort') : this.g.field && /^field/.test(this.g.field.mapId) ? 'grass' : 'town';
+    const F = this.g.field, bk = F && F.indoor && F.indoor !== 'roof' ? (F.indoor === 'canteen' ? 'office' : F.indoor) : this.g.story && F && (/^yume|^site/.test(F.mapId) || F.indoor === 'roof') ? 'campus' : F && F.map && F.map.dungeon ? (this.g.field.map.theme === 'pass' ? 'grass' : 'fort') : this.g.field && /^field/.test(this.g.field.mapId) ? 'grass' : 'town';
     if (STYLE.dot) { if (!this._bg || this.t % 30 === 0) { this._bg = document.createElement('canvas'); this._bg.width = W; this._bg.height = H; drawBattleBgDot(this._bg.getContext('2d'), W, H, bk, this.t); } c.drawImage(this._bg, 0, 0); }
     else drawBattleBg(c, W, H, bk, this.t);
     if (e.hp > 0) {

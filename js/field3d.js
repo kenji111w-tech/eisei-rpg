@@ -26,10 +26,18 @@ function charTexture(look, dir, fr = 0) {
   if (STYLE.dot) { t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; } else t.anisotropy = 4;
   return t;
 }
+// 建物の名札：ぱっと見でわかるよう、短いキーワードだけを大きな文字で
+function shortLabel(t) {
+  const M = [[/エレベーター/, 'EV'], [/医務室/, '医務室'], [/総務部工場窓口/, '総務'], [/総務/, '総務'], [/休憩|仮眠/, '休憩'], [/食堂/, '食堂'], [/売店/, '売店'], [/予防課|消防署/, '消防署'], [/宿屋|宿/, '宿屋'], [/道具/, '道具屋'], [/講習/, '講習所'], [/敷地/, '出口'], [/役場|役所/, '役場']];
+  for (const [r, k] of M) if (r.test(t)) return k;
+  return String(t || '').replace(/[（(].*$/, '').slice(0, 4);
+}
 function labelTexture(text) {
-  const c = document.createElement('canvas'); c.width = 256; c.height = 72; const x = c.getContext('2d');
-  const fl = /消防署|予防課/.test(text); x.fillStyle = fl ? 'rgba(170,20,20,.92)' : 'rgba(10,10,30,.78)'; x.beginPath(); x.roundRect(4, 6, 248, 60, 14); x.fill(); x.strokeStyle = fl ? '#ffffff' : '#ffd76a'; x.lineWidth = 3; x.stroke();
-  x.fillStyle = '#fff'; x.font = 'bold 34px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 128, 38);
+  text = shortLabel(text);
+  const c = document.createElement('canvas'); c.width = 256; c.height = 96; const x = c.getContext('2d');
+  const fl = /消防署/.test(text); x.fillStyle = fl ? 'rgba(170,20,20,.95)' : 'rgba(10,10,30,.85)'; x.beginPath(); x.roundRect(4, 4, 248, 88, 18); x.fill(); x.strokeStyle = fl ? '#ffffff' : '#ffd76a'; x.lineWidth = 5; x.stroke();
+  let fs = 64; x.font = `900 ${fs}px sans-serif`; while (x.measureText(text).width > 228 && fs > 30) { fs -= 4; x.font = `900 ${fs}px sans-serif`; }
+  x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 128, 50);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 
@@ -86,7 +94,7 @@ export class Field3D {
     };
     const lists = { grass: [], road: [], stone: [], water: [], dark: [], floor: [] }, trees = [], walls = [], flowers = [], bridges = [];
     for (let j = -M; j < H + M; j++) for (let i = -M; i < W + M; i++) {
-      const inside = i >= 0 && j >= 0 && i < W && j < H; let c = inside ? this.map.tiles[j][i] : (this.map.dungeon ? '#' : this.map.encounter || mapId === 'village' ? 'T' : '#');
+      const inside = i >= 0 && j >= 0 && i < W && j < H; let c = inside ? this.map.tiles[j][i] : (this.map.dungeon || this.indoor ? '#' : this.map.encounter || mapId === 'village' ? 'T' : '#');
       if (c === ',') lists.floor.push([i, j]); else if (c === '.' || c === 'F' || c === 'T') lists.grass.push([i, j]); else if (c === '=' || c === 'S' || c === 'D') lists[town || this.map.dungeon ? 'stone' : 'road'].push([i, j]);
       else if (c === '~') lists.water.push([i, j]); else if (c === 'B') { lists.water.push([i, j]); bridges.push([i, j]); } else if (c === 'X') lists.dark.push([i, j]); else lists[town ? 'stone' : 'grass'].push([i, j]);
       if (c === 'T') trees.push([i, j]); if (c === '#') walls.push([i, j]); if (c === 'F' && !this.indoor) flowers.push([i, j]);
@@ -117,7 +125,7 @@ export class Field3D {
     // 焼け跡
     lists.dark.forEach(([i, j], k) => { const p = new THREE.Mesh(new THREE.BoxGeometry(.5, .25 + (k % 3) * .1, .15), new THREE.MeshLambertMaterial({ color: 0x1e1a16 })); p.position.set(i + (k % 2 - .5) * .3, .15, j); p.rotation.y = k; p.castShadow = true; scene.add(p); });
     // 看板（施設名）
-    (this.map.events || []).filter(e => e.type === 'building').forEach(e => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: labelTexture(e.label), depthTest: false })); s.scale.set(1.3, .37, 1); s.position.set(e.x, 2.15, e.y - .7); s.renderOrder = 10; scene.add(s); });
+    (this.map.events || []).filter(e => e.type === 'building' || (e.type === 'exit' && e.label)).forEach(e => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: labelTexture(e.short || e.label), depthTest: false })); s.scale.set(1.8, .68, 1); s.position.set(e.x, 2.3, e.y - .7); s.renderOrder = 10; scene.add(s); });
     // 宝箱・回復の泉・たいまつ
     this.chests = [];
     (this.map.events || []).forEach(e => {
@@ -140,7 +148,7 @@ export class Field3D {
         const post = new THREE.Mesh(new THREE.BoxGeometry(.12, 1.2, .12), wood); post.position.y = .6; g.add(post);
         const cv = document.createElement('canvas'); cv.width = 256; cv.height = 128; const c = cv.getContext('2d');
         c.fillStyle = '#e8c890'; c.fillRect(0, 0, 256, 128); c.strokeStyle = '#6a4020'; c.lineWidth = 10; c.strokeRect(5, 5, 246, 118);
-        c.fillStyle = '#3a2410'; c.font = 'bold 44px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(e.label || '看板', 128, 66);
+        { const t = String(e.label || '看板').replace(/[（(].*$/, '').slice(0, 5); let fs = 70; c.font = `900 ${fs}px sans-serif`; while (c.measureText(t).width > 230 && fs > 34) { fs -= 4; c.font = `900 ${fs}px sans-serif`; } c.fillStyle = '#3a2410'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, 128, 68); }
         const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
         const board = new THREE.Mesh(new THREE.BoxGeometry(1.6, .8, .08), [wood, wood, wood, wood, new THREE.MeshLambertMaterial({ map: tex }), wood]); board.position.y = 1.3; board.rotation.x = -.35; g.add(board);
         g.position.set(e.x, 0, e.y + .3); scene.add(g);
@@ -282,10 +290,11 @@ export class Field3D {
     g.rotation.x = -Math.PI / 2; g.position.set((W - 1) / 2, 0, (H - 1) / 2); g.receiveShadow = true; this.scene.add(g);
   }
   paintIndoor(x, W, H, M, S, R, px, py, cw, ch) { // 職場の床：オフィス＝タイルカーペットと木目の通路、工場＝コンクリートと緑の通路・黄色い線
-    const off = this.indoor === 'office';
+    const kind = this.indoor, off = kind === 'office' || kind === 'canteen'; // roof＝屋上（コンクリート、空の下）
     x.fillStyle = off ? '#7d8a9c' : '#9a9a94'; x.fillRect(0, 0, cw, ch);
     for (let j = -M; j < H + M; j++) for (let i = -M; i < W + M; i++) { const x0 = px(i) - S / 2, y0 = py(j) - S / 2;
-      if (off) { x.fillStyle = (i + j) % 2 ? '#7a8798' : '#84909f'; x.fillRect(x0 + 1, y0 + 1, S - 2, S - 2); for (let n = 0; n < 6; n++) { x.fillStyle = 'rgba(255,255,255,.05)'; x.fillRect(x0 + R() * S, y0 + R() * S, 2, 2); } }
+      if (kind === 'canteen') { x.fillStyle = (i + j) % 2 ? '#e8dcc4' : '#f2e8d4'; x.fillRect(x0 + 1, y0 + 1, S - 2, S - 2); }
+      else if (off) { x.fillStyle = (i + j) % 2 ? '#7a8798' : '#84909f'; x.fillRect(x0 + 1, y0 + 1, S - 2, S - 2); for (let n = 0; n < 6; n++) { x.fillStyle = 'rgba(255,255,255,.05)'; x.fillRect(x0 + R() * S, y0 + R() * S, 2, 2); } }
       else { x.fillStyle = `hsl(60,3%,${55 + R() * 8}%)`; x.fillRect(x0, y0, S, S); if (R() < .15) { x.fillStyle = 'rgba(60,55,45,.18)'; x.beginPath(); x.ellipse(x0 + R() * S, y0 + R() * S, 4 + R() * 8, 3 + R() * 5, R(), 0, 7); x.fill(); } x.strokeStyle = 'rgba(0,0,0,.12)'; x.lineWidth = 1; x.strokeRect(x0, y0, S, S); } }
     for (let j = -1; j <= H; j++) for (let i = -1; i <= W; i++) { const k = this.kindAt(i, j); const x0 = px(i) - S / 2, y0 = py(j) - S / 2;
       if (k === 'r') { if (off) { x.fillStyle = '#d9c4a0'; x.fillRect(x0, y0, S, S); x.strokeStyle = 'rgba(120,90,50,.35)'; x.lineWidth = 1; for (let b = 0; b < 4; b++) { x.beginPath(); x.moveTo(x0, y0 + b * S / 4); x.lineTo(x0 + S, y0 + b * S / 4); x.stroke(); x.beginPath(); const o = ((i * 3 + j + b) % 4) * S / 4; x.moveTo(x0 + o, y0 + b * S / 4); x.lineTo(x0 + o, y0 + (b + 1) * S / 4); x.stroke(); } }
@@ -295,7 +304,7 @@ export class Field3D {
     if (!off) { x.fillStyle = 'rgba(242,194,48,.85)'; for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) if (this.tile(i, j) === 'D') { for (let k = 0; k < 4; k++) { x.save(); x.beginPath(); x.rect(px(i) - S / 2, py(j) - S / 2, S, S); x.clip(); x.translate(px(i) - S / 2 + k * 12, py(j) - S / 2); x.rotate(.7); x.fillRect(0, -S, 5, S * 3); x.restore(); } } }
   }
   buildPlants(list) { // オフィス＝観葉植物の鉢、工場＝部品の棚
-    if (!list.length) return; const sc = this.scene, R = rnd(9), off = this.indoor === 'office';
+    if (!list.length) return; const sc = this.scene, R = rnd(9), off = this.indoor !== 'factory';
     const d = new THREE.Object3D(), col = new THREE.Color();
     if (off) {
       const pot = new THREE.InstancedMesh(new THREE.CylinderGeometry(.22, .17, .38, 12), new THREE.MeshLambertMaterial({ color: 0xf0ece4 }), list.length);
@@ -314,7 +323,7 @@ export class Field3D {
     }
   }
   buildRoomHD(i, j, w, h, cx, cz, bev) { // 職場の中の部屋（会議室・窓口など）：白い壁・ガラス窓・平らな天井
-    const sc = this.scene, off = this.indoor !== 'factory', wallH = 1.25, sv = bev && bev.id === 'office', inn = bev && bev.id === 'inn', shop = bev && bev.id === 'shop';
+    const sc = this.scene, off = this.indoor !== 'factory' && this.mapId !== 'site', wallH = this.mapId === 'site' ? 1.6 : 1.25, sv = bev && bev.id === 'office', inn = bev && bev.id === 'inn', shop = bev && bev.id === 'shop';
     const wc = off ? (sv ? 0xe8f4ec : 0xf4f2ee) : 0x8fa0b0;
     const body = new THREE.Mesh(new THREE.BoxGeometry(w - .1, wallH, h - .1), new THREE.MeshLambertMaterial({ color: wc })); body.position.set(cx, wallH / 2, cz); body.castShadow = body.receiveShadow = true; sc.add(body);
     const roof = new THREE.Mesh(new THREE.BoxGeometry(w + .05, .1, h + .05), new THREE.MeshLambertMaterial({ color: off ? 0xb8bcc4 : 0x6a747e })); roof.position.set(cx, wallH + .05, cz); roof.castShadow = true; sc.add(roof);
@@ -338,6 +347,7 @@ export class Field3D {
     const sc = this.scene, off = this.indoor === 'office', L = c => new THREE.MeshLambertMaterial({ color: c });
     const add = (g, m, x, y, z) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; sc.add(o); return o; };
     for (let b = 0; b < h; b++) for (let a = 0; a < w; a++) { const x = i + a, z = j + b;
+      if (this.indoor === 'canteen' || this.indoor === 'roof') { add(new THREE.BoxGeometry(.9, .06, .9), L(0xd8b888), x, .7, z); add(new THREE.CylinderGeometry(.05, .05, .7, 8), L(0x6a6a72), x, .35, z); add(new THREE.BoxGeometry(.3, .03, .22), L([0xe8485a, 0x3a7ad8, 0xf2c230][(a + b) % 3]), x - .15, .74, z + .1); add(new THREE.CylinderGeometry(.09, .07, .08, 12), L(0xffffff), x + .2, .77, z - .15); add(new THREE.BoxGeometry(.35, .05, .35), L(0xe8822a), x, .42, z + .55); continue; }
       if (off) { add(new THREE.BoxGeometry(.92, .06, .7), L(0xe8e2d6), x, .72, z); add(new THREE.BoxGeometry(.06, .7, .6), L(0x9a9ea6), x - .4, .36, z); add(new THREE.BoxGeometry(.06, .7, .6), L(0x9a9ea6), x + .4, .36, z);
         add(new THREE.BoxGeometry(.46, .3, .04), L(0x2a2e36), x, 1.0, z - .18); add(new THREE.BoxGeometry(.4, .24, .01), new THREE.MeshBasicMaterial({ color: [0x7ab8e8, 0x8ad0a0, 0xe8c87a][(a + b) % 3] }), x, 1.0, z - .155); add(new THREE.BoxGeometry(.06, .12, .06), L(0x2a2e36), x, .8, z - .2);
         add(new THREE.BoxGeometry(.3, .02, .12), L(0x3a3e46), x, .76, z + .05); add(new THREE.BoxGeometry(.4, .08, .4), L(0x3a5a9a), x, .45, z + .5); add(new THREE.BoxGeometry(.4, .4, .06), L(0x3a5a9a), x, .7, z + .7); }
@@ -443,9 +453,9 @@ export class Field3D {
       // 建物の種類（扉の前のイベント）で見た目を変える：消防署は赤い壁・灰色の屋根・赤色灯・白い車庫の扉
       const bev = house ? (this.map.events || []).find(e => e.type === 'building' && e.y === j + h && e.x >= i && e.x < i + w) : null;
       const fire = bev && (bev.id === 'office' || bev.id === 'firehouse');
-      if (house && this.hd && (this.indoor || this.map.modern || this.mapId === 'company')) { this.buildRoomHD(i, j, w, h, cx, cz, bev); continue; }
+      if (house && this.hd && (this.indoor || this.map.modern || this.mapId === 'company' || this.mapId === 'site')) { this.buildRoomHD(i, j, w, h, cx, cz, bev); continue; }
       if (!house && this.hd && this.indoor) { this.buildDesks(i, j, w, h, cx, cz); continue; }
-      if (!house && this.hd && /^yume|^company/.test(this.mapId)) { this.buildBenches(i, j, w, h); continue; }
+      if (!house && this.hd && (/^yume|^site/.test(this.mapId) || this.indoor === 'roof')) { this.buildBenches(i, j, w, h); continue; }
       if (house && this.hd) { this.buildHouseHD(i, j, w, h, cx, cz, bev, fire); continue; }
       const body = new THREE.Mesh(new THREE.BoxGeometry(w - .1, house ? 1.3 : 1.1, h - .1), new THREE.MeshLambertMaterial({ color: fire ? 0xc8322a : house ? 0xf0e2c4 : 0x9a7048 }));
       body.position.set(cx, house ? .65 : .55, cz); body.castShadow = body.receiveShadow = true; this.scene.add(body);
@@ -506,7 +516,7 @@ export class Field3D {
   applyNight() {
     const night = this.hooks.isNight && this.hooks.isNight(); this.night = night;
     if (this.map.dungeon && this.map.theme !== 'pass') { this.hemi.intensity = .8; this.sun.intensity = 1.3; this.sun.color.set(0xd8d0ff); this.scene.background.set(0x14121a); this.scene.fog.color.set(0x14121a); this.scene.fog.near = 20; this.scene.fog.far = 38; return; }
-    if (this.indoor) { const off = this.indoor === 'office'; this.hemi.color.set(0xffffff); this.hemi.groundColor.set(off ? 0x8a8a8a : 0x707070); this.hemi.intensity = 1.35; this.sun.intensity = 1.6; this.sun.color.set(off ? 0xfff6ea : 0xf0f4ff); const bg = off ? 0xdcd8d0 : 0x5a6068; this.scene.background.set(bg); this.scene.fog.color.set(bg); this.scene.fog.near = 22; this.scene.fog.far = 50; (this.windows || []).forEach(w => w.material.emissive.set(0x000000)); return; }
+    if (this.indoor && this.indoor !== 'roof') { const off = this.indoor !== 'factory'; this.hemi.color.set(0xffffff); this.hemi.groundColor.set(off ? 0x8a8a8a : 0x707070); this.hemi.intensity = 1.35; this.sun.intensity = 1.6; this.sun.color.set(off ? 0xfff6ea : 0xf0f4ff); const bg = off ? 0xdcd8d0 : 0x5a6068; this.scene.background.set(bg); this.scene.fog.color.set(bg); this.scene.fog.near = 22; this.scene.fog.far = 50; (this.windows || []).forEach(w => w.material.emissive.set(0x000000)); return; }
     this.hemi.intensity = night ? .35 : 1.1; this.sun.intensity = night ? .25 : 2.2; this.sun.color.set(night ? 0x8aa0ff : 0xfff2d8);
     this.scene.background.set(night ? 0x0c1430 : 0x9ccfff); this.scene.fog.color.set(night ? 0x0c1430 : 0x9ccfff);
     if (this.hd && !night) { // 昼：少し暖かい光と、遠くがかすむ空気
@@ -548,7 +558,7 @@ export class Field3D {
     const ev = this.eventAt(this.x, this.y);
     if (ev && (ev.type !== 'stage' || this.hooks.stageVisible(ev.id))) { this.held = null; this.vec = null; this.busy = true; await this.hooks.onEvent(ev); this.busy = false; return; }
     if (this.map.encounter && !noEnc) {
-      const c = this.tile(this.x, this.y); const rate = c === '.' ? 1 / 12 : c === ',' ? 1 / 10 : c === '=' ? 1 / 40 : 0;
+      const c = this.tile(this.x, this.y); const rate = this.map.encTiles && !this.map.encTiles.includes(c) ? 0 : c === '.' ? 1 / 12 : c === ',' ? 1 / 10 : c === '=' ? 1 / 40 : 0; // 職場では床（.）だけで出る
       if (Math.random() < rate) { this.held = null; this.vec = null; this.busy = true; await this.hooks.onEncounter(); this.busy = false; return; }
     }
     if (this.held && !this.busy) this.step(this.held); // 押している間は止まらずに歩き続ける

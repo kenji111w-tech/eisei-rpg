@@ -7,7 +7,7 @@ async def main():
         errs=[]
         pg.on('console', lambda m: errs.append(m.type+': '+m.text) if m.type in ('error','warning') else None)
         pg.on('pageerror', lambda e: errs.append('PAGEERR '+str(e)))
-        await pg.goto('http://localhost:8765/index.html'); await pg.wait_for_timeout(1500)
+        await pg.goto('http://localhost:8766/index.html'); await pg.wait_for_timeout(1500)
         await pg.screenshot(path='/tmp/s1.png')
         print('\n'.join(errs) or 'no errors')
         await b.close()

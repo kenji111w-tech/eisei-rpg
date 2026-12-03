@@ -1,13 +1,13 @@
 // 本体：データ読込、タイトル、物語、施設、メニュー、セーブ（届出）
 import { $, el, store, studyDay, isStandalone, isNative, restoreNativeStore, fmtMin, pick, APP_VERSION } from './util.js';
 import { setupNative, hideSplash, shareBackupFile } from './native.js';
-import { initUI, say, choose, prompt, toast, ask, hl } from './ui.js';
+import { initUI, say, choose, prompt, toast, ask, hl, silhouetteRound } from './ui.js';
 import { Learn } from './learn.js';
 import { Sound } from './sound.js';
 import { makeTitle, TITLE_STYLES } from './titlescreen.js';
 import { Field } from './field.js';
-import { Field3D, dir8 } from './field3d.js';
-import { loadAssets, ART_ALIAS } from './art.js';
+import { Field3D, dir8, Gfx } from './field3d.js';
+import { loadAssets, ART_ALIAS, drawEnemySoft, drawEnemySilhouette, enemyKeywords } from './art.js';
 import { Battle } from './battle.js';
 import { FORMS, examPool, buildExam, runExam, showResult, nextMockSet, buildRetry, applyConfig, mockQuestions } from './exam.js';
 
@@ -34,7 +34,7 @@ class Game {
     let use3d = true; try { const c = document.createElement('canvas'); use3d = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { use3d = false; }
     const FieldClass = use3d ? Field3D : Field;
     this.field = new FieldClass($('#field'), w, {
-      onEvent: ev => this.onEvent(ev), onEncounter: () => this.encounter(), onTalk: n => this.talk(n),
+      onEvent: ev => this.onEvent(ev), onEncounter: () => this.encounter(), onTalk: n => this.talk(n), news: (k, d, m) => this.news(k, d, m),
       stageVisible: id => this.stageVisible(id), stageCleared: id => !!(this.state && this.state.cleared[id]),
       isNight: () => this.state && this.state.flags.night,
       chestOpen: id => !!(this.state && (this.state.chests || {})[id]),
@@ -55,9 +55,9 @@ class Game {
     return { v: 1, name, map: st.map, x: st.x, y: st.y, party: ['hero'], members: m, skills: [], items: { yakusou: 3, mizu: 1 }, gold: 20, exp: 0,
       flags: { night: !!st.night }, cleared: {}, zukan: {}, lastInn: st.inn, combo: { n: 0, topics: [] }, savedAt: null };
   }
-  save() { // 役場の「届出」
+  save() { // 消防署の窓口への「届出」
     const s = this.state; s.map = this.field.mapId; s.x = this.field.x; s.y = this.field.y; s.savedAt = new Date().toISOString();
-    store.set('game', s); Learn.save();
+    store.set('game', s); Learn.save(); this.dirty = false;
   }
   gainExp(n) {
     const msgs = []; this.state.exp += n;
@@ -150,7 +150,7 @@ class Game {
     lines.push(`ロードマップ（目安${this.story ? this.story.roadmap.reduce((a, x) => a + x[1], 0) : 70}時間）：` + this.roadmapLines().slice(0, 2).join('、'));
     lines.push(st.due ? `復習の時期が来た知識が${st.due}こあります。草原に「復活した魔物」として現れます。` : '今日の復習はありません。');
     const lb = Learn.d.lastBackup; const days = lb ? Math.floor((Date.now() - new Date(lb)) / 86400e3) : null;
-    if (st.answers > 0 && (days == null || days >= 14)) lines.push('しばらくバックアップをしていません。役場の「バックアップ」から書き出しておくと安心です。');
+    if (st.answers > 0 && (days == null || days >= 14)) lines.push('しばらくバックアップをしていません。消防署の窓口の「バックアップ」から書き出しておくと安心です。');
     await say(lines);
   }
 
@@ -211,9 +211,10 @@ class Game {
         ['ショウボウ老師', 'うむ、見事じゃ。知恵で大技を止める――それがこの世界の戦い方じゃ。'],
         ['ショウボウ老師', 'やくそうを3つ持っていけ。北の草原を抜けた先に、法令の国の「定義の町」がある。'],
         ['ショウボウ老師', 'それから、旅の記録のつけ方を教えておこう。大事なことじゃ。'],
-        ['ショウボウ老師', '旅の記録（セーブ）は、村や町の「役場」で「届出」をすると残る。この村なら、右上の建物が役場じゃ。'],
-        ['ショウボウ老師', '役場の人に話しかけて「届出（旅の記録をつける）」を選ぶ。それだけじゃ。届出をしないまま旅をやめると、その前の届出から続きになるぞ。'],
-        ['ショウボウ老師', 'ダンジョンの中には役場がない。入る前に必ず届出をしておくのじゃ。'],
+        ['ショウボウ老師', '旅の記録（セーブ）は、村や町の「消防署」の窓口で「届出」をすると残る。この村なら、右上の建物が消防署の予防課じゃ。'],
+        ['ショウボウ老師', '現実でも、危険物の届出は《市町村長等》にあてて出し、ふだんの窓口は《消防本部や消防署の予防課》じゃ。受け付けると、受付印を押した控えを返してくれる。'],
+        ['ショウボウ老師', '窓口で「届出（旅の記録をつける）」を選ぶ。それだけじゃ。届出をしないまま旅をやめると、その前の届出から続きになるぞ。'],
+        ['ショウボウ老師', 'ダンジョンの中には消防署がない。入る前に必ず届出をしておくのじゃ。'],
         ['ショウボウ老師', 'ただし、問題を解いた「学びの記録」は、解くたびに自動で残る。届出を忘れても、覚えたことは消えん。安心せい。'],
         `${n}はやくそうを3つ受け取った。`,
       ]);
@@ -299,9 +300,9 @@ class Game {
   async hoanJoin() {
     const n = this.state.name;
     await say([
-      ['ホアン', 'ようこそ、定義の町の役場へ。……と言いたいところですが、見てのとおりです。'],
+      ['ホアン', 'ようこそ、定義の町の消防署へ。……と言いたいところですが、見てのとおりです。'],
       ['ホアン', '町じゅうの樽のラベルが入れ替えられ、量り屋はごまかし、空き地には勝手に油が積まれている。'],
-      ['ホアン', '書記官の私が「決まりを守ってください」と言っても、だれも聞きやしない。ルールなんて、もう……。'],
+      ['ホアン', '予防課の係員の私が「決まりを守ってください」と言っても、だれも聞きやしない。ルールなんて、もう……。'],
       [n, '（老師に言われて、危険物取扱者を目指していることを話した）'],
       ['ホアン', '……危険物取扱者を？ なら、まずは「危険物とは何か」から。私が教えましょう。いっしょに町を回ってください。'],
       'ホアンが仲間に加わった！',
@@ -311,7 +312,7 @@ class Game {
   async ending() {
     const n = this.state.name;
     await say([
-      'カリチョゾウ・オーガは、積み上げた樽を置いて逃げていった。',
+      'トオカ・オーガは、積み上げた樽を置いて逃げていった。',
       ['ホアン', '……指定数量、倍数、仮貯蔵は承認を受けて10日以内。こうして一つずつ当てはめれば、ちゃんと止められるんですね。'],
       ['ホアン', '昔、この町の倉庫で大きな火事があったそうです。ルールは、そういう事故のあとに作られてきた。守る意味が、少しわかった気がします。'],
       ['ホアン', `${n}さん。次は「許可の町」です。製造所等をつくる手続きを学びましょう。`],
@@ -334,11 +335,11 @@ class Game {
   async ending3() {
     const n = this.state.name;
     await say([
-      'ニセ監督官ハリボテの張りぼては崩れ、中から小さな魔物が逃げていった。',
+      'ロッカゲツ・ハリボテの張りぼては崩れ、中から小さな魔物が逃げていった。',
       ['ホアン', '取扱者、免状、講習、点検……。資格と手続きは、人を縛るためじゃなく、人を守るためにあるんですね。'],
       ['ホアン', `${n}さん。法令の国の3つの町を回りました。この先には、基準の砦、運搬の峠、そして法令の城が待っています。`],
       ['ホアン', '北の街道の東に、石造りの砦がありました。あれが「基準の砦」。施設の位置や構造の基準を、魔物たちがねじ曲げているそうです。'],
-      ['ホアン', '砦の中には宿屋も役場もありません。届出（セーブ）をして、やくそうを持ってから向かいましょう。'],
+      ['ホアン', '砦の中には宿屋も消防署もありません。届出（セーブ）をして、やくそうを持ってから向かいましょう。'],
     ]);
     this.state.flags.l3clear = true;
     await this.clearReport();
@@ -360,7 +361,7 @@ class Game {
   async ending5() {
     const n = this.state.name;
     await say([
-      'ムチャハコビ団長の背中の荷が崩れ落ち、団長は峠のむこうへ逃げていった。',
+      'サンメートル団長の背中の荷が崩れ落ち、団長は峠のむこうへ逃げていった。',
       ['ホアン', '容器に入れて運ぶのが「運搬」、タンクローリーで運ぶのが「移送」。似ているようで、決まりがちがいました。'],
       ['ホアン', '98%と95%、積み重ねは3m、混載できないのは第1類と第6類、「危」の標識、4時間と9時間……。運ぶ人を守る数字ばかりです。'],
       ['ホアン', `${n}さん、峠の上から城が見えます。あれが「法令の城」。法令の国の最後の場所です。`],
@@ -420,7 +421,7 @@ class Game {
     this.state.flags.endingSeen = true;
     this.field.load('village', 3, 6); this.state.map = 'village'; this.state.lastInn = { map: 'village', x: 3, y: 11 };
     this.save();
-    await say(['（エンディングのあとも、冒険は続けられます。いまの冒険を役場の届出と同じように記録しました）', ['ショウボウ老師', `${n}、よく戻った。火の国へ行く気になったら、いつでも消防署に来るのじゃ。`]]);
+    await say(['（エンディングのあとも、冒険は続けられます。いまの冒険を消防署への届出と同じように記録しました）', ['ショウボウ老師', `${n}、よく戻った。火の国へ行く気になったら、いつでも消防署に来るのじゃ。`]]);
   }
   // 物語の分かれ道（データで決める）：続きへ進むか、ここでエンディングを見るか
   async storyChoice(C) {
@@ -680,7 +681,7 @@ class Game {
     const s = this.state;
     if (ev.type === 'exit') {
       if (this.field.mapId === this.world.start.map && !s.flags.tutorial) { await say(this.story ? this.story.mentor.notYet : s.flags.night ? '夜の外は危ない。夜が明けたら消防署へ行こう。' : '老師に会ってから旅立とう。消防署は村の左上だ。'); this.field.y += 1; return; }
-      if (ev.need && !s.cleared[ev.need]) { await say(ev.needmsg || 'まだ先へは進めない。'); this.field.x -= 1; return; }
+      if (ev.need && !s.cleared[ev.need]) { await say(ev.needmsg || 'まだ先へは進めない。'); { const f = this.field, pv = f.prev || { x: f.x, y: f.y + 1 }; f.x = pv.x; f.y = pv.y; f.px = pv.x; f.py = pv.y; f.vec = null; } return; }
       this.field.load(ev.to, ev.tx, ev.ty); s.map = ev.to;
       { const A = this.world.maps[ev.to].arrive; if (A && !s.flags['arr_' + ev.to]) { s.flags['arr_' + ev.to] = true; await say(this.lines(A)); } }
       if (this.story) return;
@@ -702,7 +703,7 @@ class Game {
       if (ev.to === 'castle3' && !s.flags.castle3) { s.flags.castle3 = true; await say(['法令の城に入った。', '赤いじゅうたんの上に、破られた届出書が散らばっている。', ['ホアン', 'ここは法令の国の中心。城の主ムトドケが、届出も規程も、ぜんぶ無視させているそうです。'], ['ホアン', '届出、予防規程、貯蔵と取扱いの決まり、事故のときの決まり。法令の国で学ぶ最後の部屋です！']]); }
       if (ev.to === 'town3' && !s.flags.town3) { s.flags.town3 = true; await say(['保安の町に着いた。', '町の中央に、大きな講習所が建っている。', ['ホアン', 'ここは危険物取扱者の町。免状や講習、保安の体制を学びましょう。']]); }
       if (ev.to === 'town2' && !s.flags.town2) { s.flags.town2 = true; await say(['許可の町に着いた。', 'あちこちで工事の音がする。真新しいタンク、建てかけの倉庫……。', ['ホアン', 'ここは「製造所等」をつくる手続きを学ぶ町です。許可、承認、届出。順番に見ていきましょう。']]); }
-      if (ev.to === 'town1' && !s.flags.town1) { s.flags.town1 = true; await say(['定義の町に着いた。', '町の人たちが、樽の前で困り果てている……。', '（役場で話を聞いてみよう）']); }
+      if (ev.to === 'town1' && !s.flags.town1) { s.flags.town1 = true; await say(['定義の町に着いた。', '町の人たちが、樽の前で困り果てている……。', '（消防署の予防課で話を聞いてみよう）']); }
       return;
     }
     if (ev.type === 'building') return this.building(ev);
@@ -746,7 +747,7 @@ class Game {
           { label: 'バックアップ（書き出し・読み込み）', value: 'backup' },
         ]);
         if (!v) return;
-        if (v === 'save') { this.save(); await say(['届出を受け付けました。旅の記録をつけました。', '（学習の記録は、解くたびに自動で保存されています）']); }
+        if (v === 'save') { this.save(); await say(['届出を受け付けました。受付印を押した控えを受け取った。（旅の記録をつけました）', '（学習の記録は、解くたびに自動で保存されています）']); }
         if (v === 'backup') { const r = await this.backupMenu(); if (r === 'reset') { this.field.busy = false; return this.title(); } }
       }
     }
@@ -760,7 +761,7 @@ class Game {
   async stage(id) {
     const G = this.guide();
     const s = this.state, S = this.world.stages[id];
-    if (!s.flags.hoan) { await say('（まずは役場で話を聞いてみよう）'); this.field.y -= 0; return; }
+    if (!s.flags.hoan) { await say('（まずは消防署の予防課で話を聞いてみよう）'); this.field.y -= 0; return; }
     const tw = id.split('-')[0], gated = this.world.stages[tw + '-boss'] && tw !== 'F';
     if (s.cleared[id]) {
       if (!gated || s.cleared[tw + '-boss']) { await say(`${S.name}の事件は解決した。`); return; }
@@ -842,7 +843,7 @@ class Game {
   async battle(enemyId, opt) {
     { const S = opt && opt.stageId && this.world.stages[opt.stageId]; Sound.bgm(/^enjou/.test(enemyId) ? 'final' : S && S.boss ? 'boss' : 'battle'); }
     $('#pad').classList.add('hide'); const ar = this.world.enemies[enemyId].area || ''; Learn.subject = ar === 'tutorial' ? '導入' : this.subjectOf(ar);
-    const r = await new Battle(this).run(enemyId, opt); $('#pad').classList.remove('hide');
+    const r = await new Battle(this).run(enemyId, opt); $('#pad').classList.remove('hide'); if (r === 'win') this.dirty = true;
     if (r === 'win') Sound.jingle('victory', this.mapBgm()); else Sound.bgm(this.mapBgm()); try { this.updateMeter(); } catch (e) {}
     if (r === 'lose' && !opt.tutorial && !opt.stage) await this.retreat();
     return r;
@@ -867,7 +868,7 @@ class Game {
       while (true) {
         const v = await choose('メニュー', [
           { label: 'つよさ', value: 'st' }, { label: 'なかま', value: 'nk', note: '口ぐせと覚え方' }, { label: 'とくぎ', value: 'sk' }, { label: 'ふくろ', value: 'bag' },
-          { label: 'きろく（学習）', value: 'rec' }, { label: 'にがて', value: 'weak' }, { label: 'ずかん', value: 'zk' }, { label: 'せってい', value: 'set' }]);
+          { label: 'きろく（学習）', value: 'rec' }, { label: 'にがて', value: 'weak' }, { label: 'ずかん', value: 'zk' }, { label: 'まものあて', value: 'mg', note: 'シルエットで名前当て' }, { label: 'せってい', value: 'set' }]);
         if (!v) break;
         if (v === 'st') await say(this.state.party.map(id => { const m = this.state.members[id]; return `${m.name}　Lv${m.lv}　HP ${m.hp}/${m.mhp}　MP ${m.mp}/${m.mmp}　こうげき ${m.atk}　まもり ${m.def}`; }).concat([`所持金 ${this.state.gold}G`]));
         if (v === 'nk') await this.mates();
@@ -876,9 +877,30 @@ class Game {
         if (v === 'rec') await this.recordScreen(); // メニューからは成長指標だけ
         if (v === 'weak') await this.weakReport(false);
         if (v === 'zk') { const z = this.state.zukan; const ks = Object.keys(z).filter(k => z[k].defeated); await say(ks.length ? ks.map(k => `${this.world.enemies[k].name}（倒した数 ${z[k].defeated}）弱点：${z[k].weak || '？（物質識別で見抜くと記録される）'}`) : 'まだ魔物を倒していない。'); }
+        if (v === 'mg') await this.monsterQuiz();
         if (v === 'set') { const r = await this.settings(); if (r) { this.field.busy = false; return this.title(); } }
       }
     } finally { this.field.busy = false; }
+  }
+  // まものあて：倒した魔物のシルエットとヒント（札の言葉）から名前を当てる。10問
+  async monsterQuiz() {
+    const E = this.world.enemies, z = this.state.zukan || {}, met = Object.keys(z).filter(k => z[k].defeated && E[k]);
+    if (met.length < 4) { await say(`まものあては、魔物を4種類以上倒すと遊べる。（いま${met.length}種類）`); return; }
+    const AREA = { L: '法令の国', D: '危険物施設の国', Q: '工事の現場', P: '物理・化学の国', H: '危険物の性質の国', F: '忘却の塔', R: '火の国', t: 'はじまりの野原' };
+    const order = met.slice().sort(() => Math.random() - .5).slice(0, 10); let score = 0, right = 0;
+    for (let i = 0; i < order.length; i++) {
+      const id = order[i], ans = E[id].name;
+      const others = met.filter(k => k !== id).sort(() => Math.random() - .5).slice(0, 3).map(k => E[k].name);
+      const options = [ans, ...others].sort(() => Math.random() - .5);
+      const r = await silhouetteRound({ title: `まものあて　${i + 1}／${order.length}問　（${score}点）`, area: AREA[(E[id].area || 't')[0]] || 'フィールド', hints: enemyKeywords(id, ans), options, answer: ans,
+        drawSil: (g, w, h) => drawEnemySilhouette(g, id, w / 2, h * .5, h * .32),
+        drawFull: (g, w, h) => drawEnemySoft(g, id, w / 2, h * .5, h * .32, 10, null),
+        after: E[id].weak ? `弱点：${E[id].weak}` : '' });
+      if (!r) { await say(`まものあてを途中でやめた。（${i}問で ${score}点。途中でやめたときは最高点に記録しない）`); return; }
+      if (r.ok) { right++; score += r.used ? 1 : 2; }
+    }
+    const full = order.length * 2, best = this.state.mgBest || 0, rec = order.length === 10 && score > best; if (rec) { this.state.mgBest = score; this.dirty = true; }
+    await say([`まものあて　${right}／${order.length}問正解　${score}点（満点${full}点）` + (rec ? '　★新記録！' : order.length === 10 ? `　（最高 ${best}点）` : ''), 'ヒントを見ずに当てると2点、ヒントを見て当てると1点。' + (order.length < 10 ? `\n倒した魔物が10種類になると10問になり、最高点が記録される（いま${met.length}種類）。` : '') + (rec ? '\n最高点は、消防署で届出をすると保存される。' : '')]);
   }
   // 知恵の釜（仕様書 第6章）：材料を入れ、問題に正解すると道具ができる。失敗しても材料は減らない
   async kama() {
@@ -898,7 +920,21 @@ class Game {
     }
   }
   // 町の人の話。合言葉を教える人は、話のあとに「この言葉が出たら、この答え」を教えてくれる
+  // 💬を出すか：まだ話していない人・話が変わった人・用事のある建物
+  npcSig(n) { const s = this.state; const fresh = n.aiko ? this.aiko.filter(t => t.town === n.aiko && !(s.aiko || []).includes(t.id)).length : 0; return n.talk.join('|').length + ':' + n.talk[0] + ':' + fresh; }
+  news(kind, d, mapId) {
+    const s = this.state; if (!s) return false;
+    if (kind === 'npc') { const k = `${mapId}:${d.x}:${d.y}`; return ((s.talked || {})[k]) !== this.npcSig(d); }
+    if (d.id === 'firehouse') return !s.flags.tutorial;
+    if (d.id === 'office') return (mapId === 'town1' && !s.flags.hoan) || !!this.dirty;
+    return false;
+  }
   async talk(n) {
+    { const s = this.state; s.talked = s.talked || {}; const k = `${this.field.mapId}:${n.x}:${n.y}`; this._talkKey = k; }
+    await this.talkBody(n);
+    this.state.talked[this._talkKey] = this.npcSig(n);
+  }
+  async talkBody(n) {
     await say(n.talk.map(t => ['村人', /とか言|って言う/.test(t) ? t : hl(t)])); // 魔物のうそを伝えるうわさ話は光らせない
     if (!n.aiko) return;
     const s = this.state; s.aiko = s.aiko || [];
@@ -1076,8 +1112,9 @@ class Game {
     ]);
   }
   async settings() {
-    const v = await choose('せってい', [{ label: '音の設定', value: 's', note: `音楽${Sound.prefs.bgm ? 'オン' : 'オフ'}・効果音${Sound.prefs.se ? 'オン' : 'オフ'}` }, { label: 'バックアップ（書き出し・読み込み）', value: 'b' }, { label: '版の情報', value: 'v' }, { label: 'タイトルにもどる', value: 't' }]);
+    const v = await choose('せってい', [{ label: '音の設定', value: 's', note: `音楽${Sound.prefs.bgm ? 'オン' : 'オフ'}・効果音${Sound.prefs.se ? 'オン' : 'オフ'}` }, { label: '画質', value: 'g', note: { auto: '自動（重い端末では軽くする）', high: 'きれい', low: '軽い' }[Gfx.mode] + (Gfx.mode === 'auto' && Gfx.low ? '：いまは軽い' : '') }, { label: 'バックアップ（書き出し・読み込み）', value: 'b' }, { label: '版の情報', value: 'v' }, { label: 'タイトルにもどる', value: 't' }]);
     if (v === 's') { await this.soundSettings(); return this.settings(); }
+    if (v === 'g') { const m = await choose('画質（選ぶとすぐ変わります）', [{ label: '自動', value: 'auto', note: '重い端末では自動で軽くする' }, { label: 'きれい', value: 'high', note: '影・草・細かい地面' }, { label: '軽い', value: 'low', note: '古い機種や電池を長持ちさせたいとき' }]); if (m) { Gfx.mode = m; if (this.field && this.field.load) this.field.load(this.field.mapId, this.field.x, this.field.y); toast('画質を変えました'); } return this.settings(); }
     if (v === 'b') return this.backupMenu();
     if (v === 'v') await say([`アプリ ${APP_VERSION}`, `問題データ ${this.dataVersion}（確認前の問題を含む試作版）`, `表示：${isNative() ? 'アプリ版' : isStandalone() ? 'ホーム画面版' : 'Safari版（お試し）'}`, `最終バックアップ：${Learn.d.lastBackup ? new Date(Learn.d.lastBackup).toLocaleString('ja-JP') : 'まだ'}`]);
     if (v === 't') { const ok = await choose('届出していない進み具合は失われます（学習記録は残ります）。', [{ label: 'タイトルにもどる', value: 1 }]); if (ok) return 'title'; }
@@ -1136,22 +1173,20 @@ class Game {
   // ---------- 操作 ----------
   bindControls() {
     const f = this.field;
-    // 移動スティック：指の向きで8方向に歩く。指を離すまで歩き続ける
+    // 移動スティック：倒した向きにそのまま進む（アナログ）。指を離すまで歩き続ける
     const stick = $('#stick'), knob = $('#knob'); let pid = null;
     const move = e => {
       const r = stick.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
       let dx = e.clientX - cx, dy = e.clientY - cy; const dist = Math.hypot(dx, dy), max = r.width / 2 - 30;
       if (dist > max) { dx = dx / dist * max; dy = dy / dist * max; }
       knob.style.transform = `translate(${dx}px, ${dy}px)`;
-      if (dist < 24) { f.held = null; return; }
-      // 向きのぶれ止め：今の向きから約32度以上ずれたら向きを変える（斜めにも入りやすいように小さめ）
-      const ang = Math.atan2(dy, dx), C = { right: 0, dr: 1, down: 2, dl: 3, left: 4, ul: -3, up: -2, ur: -1 };
-      if (f.held && C[f.held] != null) { let df = Math.abs(ang - C[f.held] * Math.PI / 4); if (df > Math.PI) df = 2 * Math.PI - df; if (df < Math.PI / 4 * 0.7) return; }
-      const d = dir8(dx, dy); if (f.held !== d) { f.held = d; if (!f.anim) f.step(d); }
+      // 倒した方向へそのまま、倒した強さの速さで進む（真ん中のあそびは小さめ）
+      if (dist < 10) { f.setVec(0, 0, 0); return; }
+      f.setVec(dx / dist, dy / dist, .35 + .65 * Math.min(1, (Math.min(dist, max) - 10) / (max * .7)));
     };
     stick.addEventListener('pointerdown', e => { e.preventDefault(); pid = e.pointerId; try { stick.setPointerCapture(pid); } catch (er) {} stick.classList.add('on'); move(e); });
     stick.addEventListener('pointermove', e => { if (e.pointerId === pid) move(e); });
-    const up = e => { if (e.pointerId !== pid) return; pid = null; stick.classList.remove('on'); knob.style.transform = ''; f.held = null; };
+    const up = e => { if (e.pointerId !== pid) return; pid = null; stick.classList.remove('on'); knob.style.transform = ''; f.held = null; f.setVec(0, 0, 0); };
     stick.addEventListener('pointerup', up); stick.addEventListener('pointercancel', up);
     $('#btnA').addEventListener('click', () => f.action(true));
     // ボタン以外の場所をたたいても、まわりに話す相手や調べる物があれば「しらべる・はなす」と同じにする

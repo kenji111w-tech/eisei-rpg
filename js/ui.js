@@ -44,12 +44,39 @@ export function say(lines) {
 }
 
 // メニュー選択。items: [{label, value, disabled, note}]
+// まものあて：シルエットを見て名前を4つから選ぶ。ヒントを見ると1点、見ないで当てると2点
+export function silhouetteRound({ title, area, hints, options, answer, drawSil, drawFull, after }) {
+  return new Promise(res => {
+    const p = panel('menu top mg');
+    const h = el('div', 'mhead'); h.appendChild(el('div', 'title', title)); const x = el('button', 'xclose', '✕ やめる'); x.onclick = () => { close(p); res(null); }; h.appendChild(x); p.appendChild(h);
+    const cv = el('canvas', 'mgcv'); const dpr = devicePixelRatio || 1; cv.width = 300 * dpr; cv.height = 210 * dpr; cv.style.width = '100%'; cv.style.maxWidth = '300px'; cv.style.alignSelf = 'center'; cv.style.borderRadius = '12px'; p.appendChild(cv);
+    const g = cv.getContext('2d'); const bg = () => { const gr = g.createLinearGradient(0, 0, 0, cv.height); gr.addColorStop(0, '#fdf6e0'); gr.addColorStop(1, '#e8dcc0'); g.fillStyle = gr; g.fillRect(0, 0, cv.width, cv.height); };
+    bg(); drawSil(g, cv.width, cv.height);
+    const info = el('div', 'title', `場所：${area}`); p.appendChild(info);
+    let used = false; const hb = el('button', 'item' + (hints.length ? '' : ' off'), hints.length ? 'ヒントを見る（当てたら1点）' : 'この魔物はヒントなし');
+    hb.onclick = () => { if (used || !hints.length) return; used = true; hb.classList.add('off'); info.textContent = `場所：${area}\nヒント：${hints.length ? hints.join('・') : 'なし'}`; };
+    p.appendChild(hb);
+    const bs = options.map(o => { const b = el('button', 'item', o); p.appendChild(b); return b; });
+    bs.forEach((b, i) => b.onclick = () => {
+      if (b.dataset.done) return; bs.forEach(z => z.dataset.done = 1); hb.remove();
+      const ok = options[i] === answer; bg(); drawFull(g, cv.width, cv.height);
+      b.classList.add(ok ? 'ok' : 'ng'); bs.forEach(z => { if (z.textContent === answer) z.classList.add('ok'); });
+      info.textContent = (ok ? '○ 正解！ ' : '× ざんねん… ') + `「${answer}」\n` + (after || '');
+      const n = el('button', 'item cancel', 'つぎへ'); n.onclick = () => { close(p); res({ ok, used }); }; p.appendChild(n); n.scrollIntoView({ block: 'nearest' });
+    });
+  });
+}
 export function choose(title, items, { cancel = true, cls = '' } = {}) {
   return new Promise(res => {
     // 町やフィールドでは、選ぶ枠も会話と同じく上に出す（下のスティックやボタンを隠さない）
     const fw = document.getElementById('field-wrap'), onField = fw && !fw.classList.contains('hide') && !document.querySelector('#ui .battle, #ui .titlescr');
     const p = panel('menu ' + cls + (onField ? ' top' : ''));
-    if (title) p.appendChild(el('div', 'title', title));
+    // 見出しの行：右上にいつも「✕ とじる」を出す（項目が多くても上で閉じられる）
+    if (title || cancel) {
+      const h = el('div', 'mhead'); h.appendChild(el('div', 'title', title || ''));
+      if (cancel) { const x = el('button', 'xclose', '✕ とじる'); x.onclick = () => { close(p); res(null); }; h.appendChild(x); }
+      p.appendChild(h);
+    }
     items.forEach(it => {
       const b = el('button', 'item' + (it.disabled ? ' off' : ''), '');
       b.appendChild(el('span', '', it.label));

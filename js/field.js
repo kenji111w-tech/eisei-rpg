@@ -2,7 +2,7 @@
 import { drawTile, drawPerson, drawStageMark } from './sprites.js';
 
 const VIEW = 13; // 表示するマス数（縦横）
-const BLOCK = new Set(['T', '~', '#', 'R', 'W', 'X']);
+const BLOCK = new Set(['T', '~', '#', 'R', 'W', 'X', 'P']);
 const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0], ul: [-1, -1], ur: [1, -1], dl: [-1, 1], dr: [1, 1] };
 const FACE = { ul: 'left', dl: 'left', ur: 'right', dr: 'right' };
 
@@ -29,6 +29,8 @@ export class Field {
     if (ev && ev.type === 'stage' && !this.hooks.stageVisible(ev.id)) return true;
     return true;
   }
+  // アナログのスティック入力（2D版は8方向に置きかえて歩く）
+  setVec(vx, vy, m) { if (!m || m <= 0) { this.held = null; return; } const a = Math.atan2(vy, vx), k = ((Math.round(a / (Math.PI / 4)) % 8) + 8) % 8; const d = ['right', 'dr', 'down', 'dl', 'left', 'ul', 'up', 'ur'][k]; if (this.held !== d) { this.held = d; if (!this.anim) this.step(d); } }
   step(d) {
     if (this.busy || this.anim) return;
     this.dir = FACE[d] || d; const [dx, dy] = DIRS[d]; const nx = this.x + dx, ny = this.y + dy;

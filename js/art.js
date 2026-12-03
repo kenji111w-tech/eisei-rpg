@@ -42,19 +42,23 @@ export function drawCharacter(ctx, W, H, lookKey, dir = 'down', useAsset = true,
   if (L.scroll && !back) { ctx.fillStyle = lin(ctx, 0, -70 * u, 0, -50 * u, ['#fbf1d0', '#d9c58c']); rr(ctx, bw / 2 - 2 * u, -72 * u, 26 * u, 18 * u, 5 * u); ctx.fill(); ctx.fillStyle = '#9a6a2a'; ctx.fillRect(bw / 2 - 2 * u, -72 * u, 26 * u, 3 * u); }
   if (L.flask && !back) { const g = ctx.createRadialGradient(-bw / 2 - 6 * u, -50 * u, 1, -bw / 2 - 6 * u, -50 * u, 12 * u); g.addColorStop(0, '#d8fff8'); g.addColorStop(1, '#3fb8a8'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(-bw / 2 - 6 * u, -48 * u, 10 * u, 0, 7); ctx.fill(); ctx.fillStyle = '#ddd'; ctx.fillRect(-bw / 2 - 9 * u, -64 * u, 6 * u, 8 * u); }
   if (L.big && !back) { ctx.fillStyle = lin(ctx, 0, -120 * u, 0, -90 * u, ['#b07a40', '#6a4420']); rr(ctx, bw / 2 - 18 * u, -124 * u, 30 * u, 34 * u, 6 * u); ctx.fill(); ctx.fillStyle = '#444'; ctx.fillRect(bw / 2 - 18 * u, -114 * u, 30 * u, 3 * u); ctx.fillRect(bw / 2 - 18 * u, -100 * u, 30 * u, 3 * u); }
-  // 頭
+  // 頭（かわいらしく：頭を大きめに）
+  ctx.save(); ctx.translate(0, -118 * u); ctx.scale(1.22, 1.22); ctx.translate(0, 118 * u);
   const hy = -122 * u, hr = 30 * u;
   const sk = ctx.createRadialGradient(-8 * u, hy - 8 * u, 4 * u, 0, hy, hr * 1.1); sk.addColorStop(0, shade(L.skin, .25)); sk.addColorStop(1, shade(L.skin, -.18));
   ctx.fillStyle = sk; ctx.beginPath(); ctx.ellipse(0, hy, hr * .95, hr, 0, 0, 7); ctx.fill();
   const hair = lin(ctx, 0, hy - hr, 0, hy + hr * .3, [shade(L.hair, .25), L.hair, shade(L.hair, -.35)]);
   if (!back) {
     // 目・口
-    [-1, 1].forEach(s => { const ex = s * 11 * u, ey = hy + 4 * u;
-      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(ex, ey, 6 * u, 7.5 * u, 0, 0, 7); ctx.fill();
-      const ir = ctx.createLinearGradient(0, ey - 7 * u, 0, ey + 7 * u); ir.addColorStop(0, '#1b1b2a'); ir.addColorStop(1, '#4a5a8a'); ctx.fillStyle = ir; ctx.beginPath(); ctx.ellipse(ex + s * .8 * u, ey + 1 * u, 4.2 * u, 6 * u, 0, 0, 7); ctx.fill();
-      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ex - 1.5 * u, ey - 2.5 * u, 1.7 * u, 0, 7); ctx.fill();
-      ctx.fillStyle = 'rgba(255,120,120,.25)'; ctx.beginPath(); ctx.ellipse(s * 19 * u, hy + 14 * u, 5 * u, 3 * u, 0, 0, 7); ctx.fill(); });
-    ctx.strokeStyle = shade(L.skin, -.5); ctx.lineWidth = 1.8 * u; ctx.beginPath(); ctx.arc(0, hy + 15 * u, 4 * u, .3, 2.8); ctx.stroke();
+    [-1, 1].forEach(s => { const ex = s * 11.5 * u, ey = hy + 5 * u;
+      // 大きめの目：白目→色のついた瞳→黒目→光（大・小）→上のまつげ
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(ex, ey, 7 * u, 8.8 * u, 0, 0, 7); ctx.fill();
+      const ir = ctx.createLinearGradient(0, ey - 8 * u, 0, ey + 8 * u); ir.addColorStop(0, '#22263a'); ir.addColorStop(.55, L.eye || '#4a5f9a'); ir.addColorStop(1, shade(L.eye || '#4a5f9a', .35)); ctx.fillStyle = ir; ctx.beginPath(); ctx.ellipse(ex + s * .6 * u, ey + 1 * u, 5.4 * u, 7.4 * u, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = '#14141f'; ctx.beginPath(); ctx.ellipse(ex + s * .6 * u, ey + 1.5 * u, 2.6 * u, 3.8 * u, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(ex - 1.6 * u, ey - 2.8 * u, 2.4 * u, 2.8 * u, 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(ex + 2 * u, ey + 3.6 * u, 1.1 * u, 0, 7); ctx.fill();
+      ctx.strokeStyle = '#2a1e1a'; ctx.lineWidth = 1.8 * u; ctx.lineCap = 'round'; ctx.beginPath(); ctx.ellipse(ex, ey, 7.2 * u, 9 * u, 0, Math.PI * 1.12, Math.PI * 1.88); ctx.stroke();
+      ctx.fillStyle = 'rgba(255,110,125,.38)'; ctx.beginPath(); ctx.ellipse(s * 20 * u, hy + 15 * u, 5.5 * u, 3.2 * u, 0, 0, 7); ctx.fill(); });
+    ctx.strokeStyle = shade(L.skin, -.55); ctx.lineWidth = 1.7 * u; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(0, hy + 14 * u, 3.4 * u, .35, 2.8); ctx.stroke();
     if (L.glasses) { ctx.strokeStyle = '#334'; ctx.lineWidth = 2 * u; [-1, 1].forEach(s => { rr(ctx, s * 11 * u - 9 * u, hy - 3 * u, 18 * u, 14 * u, 4 * u); ctx.stroke(); }); ctx.beginPath(); ctx.moveTo(-2 * u, hy + 2 * u); ctx.lineTo(2 * u, hy + 2 * u); ctx.stroke(); }
     if (L.beard) { ctx.fillStyle = lin(ctx, 0, hy + 10 * u, 0, hy + 50 * u, ['#ffffff', '#cfcfd6']); ctx.beginPath(); ctx.moveTo(-22 * u, hy + 8 * u); ctx.quadraticCurveTo(-20 * u, hy + 46 * u, 0, hy + 54 * u); ctx.quadraticCurveTo(20 * u, hy + 46 * u, 22 * u, hy + 8 * u); ctx.quadraticCurveTo(0, hy + 22 * u, -22 * u, hy + 8 * u); ctx.fill(); }
   }
@@ -68,6 +72,7 @@ export function drawCharacter(ctx, W, H, lookKey, dir = 'down', useAsset = true,
   else if (st === 'band') { ctx.beginPath(); ctx.ellipse(0, hy - 14 * u, 31 * u, 20 * u, 0, Math.PI, 0); ctx.fill(); ctx.fillStyle = lin(ctx, 0, hy - 16 * u, 0, hy - 8 * u, ['#e53935', '#a01818']); ctx.fillRect(-31 * u, hy - 16 * u, 62 * u, 8 * u); }
   else if (st === 'helmet') { ctx.fillStyle = lin(ctx, 0, hy - 44 * u, 0, hy - 4 * u, [shade(L.cloth, .3), shade(L.cloth, -.3)]); ctx.beginPath(); ctx.ellipse(0, hy - 10 * u, 36 * u, 30 * u, 0, Math.PI, 0); ctx.fill(); ctx.fillRect(-40 * u, hy - 12 * u, 80 * u, 6 * u); ctx.fillStyle = L.accent; ctx.fillRect(-4 * u, hy - 40 * u, 8 * u, 28 * u); }
   if (back && st !== 'bald' && st !== 'hood') { ctx.fillStyle = hair; ctx.beginPath(); ctx.ellipse(0, hy, hr * .97, hr, 0, 0, 7); ctx.fill(); }
+  ctx.restore(); // 頭の拡大
   ctx.restore();
 }
 
@@ -89,16 +94,18 @@ function drawCharacterSide(ctx, u, L, side, big, fr) {
   ctx.save(); ctx.translate(0, -86 * u); ctx.rotate(sw * .35); ctx.fillStyle = lin(ctx, -6 * u, 0, 6 * u, 0, [shade(L.cloth, .05), shade(L.cloth, -.25)]); rr(ctx, -6 * u, 0, 12 * u, 38 * u, 6 * u); ctx.fill();
   ctx.fillStyle = L.skin; ctx.beginPath(); ctx.arc(0, 40 * u, 7 * u, 0, 7); ctx.fill(); ctx.restore();
   if (L.scroll) { ctx.fillStyle = lin(ctx, 0, -70 * u, 0, -50 * u, ['#fbf1d0', '#d9c58c']); rr(ctx, 4 * u, -58 * u, 22 * u, 14 * u, 4 * u); ctx.fill(); }
-  // 頭
+  // 頭（かわいらしく：頭を大きめに）
+  ctx.save(); ctx.translate(0, -118 * u); ctx.scale(1.22, 1.22); ctx.translate(0, 118 * u);
   const hy = -122 * u, hr = 30 * u;
   const sk = ctx.createRadialGradient(8 * u, hy - 8 * u, 4 * u, 0, hy, hr * 1.1); sk.addColorStop(0, shade(L.skin, .25)); sk.addColorStop(1, shade(L.skin, -.18));
   ctx.fillStyle = sk; ctx.beginPath(); ctx.ellipse(0, hy, hr * .92, hr, 0, 0, 7); ctx.fill();
   ctx.beginPath(); ctx.ellipse(hr * .85, hy + 6 * u, 5 * u, 6 * u, 0, 0, 7); ctx.fill(); // 鼻
   const ex = 14 * u, ey = hy + 4 * u;
-  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(ex, ey, 5 * u, 7.5 * u, 0, 0, 7); ctx.fill();
-  ctx.fillStyle = '#1b1b2a'; ctx.beginPath(); ctx.ellipse(ex + 1.5 * u, ey + 1 * u, 3.6 * u, 6 * u, 0, 0, 7); ctx.fill();
-  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ex, ey - 2.5 * u, 1.5 * u, 0, 7); ctx.fill();
-  ctx.fillStyle = 'rgba(255,120,120,.25)'; ctx.beginPath(); ctx.ellipse(10 * u, hy + 14 * u, 5 * u, 3 * u, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(ex, ey, 5.6 * u, 8.6 * u, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = L.eye || '#3a4a7a'; ctx.beginPath(); ctx.ellipse(ex + 1.5 * u, ey + 1 * u, 4.2 * u, 7 * u, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#14141f'; ctx.beginPath(); ctx.ellipse(ex + 2 * u, ey + 1.5 * u, 2.2 * u, 3.8 * u, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ex, ey - 2.6 * u, 2 * u, 0, 7); ctx.fill();
+  ctx.fillStyle = 'rgba(255,110,125,.36)'; ctx.beginPath(); ctx.ellipse(10 * u, hy + 14 * u, 5 * u, 3 * u, 0, 0, 7); ctx.fill();
   ctx.strokeStyle = shade(L.skin, -.5); ctx.lineWidth = 1.8 * u; ctx.beginPath(); ctx.moveTo(18 * u, hy + 16 * u); ctx.lineTo(24 * u, hy + 15 * u); ctx.stroke();
   if (L.glasses) { ctx.strokeStyle = '#334'; ctx.lineWidth = 2 * u; rr(ctx, ex - 8 * u, hy - 3 * u, 16 * u, 14 * u, 4 * u); ctx.stroke(); ctx.beginPath(); ctx.moveTo(ex - 8 * u, hy + 2 * u); ctx.lineTo(-10 * u, hy); ctx.stroke(); }
   if (L.beard) { ctx.fillStyle = lin(ctx, 0, hy + 10 * u, 0, hy + 50 * u, ['#ffffff', '#cfcfd6']); ctx.beginPath(); ctx.moveTo(-6 * u, hy + 10 * u); ctx.quadraticCurveTo(0, hy + 50 * u, 16 * u, hy + 52 * u); ctx.quadraticCurveTo(30 * u, hy + 30 * u, 26 * u, hy + 10 * u); ctx.fill(); }
@@ -108,19 +115,25 @@ function drawCharacterSide(ctx, u, L, side, big, fr) {
   if (st === 'helmet') { ctx.fillStyle = lin(ctx, 0, hy - 44 * u, 0, hy - 4 * u, [shade(L.cloth, .3), shade(L.cloth, -.3)]); ctx.beginPath(); ctx.ellipse(0, hy - 10 * u, 34 * u, 30 * u, 0, Math.PI, 0); ctx.fill(); ctx.fillRect(-36 * u, hy - 12 * u, 76 * u, 6 * u); ctx.fillStyle = L.accent; ctx.fillRect(-4 * u, hy - 40 * u, 8 * u, 28 * u); return; }
   if (st === 'hood') { ctx.fillStyle = lin(ctx, 0, hy - 40 * u, 0, hy + 30 * u, [shade(L.cloth2, .2), L.cloth2]); ctx.beginPath(); ctx.moveTo(-34 * u, hy + 30 * u); ctx.quadraticCurveTo(-40 * u, hy - 42 * u, 6 * u, hy - 40 * u); ctx.quadraticCurveTo(30 * u, hy - 36 * u, 22 * u, hy - 14 * u); ctx.quadraticCurveTo(0, hy - 20 * u, -4 * u, hy + 30 * u); ctx.fill(); return; }
   ctx.fillStyle = hair;
-  if (st === 'bald') { ctx.beginPath(); ctx.ellipse(-20 * u, hy + 4 * u, 8 * u, 12 * u, 0, 0, 7); ctx.fill(); return; }
+  if (st === 'bald') { ctx.beginPath(); ctx.ellipse(-20 * u, hy + 4 * u, 8 * u, 12 * u, 0, 0, 7); ctx.fill(); ctx.restore(); return; }
   ctx.beginPath(); ctx.moveTo(26 * u, hy - 12 * u);
   if (st === 'spiky') { for (let i = 0; i <= 6; i++) { const a = -Math.PI * .15 - i / 6 * Math.PI * .95; ctx.lineTo(Math.cos(a) * hr * 1.25, hy - 6 * u + Math.sin(a) * hr * 1.25); ctx.lineTo(Math.cos(a - .12) * hr * .95, hy - 4 * u + Math.sin(a - .12) * hr * .95); } }
   else ctx.quadraticCurveTo(10 * u, hy - 40 * u, -24 * u, hy - 24 * u);
   ctx.quadraticCurveTo(-36 * u, hy, -26 * u, hy + 20 * u); ctx.quadraticCurveTo(-8 * u, hy + 10 * u, -4 * u, hy - 6 * u); ctx.quadraticCurveTo(10 * u, hy - 14 * u, 26 * u, hy - 12 * u); ctx.fill();
   if (st === 'band') { ctx.fillStyle = lin(ctx, 0, hy - 16 * u, 0, hy - 8 * u, ['#e53935', '#a01818']); ctx.fillRect(-30 * u, hy - 16 * u, 58 * u, 8 * u); ctx.fillRect(-36 * u, hy - 14 * u, 10 * u, 18 * u); }
+  ctx.restore(); // 頭の拡大
 }
 
 // ---- 魔物（なめらかな描き方）。画像があれば画像を使う ----
 const glow = (ctx, x, y, r, c0, c1) => { const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, c0); g.addColorStop(1, c1); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); };
 function eyes(ctx, cx, cy, gap, r, look = 0) {
+  // かわいらしい目：白目→色のついた瞳→黒目→光（大・小）→上のふち
   [-1, 1].forEach(s => { const x = cx + s * gap; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(x, cy, r, r * 1.2, 0, 0, 7); ctx.fill();
-    ctx.fillStyle = '#16162a'; ctx.beginPath(); ctx.ellipse(x + look * r * .3, cy + r * .2, r * .55, r * .75, 0, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x - r * .25, cy - r * .2, r * .22, 0, 7); ctx.fill(); });
+    const ix = x + look * r * .3, iy = cy + r * .18, ir = ctx.createLinearGradient(0, iy - r, 0, iy + r); ir.addColorStop(0, '#1c1c30'); ir.addColorStop(.6, '#3a3f6a'); ir.addColorStop(1, '#6a78b8');
+    ctx.fillStyle = ir; ctx.beginPath(); ctx.ellipse(ix, iy, r * .66, r * .88, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#0e0e18'; ctx.beginPath(); ctx.ellipse(ix, iy + r * .08, r * .32, r * .44, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(ix - r * .26, iy - r * .34, r * .26, r * .3, 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(ix + r * .26, iy + r * .38, r * .12, 0, 7); ctx.fill();
+    ctx.strokeStyle = 'rgba(20,16,24,.85)'; ctx.lineWidth = Math.max(1.2, r * .16); ctx.lineCap = 'round'; ctx.beginPath(); ctx.ellipse(x, cy, r * 1.02, r * 1.22, 0, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke(); });
 }
 function goo(ctx, cx, cy, R, base) {
   const g = ctx.createRadialGradient(cx - R * .35, cy - R * .4, R * .1, cx, cy, R * 1.15); g.addColorStop(0, shade(base, .55)); g.addColorStop(.55, base); g.addColorStop(1, shade(base, -.45));
@@ -263,7 +276,7 @@ export const ENEMY_HQ = {
     ctx.fillStyle = lin(ctx, cx + R * .35, 0, cx + R * .85, 0, ['#c08a50', '#7a5028']); rr(ctx, cx + R * .35, cy - R * .05 - b, R * .48, R * .62, R * .08); ctx.fill(); ctx.fillStyle = '#444'; ctx.fillRect(cx + R * .35, cy + R * .1 - b, R * .48, R * .05);
     ctx.save(); ctx.translate(cx - R * .55, cy + R * .1 - b); ctx.rotate(-.2); ctx.fillStyle = '#fffbea'; ctx.fillRect(-R * .2, -R * .12, R * .4, R * .24); ctx.fillStyle = '#c33'; ctx.font = `bold ${R * .12}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('無資格', 0, 0); ctx.restore();
   },
-  // フルメンジョ・ミイラ：色あせた免状を持つミイラ
+  // ジュウネン・ミイラ：色あせた免状を持つミイラ
   furumenjo(ctx, cx, cy, R, t) {
     const sw = Math.sin(t / 15) * R * .04;
     ctx.fillStyle = lin(ctx, cx - R * .45, 0, cx + R * .45, 0, ['#efe6cc', '#c8b890', '#9a8a66']); rr(ctx, cx - R * .42 + sw, cy - R * .85, R * .84, R * 1.7, R * .3); ctx.fill();
@@ -271,7 +284,7 @@ export const ENEMY_HQ = {
     ctx.fillStyle = '#1a1208'; [-1, 1].forEach(s2 => { ctx.beginPath(); ctx.ellipse(cx + s2 * R * .14 + sw, cy - R * .5, R * .07, R * .05, 0, 0, 7); ctx.fill(); }); ctx.fillStyle = '#ffcc33'; [-1, 1].forEach(s2 => { ctx.beginPath(); ctx.arc(cx + s2 * R * .14 + sw, cy - R * .5, R * .025, 0, 7); ctx.fill(); });
     ctx.save(); ctx.translate(cx + R * .5, cy); ctx.rotate(.15); ctx.fillStyle = '#e8dcb8'; ctx.fillRect(-R * .25, -R * .17, R * .5, R * .34); ctx.fillStyle = '#b0a080'; ctx.fillRect(-R * .2, -R * .1, R * .14, R * .18); ctx.fillStyle = '#8a7a5a'; ctx.fillRect(-R * .02, -R * .08, R * .2, R * .03); ctx.fillRect(-R * .02, 0, R * .2, R * .03); ctx.restore();
   },
-  // サボリン：講習をさぼって寝てばかりの丸い魔物
+  // サンネン・サボリン：講習をさぼって寝てばかりの丸い魔物
   saborin(ctx, cx, cy, R, t) {
     const br = Math.sin(t / 20) * R * .03;
     ctx.fillStyle = lin(ctx, 0, cy - R * .6, 0, cy + R * .6, ['#ffc8a0', '#e08a60']); ctx.beginPath(); ctx.ellipse(cx, cy + R * .1, R * .7 + br, R * .55 + br, 0, 0, 7); ctx.fill();
@@ -280,7 +293,7 @@ export const ENEMY_HQ = {
     ctx.fillStyle = '#3a2010'; ctx.beginPath(); ctx.ellipse(cx, cy + R * .22, R * .1, R * .06, 0, 0, 7); ctx.fill();
     ctx.fillStyle = '#fff'; ctx.font = `bold ${R * (.18 + .04 * Math.sin(t / 10))}px sans-serif`; ctx.textAlign = 'center'; ctx.fillText('Zzz', cx + R * .65, cy - R * .6);
   },
-  // ホッタラカシ・ロボ：点検されずさびついた機械
+  // イチネン・ロボ：点検されずさびついた機械
   hottarakashi(ctx, cx, cy, R, t) {
     const j = (Math.floor(t / 6) % 2) * R * .02;
     const metal = (x0, x1) => lin(ctx, x0, 0, x1, 0, ['#c8b8a0', '#8a7a64', '#5a4a3a']);
@@ -292,7 +305,7 @@ export const ENEMY_HQ = {
     ctx.fillStyle = '#5a4a3a'; [-1, 1].forEach(s2 => { ctx.fillRect(cx + s2 * R * .25 - R * .08, cy + R * .55, R * .16, R * .3); });
     ctx.save(); ctx.translate(cx + R * .05, cy + R * .1); ctx.rotate(-.1); ctx.fillStyle = '#fffbea'; ctx.fillRect(-R * .3, -R * .1, R * .6, R * .2); ctx.fillStyle = '#c33'; ctx.font = `bold ${R * .11}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('点検未実施', 0, 0); ctx.restore();
   },
-  // ニセ監督官ハリボテ：板でできた張りぼての監督官
+  // ロッカゲツ・ハリボテ：板でできた張りぼての監督官
   haribote(ctx, cx, cy, R, t) {
     const sw = Math.sin(t / 18) * .05;
     ctx.save(); ctx.translate(cx, cy + R * .9); ctx.rotate(sw);
@@ -306,7 +319,7 @@ export const ENEMY_HQ = {
     ctx.fillStyle = '#e0b030'; ctx.fillRect(-R * .3, -R * .82, R * .6, R * .12); ctx.fillStyle = '#2a1a00'; ctx.font = `bold ${R * .09}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('保安監督者？', 0, -R * .76);
     ctx.restore();
   },
-  // キョリナシ・ゾンビ：保安距離を無視して家や学校に近づく
+  // ジュウメートル・ゾンビ：保安距離を無視して家や学校に近づく
   chikazuki(ctx, cx, cy, R, t) {
     const lean = Math.sin(t / 14) * R * .05;
     ctx.fillStyle = lin(ctx, 0, cy - R, 0, cy + R, ['#9ab88a', '#5a7a4a']);
@@ -338,7 +351,7 @@ export const ENEMY_HQ = {
     ctx.fillStyle = '#5a4030'; [-1, 1].forEach(k => ctx.fillRect(cx + k * R * .78 - R * .08, cy - R * .2 + j, R * .16, R * .5));
     ctx.fillStyle = '#fff'; ctx.font = `bold ${R * .13}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('空地', cx + R * .02, cy + R * .45 + j); ctx.fillStyle = '#ff4030'; ctx.font = `bold ${R * .2}px sans-serif`; ctx.fillText('×', cx + R * .3, cy + R * .45 + j);
   },
-  // ムヒョウジ・プレート：文字も色もでたらめな看板の魔物
+  // レイテンサン・プレート：文字も色もでたらめな看板の魔物
   muhyouji(ctx, cx, cy, R, t) {
     const sw = Math.sin(t / 20) * .06;
     ctx.save(); ctx.translate(cx, cy + R * .9); ctx.rotate(sw);
@@ -389,7 +402,7 @@ export const ENEMY_HQ = {
     ctx.restore();
     ctx.fillStyle = steel(cx - R * .3, cx + R * .3); [-1, 1].forEach(k => ctx.fillRect(cx + k * R * .22 - R * .1, cy + R * .48, R * .2, R * .42));
   },
-  // ツメスギ・ボトル：口いっぱいまで詰めてあふれている容器
+  // キュウジュウハチ・ボトル：口いっぱいまで詰めてあふれている容器
   tsumesugi(ctx, cx, cy, R, t) {
     const wob = Math.sin(t / 12) * .05;
     ctx.save(); ctx.translate(cx, cy + R * .2); ctx.rotate(wob);
@@ -424,7 +437,7 @@ export const ENEMY_HQ = {
     ctx.fillStyle = '#111'; ctx.fillRect(cx + R * .7, cy - R * .2 - b, R * .3, R * .3); ctx.strokeStyle = '#ff4030'; ctx.lineWidth = R * .05; ctx.beginPath(); ctx.moveTo(cx + R * .7, cy - R * .2 - b); ctx.lineTo(cx + R, cy + R * .1 - b); ctx.stroke();
     eyes(ctx, cx - R * .1, cy + R * .3 - b, R * .25, R * .07);
   },
-  // ワンマン・ローリー：資格者のいない一人走りのタンクローリー
+  // フタリノリ・ローリー：資格者のいない一人走りのタンクローリー
   wanman(ctx, cx, cy, R, t) {
     const b = Math.sin(t / 6) * R * .02;
     ctx.fillStyle = lin(ctx, 0, cy - R * .5, 0, cy + R * .3, ['#f0f0f0', '#b8b8c0']); ctx.beginPath(); ctx.ellipse(cx - R * .15, cy - R * .05 + b, R * .65, R * .35, 0, 0, 7); ctx.fill();
@@ -437,7 +450,7 @@ export const ENEMY_HQ = {
     ctx.fillStyle = '#111'; ctx.fillRect(cx + R * .8, cy - R * .6 + b, R * .18, R * .18); ctx.fillStyle = '#f0d020'; ctx.font = `bold ${R * .15}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('危', cx + R * .89, cy - R * .51 + b);
     ctx.fillStyle = '#fff'; ctx.font = `bold ${R * .16}px sans-serif`; ctx.fillText('1人', cx - R * .15, cy - R * .2 + b);
   },
-  // ムチャハコビ団長：背中に山ほど荷を積んだ運び屋の大男
+  // サンメートル団長：背中に山ほど荷を積んだ運び屋の大男
   muchahakobi(ctx, cx, cy, R, t) {
     const sw = Math.sin(t / 16) * .06;
     ctx.save(); ctx.translate(cx, cy + R * 1.0); ctx.rotate(sw); ctx.scale(.72, .72);
@@ -519,7 +532,7 @@ export const ENEMY_HQ = {
     for (let i = 0; i < 4; i++) { const a = t / 25 + i * 1.6, x = cx + Math.cos(a) * R * .85, y = cy + Math.sin(a * 1.3) * R * .4; ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.fillStyle = '#fffbea'; ctx.fillRect(-R * .12, -R * .08, R * .2, R * .16); ctx.fillStyle = '#c02020'; ctx.fillRect(-R * .1, -R * .02, R * .16, R * .02); ctx.restore(); }
     ctx.save(); ctx.translate(cx - R * .6, cy + R * .1 + br); ctx.rotate(-.2); ctx.fillStyle = '#fffbea'; ctx.fillRect(-R * .2, -R * .25, R * .4, R * .5); ctx.strokeStyle = '#c02020'; ctx.lineWidth = R * .05; ctx.beginPath(); ctx.moveTo(-R * .15, -R * .2); ctx.lineTo(R * .15, R * .2); ctx.moveTo(R * .15, -R * .2); ctx.lineTo(-R * .15, R * .2); ctx.stroke(); ctx.fillStyle = '#333'; ctx.font = `bold ${R * .1}px sans-serif`; ctx.textAlign = 'center'; ctx.fillText('届出', 0, -R * .28); ctx.restore();
   },
-  // アサボリ・モグラ：地下タンクを浅く埋めるモグラ
+  // レイテンロク・モグラ：地下タンクを浅く埋めるモグラ
   asabori(ctx, cx, cy, R, t) {
     const dig = Math.sin(t / 6) * .3;
     ctx.fillStyle = '#7a5a3a'; ctx.beginPath(); ctx.ellipse(cx, cy + R * .78, R * .95, R * .16, 0, 0, 7); ctx.fill();
@@ -531,7 +544,7 @@ export const ENEMY_HQ = {
     ctx.save(); ctx.translate(cx - R * .6, cy + R * .2); ctx.rotate(-.6 + dig); ctx.fillStyle = '#8a6a3a'; ctx.fillRect(-R * .03, -R * .6, R * .06, R * .6); ctx.fillStyle = '#aaa'; ctx.beginPath(); ctx.moveTo(-R * .12, -R * .6); ctx.lineTo(R * .12, -R * .6); ctx.lineTo(0, -R * .82); ctx.fill(); ctx.restore();
     ctx.fillStyle = '#e8b0b0'; [-1, 1].forEach(k => { ctx.beginPath(); ctx.ellipse(cx - R * .2 + k * R * .35, cy + R * .3, R * .12, R * .08, 0, 0, 7); ctx.fill(); });
   },
-  // ツツミヤブリ・ガエル：防油堤をけずるカエル
+  // ヒャクジュウ・ガエル：防油堤をけずるカエル
   tsutsumiyaburi(ctx, cx, cy, R, t) {
     const hop = Math.abs(Math.sin(t / 9)) * R * .08;
     ctx.fillStyle = '#9a9aa8'; ctx.fillRect(cx - R * .95, cy + R * .45, R * .35, R * .35); ctx.fillRect(cx + R * .6, cy + R * .6, R * .35, R * .2);
@@ -544,7 +557,7 @@ export const ENEMY_HQ = {
     ctx.strokeStyle = '#2a5a1a'; ctx.lineWidth = R * .04; ctx.beginPath(); ctx.arc(cx, cy + R * .02 - hop, R * .28, .3, 2.8); ctx.stroke();
     ctx.fillStyle = '#5aa83a'; [-1, 1].forEach(k => { ctx.beginPath(); ctx.ellipse(cx + k * R * .55, cy + R * .62, R * .22, R * .1, 0, 0, 7); ctx.fill(); });
   },
-  // シキリナシ・タンク：仕切り板を放り出したふくれたタンク
+  // ヨンセンリットル・タンク：仕切り板を放り出したふくれたタンク
   shikirinashi(ctx, cx, cy, R, t) {
     const pu = Math.sin(t / 10) * R * .04;
     ctx.fillStyle = lin(ctx, 0, cy - R * .5, 0, cy + R * .4, ['#f4f4f8', '#a8acb8']); ctx.beginPath(); ctx.ellipse(cx, cy, R * (.78 + pu / R), R * (.48 + pu / R), 0, 0, 7); ctx.fill();
@@ -576,7 +589,7 @@ export const ENEMY_HQ = {
     ctx.fillStyle = lin(ctx, 0, cy - R, 0, cy - R * .6, ['#e0e4ec', '#8a90a0']); rr(ctx, cx - R * .25, cy - R * 1.05 + fl, R * .6, R * .38, R * .1); ctx.fill(); ctx.fillStyle = '#d83a2a'; ctx.fillRect(cx - R * .25, cy - R * .9 + fl, R * .6, R * .05);
     ctx.fillStyle = '#fff'; ctx.font = `bold ${R * .18}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('2F', cx + R * .7, cy - R * .7);
   },
-  // ヨッツメ・ポット：4つ目の小さなタンクを頭にのせるポット
+  // ロッピャク・ポット：4つ目の小さなタンクを頭にのせるポット
   yottsume(ctx, cx, cy, R, t) {
     const b = Math.sin(t / 10) * R * .03;
     ctx.fillStyle = lin(ctx, cx - R * .5, 0, cx + R * .5, 0, ['#c8d0e0', '#7a8498']); ctx.beginPath(); ctx.ellipse(cx, cy + R * .35, R * .5, R * .45, 0, 0, 7); ctx.fill();
@@ -599,7 +612,7 @@ export const ENEMY_HQ = {
     ctx.strokeStyle = 'rgba(180,200,120,.6)'; ctx.lineWidth = R * .03; for (let i = 0; i < 3; i++) { const y = cy - R * .55 - ((t / 2 + i * 15) % 40) / 40 * R * .5; ctx.beginPath(); ctx.moveTo(cx - R * .1 + i * R * .1, y); ctx.quadraticCurveTo(cx + i * R * .1, y - R * .1, cx - R * .1 + i * R * .1, y - R * .2); ctx.stroke(); }
     ctx.fillStyle = '#5a8a3a'; [-.8, -.6, .65, .85].forEach(x => { ctx.beginPath(); ctx.moveTo(cx + R * x, cy + R * .9); ctx.lineTo(cx + R * x + R * .05, cy + R * .65); ctx.lineTo(cx + R * x + R * .1, cy + R * .9); ctx.fill(); });
   },
-  // ツメカエ・ショウニン：店で詰め替えをする商人
+  // ジュウゴバイ・ショウニン：店で詰め替えをする商人
   tsumekae(ctx, cx, cy, R, t) {
     const pour = Math.sin(t / 8) * .1;
     ctx.fillStyle = '#7a5a3a'; ctx.fillRect(cx - R * .9, cy + R * .45, R * 1.8, R * .12);
@@ -727,7 +740,7 @@ export const ENEMY_HQ = {
     ctx.fillStyle = '#fffbe0'; ctx.beginPath(); ctx.arc(cx, cy - R * .15 + b, R * .15, 0, 7); ctx.fill(); ctx.fillStyle = '#2a4a1a'; ctx.font = `bold ${R * .2}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('1', cx, cy - R * .14 + b);
     ctx.fillStyle = '#ffb020'; ctx.beginPath(); ctx.arc(cx - R * .55, cy + R * .5, R * .07, 0, 7); ctx.fill(); ctx.fillStyle = '#8a4a2a'; ctx.beginPath(); ctx.arc(cx + R * .45, cy + R * .78, R * .07, 0, 7); ctx.fill();
   },
-  // ネツクイ・ナベ：ふたを鳴らし、かまどの熱を食べる大なべ
+  // ヨンテンニ・ナベ：ふたを鳴らし、かまどの熱を食べる大なべ
   netsukui(ctx, cx, cy, R, t) {
     const j = Math.floor(t / 4) % 2 ? R * .04 : 0;
     ctx.fillStyle = '#5a4a3a'; ctx.fillRect(cx - R * .7, cy + R * .6, R * 1.4, R * .3);
@@ -792,7 +805,7 @@ export const ENEMY_HQ = {
     ctx.save(); ctx.translate(cx + R * .55, cy); ctx.rotate(-.5 + Math.sin(t / 12) * .1); ctx.fillStyle = '#8a5a3a'; ctx.fillRect(-R * .04, -R * .8, R * .08, R * .75); ctx.fillStyle = 'rgba(170,80,20,.8)'; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.arc((i % 2 ? 1 : -1) * R * .03, -R * (.2 + i * .15), R * .04, 0, 7); ctx.fill(); } ctx.fillStyle = '#4a3a2a'; ctx.fillRect(-R * .12, -R * .07, R * .24, R * .06); ctx.restore();
     ctx.fillStyle = '#a04a1a'; for (let i = 0; i < 3; i++) { const p = ((t / 3 + i * 12) % 36) / 36; ctx.fillRect(cx - R * .2 + i * R * .2, cy + R * .4 + p * R * .5, R * .03, R * .03); }
   },
-  // スッパニガ・ゼリー：半分すっぱい（黄）、半分にがい（青）のゼリー
+  // ペーハーナナ・ゼリー：半分すっぱい（黄）、半分にがい（青）のゼリー
   suppaniga(ctx, cx, cy, R, t) {
     const w = Math.sin(t / 8) * R * .03;
     ctx.save(); ctx.beginPath(); ctx.moveTo(cx - R * .7, cy + R * .75); ctx.quadraticCurveTo(cx - R * .8 - w, cy - R * .3, cx, cy - R * .6); ctx.quadraticCurveTo(cx + R * .8 + w, cy - R * .3, cx + R * .7, cy + R * .75); ctx.closePath(); ctx.clip();
@@ -1328,6 +1341,8 @@ const _big = document.createElement('canvas');
 export function drawEnemyDot(ctx, id, cx, cy, R, t, fallback, res = 110) {
   const S = Math.ceil(R * 2.6); _big.width = _big.height = 360; const b = _big.getContext('2d'); b.clearRect(0, 0, 360, 360);
   drawEnemyHQ(b, id, 180, 190, 125, t, fallback);
+  // 仕上げ：上からやわらかい光、下にかげ（体の形にだけ重ねる）
+  b.save(); b.globalCompositeOperation = 'source-atop'; const sh = b.createLinearGradient(0, 40, 0, S - 30); sh.addColorStop(0, 'rgba(255,255,240,.22)'); sh.addColorStop(.45, 'rgba(255,255,255,0)'); sh.addColorStop(.78, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(20,10,40,.22)'); b.fillStyle = sh; b.fillRect(0, 0, S, S); b.restore();
   const cut = { hibana: 30, kemurin: 175, wisp: 190, steamdragon: 150 }[id] || 120;
   const px = pixelate(_big, res, res, { levels: 8, cut, outline: id !== 'hibana' && id !== 'wisp' });
   ctx.save(); ctx.imageSmoothingEnabled = false; ctx.drawImage(px, cx - S / 2, cy - S / 2 - R * .05, S, S); ctx.restore();
@@ -1353,30 +1368,1035 @@ export function outlined(src, w = 6, color = [90, 58, 42], cut = 150) {
 }
 const _soft = document.createElement('canvas');
 const _softCache = {}; // 敵ごとに、縁取りした絵を3フレームのあいだ使い回す（iPhoneでの負担を減らす）
-export function drawEnemySoft(ctx, id, cx, cy, R, t, fallback) {
-  const S = 360, k0 = R * 2.6 / S, c = _softCache[id];
-  if (c && t >= c.t && t - c.t < 3) { ctx.save(); ctx.fillStyle = 'rgba(30,40,70,.22)'; ctx.beginPath(); ctx.ellipse(cx, cy + R * 1.08, R * .62, R * .11, 0, 0, 7); ctx.fill(); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(c.img, cx - S * k0 / 2, cy - S * k0 / 2 - R * .05, S * k0, S * k0); ctx.restore(); return; }
+// まものあて（シルエット当て）のヒント：その魔物の札の言葉
+export function enemyKeywords(id, name = '') { const c = document.createElement('canvas'); c.width = c.height = 360; _tagLog = []; try { drawEnemySoft(c.getContext('2d'), id, 180, 180, 120, 10, null, false, true); } catch (e) { } const nm = name.replace(/[・（）()\s]/g, ''); const r = [...new Set(_tagLog)].filter(s => !/^[A-Za-z?？Zz!！。…]+$/.test(s) && !/^[^\u3040-\u30ff\u4e00-\u9fff0-9]$/.test(s) && !(s.length >= 2 && nm.includes(s.replace(/[・\s]/g, '')))); _tagLog = null; return id.startsWith('enjou') ? [] : r; }
+// シルエット（黒くぬった姿）
+export function drawEnemySilhouette(ctx, id, cx, cy, R) { const c = document.createElement('canvas'); c.width = ctx.canvas.width; c.height = ctx.canvas.height; const b = c.getContext('2d'); drawEnemySoft(b, id, cx, cy, R, 10, null, true); b.globalCompositeOperation = 'source-in'; b.fillStyle = '#1c1830'; b.fillRect(0, 0, c.width, c.height); ctx.drawImage(c, 0, 0); }
+export function drawEnemySoft(ctx, id, cx, cy, R, t, fallback, small = false, fresh = false) {
+  const S = 360, k0 = R * 2.6 / S, key = small ? id + '#s' : id, c = _softCache[key];
+  if (!fresh && c && t >= c.t && t - c.t < 3) { ctx.save(); ctx.fillStyle = 'rgba(30,40,70,.22)'; ctx.beginPath(); ctx.ellipse(cx, cy + R * 1.08, R * .62, R * .11, 0, 0, 7); ctx.fill(); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(c.img, cx - S * k0 / 2, cy - S * k0 / 2 - R * .05, S * k0, S * k0); ctx.restore(); return; }
   _soft.width = _soft.height = S; const b = _soft.getContext('2d'); b.clearRect(0, 0, S, S);
   if (!b.__num) { // 鎧の数字（指定数量など）は大きく、縁取りして読みやすく
     const ft = b.fillText.bind(b); b.__num = true;
     b.fillText = function (txt, x, y, mw) {
+      if (_noTag && !/^[0-9][0-9,]*$/.test(String(txt))) return; // 小さい仲間は数字だけ
+      if (_tagLog && String(txt).trim()) _tagLog.push(String(txt).trim());
       if (/^[0-9][0-9,]*$/.test(String(txt))) { const f = this.font, m = f.match(/([0-9.]+)px/); if (m) { this.save(); this.font = f.replace(m[0], (parseFloat(m[0]) * 1.4).toFixed(1) + 'px'); this.lineJoin = 'round'; this.lineWidth = parseFloat(m[1]) * .32; this.strokeStyle = 'rgba(40,20,10,.95)'; this.strokeText(txt, x, y); this.fillStyle = '#fff'; ft(txt, x, y); this.restore(); return; } }
       return ft(txt, x, y, mw);
     };
   }
-  drawEnemyHQ(b, id, 180, 190, 125, t, fallback);
+  _noTag = small; drawEnemyHQ(b, id, 180, 190, 125, t, fallback); _noTag = false;
   const k = R * 2.6 / S, cut = { hibana: 255, wisp: 255, kemurin: 200, steamdragon: 170 }[id] || 150;
   ctx.save(); ctx.fillStyle = 'rgba(30,40,70,.22)'; ctx.beginPath(); ctx.ellipse(cx, cy + R * 1.08, R * .62, R * .11, 0, 0, 7); ctx.fill(); ctx.restore();
   let img = cut >= 255 ? _soft : outlined(_soft, 8, [70, 44, 30], cut);
   if (img === _soft) { const cp = document.createElement('canvas'); cp.width = cp.height = S; cp.getContext('2d').drawImage(_soft, 0, 0); img = cp; }
-  _softCache[id] = { t, img };
+  _softCache[key] = { t, img };
   ctx.save(); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(img, cx - S * k / 2, cy - S * k / 2 - R * .05, S * k, S * k); ctx.restore();
 }
 export function characterSoft(look, dir = 'down', fr = 0) {
   const c = document.createElement('canvas'); c.width = 256; c.height = 384;
-  const x = c.getContext('2d'); x.save(); x.translate(128, 384); x.scale(.92, .92); x.translate(-128, -384 + 6); drawCharacter(x, 256, 384, look, dir, false, fr); x.restore();
+  const x = c.getContext('2d'); x.save(); x.translate(128, 384); x.scale(.83, .83); x.translate(-128, -384 + 6); drawCharacter(x, 256, 384, look, dir, false, fr); x.restore();
   return outlined(c, 7, [80, 52, 38], 140);
 }
+
+// ---- 魔物の描き直し案（見本）。ぷにっとした形・つや・縁取り・表情 ----
+function cuteBody(ctx, cx, cy, R, base, w = 1, h = 1) {
+  const rx = R * .95 * w, ry = R * .82 * h, by = cy + R * .18;
+  ctx.save();
+  ctx.beginPath(); ctx.moveTo(cx - rx, by + ry * .35);
+  ctx.bezierCurveTo(cx - rx * 1.08, by - ry * .5, cx - rx * .55, by - ry * 1.18, cx, by - ry * 1.15);
+  ctx.bezierCurveTo(cx + rx * .55, by - ry * 1.18, cx + rx * 1.08, by - ry * .5, cx + rx, by + ry * .35);
+  ctx.bezierCurveTo(cx + rx * .9, by + ry * .78, cx - rx * .9, by + ry * .78, cx - rx, by + ry * .35); ctx.closePath();
+  const g = ctx.createRadialGradient(cx - rx * .35, by - ry * .55, R * .05, cx, by, R * 1.25); g.addColorStop(0, shade(base, .5)); g.addColorStop(.5, base); g.addColorStop(1, shade(base, -.42));
+  ctx.fillStyle = g; ctx.fill(); ctx.lineWidth = R * .05; ctx.strokeStyle = shade(base, -.6); ctx.stroke();
+  ctx.clip();
+  ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.beginPath(); ctx.ellipse(cx + rx * .2, by + ry * .9, rx * 1.1, ry * .5, 0, 0, 7); ctx.fill(); // 照り返し
+  ctx.restore();
+  ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.beginPath(); ctx.ellipse(cx - rx * .48, by - ry * .62, rx * .16, ry * .1, -.6, 0, 7); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.beginPath(); ctx.arc(cx - rx * .25, by - ry * .78, R * .035, 0, 7); ctx.fill();
+}
+function cuteFace(ctx, cx, cy, R, mood = 'smile', look = 0) {
+  eyes(ctx, cx, cy, R * .27, R * .13, look);
+  ctx.fillStyle = 'rgba(255,110,130,.45)'; [-1, 1].forEach(s => { ctx.beginPath(); ctx.ellipse(cx + s * R * .48, cy + R * .2, R * .11, R * .06, 0, 0, 7); ctx.fill(); });
+  ctx.strokeStyle = '#3a2228'; ctx.lineWidth = R * .04; ctx.lineCap = 'round'; ctx.beginPath();
+  const my = cy + R * .24;
+  if (mood === 'o') { ctx.fillStyle = '#5a2430'; ctx.ellipse(cx, my, R * .06, R * .08, 0, 0, 7); ctx.fill(); return; }
+  if (mood === 'smug') { ctx.moveTo(cx - R * .1, my); ctx.quadraticCurveTo(cx + R * .02, my + R * .06, cx + R * .14, my - R * .05); ctx.stroke(); return; }
+  ctx.moveTo(cx - R * .1, my - R * .02); ctx.quadraticCurveTo(cx - R * .05, my + R * .07, cx, my); ctx.quadraticCurveTo(cx + R * .05, my + R * .07, cx + R * .1, my - R * .02); ctx.stroke();
+}
+
+// 札（覚える数字や言葉を書く）と、大きな×
+let _noTag = false, _tagLog = null; // 仲間として小さく出すときは札を描かない／まものあて用に札の言葉を集める
+function tag(ctx, x, y, text, R, opt = {}) {
+  if (_tagLog) _tagLog.push(text);
+  if (_noTag) return;
+  const fs = R * Math.max(opt.fs || .15, .17), w = Math.max(R * .3, ctx.measureText ? (ctx.font = `bold ${fs}px sans-serif`, ctx.measureText(text).width + R * .14) : R * .6), h = fs * 1.6;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(opt.rot || 0); ctx.fillStyle = opt.bg || '#fffbea'; rr(ctx, -w / 2, -h / 2, w, h, R * .05); ctx.fill(); ctx.strokeStyle = opt.line || '#8a6a3a'; ctx.lineWidth = R * .022; ctx.stroke();
+  ctx.fillStyle = opt.color || '#c33'; ctx.font = `bold ${fs}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 0, fs * .06); ctx.restore();
+}
+function bigX(ctx, x, y, r, w) { ctx.save(); ctx.strokeStyle = '#d22'; ctx.lineWidth = w || r * .28; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x - r, y - r); ctx.lineTo(x + r, y + r); ctx.moveTo(x + r, y - r); ctx.lineTo(x - r, y + r); ctx.stroke(); ctx.restore(); }
+function crate(ctx, x, y, w, h, R) { ctx.fillStyle = lin(ctx, x, y, x, y + h, ['#d8a868', '#9a6a34']); rr(ctx, x, y, w, h, R * .04); ctx.fill(); ctx.strokeStyle = '#6a4420'; ctx.lineWidth = R * .03; ctx.stroke(); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + w, y + h); ctx.stroke(); }
+function can(ctx, x, y, w, h, color, R) { ctx.fillStyle = lin(ctx, x, 0, x + w, 0, [shade(color, .3), color, shade(color, -.35)]); rr(ctx, x, y, w, h, R * .05); ctx.fill(); ctx.strokeStyle = shade(color, -.6); ctx.lineWidth = R * .025; ctx.stroke(); ctx.fillStyle = shade(color, -.5); ctx.fillRect(x + w * .6, y - h * .12, w * .25, h * .12); }
+
+function flame(ctx, x, y, r, t, c0 = '#fff3a0', c1 = '#ff8a2a') { const f = Math.sin(t / 5 + x) * r * .08; const g = ctx.createRadialGradient(x, y + r * .2, r * .05, x, y, r); g.addColorStop(0, c0); g.addColorStop(1, c1); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x, y - r - f); ctx.quadraticCurveTo(x + r * .75, y - r * .1, x + r * .5, y + r * .45); ctx.quadraticCurveTo(x, y + r * .75, x - r * .5, y + r * .45); ctx.quadraticCurveTo(x - r * .75, y - r * .1, x, y - r - f); ctx.fill(); }
+function txt(ctx, x, y, text, size, color = '#333') { ctx.fillStyle = color; ctx.font = `bold ${size}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, x, y); }
+
+// 品名ごとの決まり：色・武器・鎧の数字・水に溶けるなら青いしずく
+function weapon(ctx, x, y, R, kind, t) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(-.35 + Math.sin(t / 12) * .05); ctx.lineCap = 'round';
+  const rod = (len, c = '#8a5a2a') => { ctx.strokeStyle = shade(c, -.5); ctx.lineWidth = R * .09; ctx.beginPath(); ctx.moveTo(0, R * .45); ctx.lineTo(0, -len); ctx.stroke(); ctx.strokeStyle = c; ctx.lineWidth = R * .055; ctx.stroke(); };
+  const blade = (pts, c) => { ctx.fillStyle = c; ctx.beginPath(); pts.forEach(([a, b], i) => i ? ctx.lineTo(a * R, b * R) : ctx.moveTo(a * R, b * R)); ctx.closePath(); ctx.fill(); ctx.strokeStyle = shade(c, -.55); ctx.lineWidth = R * .025; ctx.stroke(); };
+  if (kind === 'dagger') { rod(.05, '#4a2a5a'); ctx.fillStyle = '#d0a040'; ctx.fillRect(-R * .14, R * .02, R * .28, R * .06); blade([[-.06, 0], [.06, 0], [0, -.42]], '#b080e0'); }
+  else if (kind === 'rapier') { rod(.05, '#6a2a1a'); ctx.strokeStyle = '#d0a040'; ctx.lineWidth = R * .03; ctx.beginPath(); ctx.arc(0, R * .05, R * .1, Math.PI, 0); ctx.stroke(); blade([[-.025, 0], [.025, 0], [0, -.85]], '#f0f0f8'); }
+  else if (kind === 'staff') { rod(.6, '#c8b8e8'); ctx.fillStyle = 'rgba(180,230,255,.95)'; ctx.beginPath(); ctx.arc(0, -R * .68, R * .12, 0, 7); ctx.fill(); ctx.strokeStyle = '#5a8ab8'; ctx.lineWidth = R * .025; ctx.stroke(); }
+  else if (kind === 'spear') { rod(.6); blade([[-.08, -.55], [.08, -.55], [0, -.82]], '#f0f0f8'); ctx.fillStyle = '#f2c43a'; ctx.fillRect(-R * .06, -R * .57, R * .12, R * .05); }
+  else if (kind === 'axe') { rod(.6); blade([[0, -.6], [.32, -.72], [.36, -.45], [.32, -.2], [0, -.32]], '#d8dde2'); }
+  else if (kind === 'hammer') { rod(.5); ctx.fillStyle = lin(ctx, 0, -R * .75, 0, -R * .45, ['#b8c0c8', '#6a727a']); rr(ctx, -R * .25, -R * .75, R * .5, R * .3, R * .05); ctx.fill(); ctx.strokeStyle = '#3a424a'; ctx.lineWidth = R * .03; ctx.stroke(); }
+  else if (kind === 'bow') { ctx.strokeStyle = '#6a4a1a'; ctx.lineWidth = R * .06; ctx.beginPath(); ctx.arc(-R * .3, -R * .15, R * .55, -1.1, 1.1); ctx.stroke(); ctx.strokeStyle = '#eee'; ctx.lineWidth = R * .015; ctx.beginPath(); ctx.moveTo(-R * .3 + Math.cos(-1.1) * R * .55, -R * .15 + Math.sin(-1.1) * R * .55); ctx.lineTo(-R * .3 + Math.cos(1.1) * R * .55, -R * .15 + Math.sin(1.1) * R * .55); ctx.stroke(); }
+  ctx.restore();
+}
+function drop(ctx, x, y, r) { ctx.fillStyle = lin(ctx, 0, y - r, 0, y + r, ['#9ad8ff', '#2a7ad8']); ctx.beginPath(); ctx.moveTo(x, y - r * 1.3); ctx.quadraticCurveTo(x + r, y, x, y + r * .8); ctx.quadraticCurveTo(x - r, y, x, y - r * 1.3); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = r * .2; ctx.stroke(); }
+const HCOL = { toku: ['#7a4aa0', 'dagger'], s1: ['#e85040', 'rapier'], alc: ['#b8e0f8', 'staff'], s2: ['#f2c43a', 'spear'], s3: ['#a8703a', 'axe'], s4: ['#9098a2', 'hammer'], oil: ['#5ab04a', 'bow'] };
+function hfolk(ctx, cx, cy, R, t, cls, num, o = {}) {
+  const [c, w] = HCOL[cls], k = o.s || 1, bx = cx - R * .12, by = cy + R * .02;
+  weapon(ctx, cx + R * .62, cy + R * .1, R * k, w, t);
+  if (o.under) o.under();
+  cuteBody(ctx, bx, by, R * .62 * k, c);
+  cuteFace(ctx, bx, by - R * .06 * k, R * .62 * k, o.mood || 'smile');
+  if (num && _tagLog) _tagLog.push(num);
+  if (num) { const y = by + R * .36 * k; const pw = R * (.3 + num.length * .07); ctx.fillStyle = lin(ctx, 0, y, 0, y + R * .2, ['#f4f4f8', '#b8bcc8']); rr(ctx, bx - pw / 2, y, pw, R * .2, R * .06); ctx.fill(); ctx.strokeStyle = '#4a4e5a'; ctx.lineWidth = R * .025; ctx.stroke(); txt(ctx, bx, y + R * .105, num, R * .12, '#2a2e3a'); }
+  if (o.sol) drop(ctx, bx - R * .5 * k, by + R * .25 * k, R * .1);
+  return [bx, by];
+}
+function crown(ctx, x, y, w, R) { ctx.fillStyle = lin(ctx, 0, y - w * .5, 0, y, ['#ffe680', '#d8a020']); ctx.beginPath(); ctx.moveTo(x - w / 2, y); for (let i = 0; i <= 4; i++) ctx.lineTo(x - w / 2 + i * w / 4, y - w * (i % 2 ? .28 : .55)); ctx.lineTo(x + w / 2, y); ctx.closePath(); ctx.fill(); ctx.strokeStyle = '#8a6418'; ctx.lineWidth = R * .03; ctx.stroke(); }
+function sleepy(ctx, x, y, gap, r) { ctx.strokeStyle = '#2a2a3a'; ctx.lineWidth = r * .35; ctx.lineCap = 'round'; [-1, 1].forEach(s => { ctx.beginPath(); ctx.arc(x + s * gap, y - r * .2, r * .8, .3, Math.PI - .3); ctx.stroke(); }); }
+
+function gem(ctx, x, y, r, c) { ctx.fillStyle = lin(ctx, x - r, y - r, x + r, y + r, [shade(c, .5), c, shade(c, -.3)]); ctx.beginPath(); ctx.moveTo(x, y - r * 1.3); ctx.lineTo(x + r, y - r * .3); ctx.lineTo(x + r * .7, y + r); ctx.lineTo(x - r * .7, y + r); ctx.lineTo(x - r, y - r * .3); ctx.closePath(); ctx.fill(); ctx.strokeStyle = shade(c, -.55); ctx.lineWidth = r * .08; ctx.stroke(); ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.beginPath(); ctx.moveTo(x - r * .5, y - r * .4); ctx.lineTo(x - r * .1, y - r * 1.0); ctx.lineTo(x, y - r * .3); ctx.fill(); }
+function bubbleO2(ctx, x, y, r, t, i = 0) { const k = (t / 25 + i * .3) % 1; ctx.fillStyle = `rgba(200,235,255,${.95 - k * .6})`; ctx.beginPath(); ctx.arc(x, y - k * r * 4, r, 0, 7); ctx.fill(); ctx.strokeStyle = 'rgba(60,140,210,.8)'; ctx.lineWidth = r * .12; ctx.stroke(); txt(ctx, x, y - k * r * 4, 'O₂', r * .8, '#2a6ab8'); }
+function ghost(ctx, cx, cy, R, c, t) { const w = Math.sin(t / 10) * R * .03; ctx.fillStyle = lin(ctx, 0, cy - R, 0, cy + R, [shade(c, .4), c]); ctx.beginPath(); ctx.moveTo(cx - R * .6, cy + R * .5); ctx.lineTo(cx - R * .6, cy - R * .1); ctx.arc(cx, cy - R * .1, R * .6, Math.PI, 0); ctx.lineTo(cx + R * .6, cy + R * .5); for (let i = 0; i < 4; i++) ctx.quadraticCurveTo(cx + R * (.45 - i * .3), cy + R * .7 + (i % 2 ? w : -w), cx + R * (.3 - i * .3), cy + R * .5); ctx.closePath(); ctx.fill(); ctx.strokeStyle = shade(c, -.55); ctx.lineWidth = R * .035; ctx.stroke(); }
+function wings(ctx, cx, cy, R, c, t) { const f = Math.sin(t / 8) * .12; [-1, 1].forEach(s => { ctx.save(); ctx.translate(cx + s * R * .42, cy - R * .1); ctx.scale(s * .88, .95); ctx.rotate(-f); for (let i = 0; i < 4; i++) { ctx.fillStyle = shade(c, -i * .08); ctx.beginPath(); ctx.ellipse(R * (.25 + i * .12), -R * (.1 - i * .12), R * .4, R * .12, -.6 + i * .3, 0, 7); ctx.fill(); ctx.strokeStyle = shade(c, -.5); ctx.lineWidth = R * .02; ctx.stroke(); } ctx.restore(); }); }
+export const ENEMY_V2 = {
+  // ケムリン：もこもこの雲。けむりのしっぽ
+  kemurin(ctx, cx, cy, R, t) {
+    const puffs = [[-.5, .1, .42], [.5, .1, .42], [-.25, -.25, .45], [.25, -.28, .45], [0, .15, .55], [-.6, .32, .3], [.6, .32, .3]];
+    const base = '#e7e8ef', b = Math.sin(t / 12) * R * .02;
+    ctx.save(); ctx.lineWidth = R * .05; ctx.strokeStyle = '#8a8c9c';
+    puffs.forEach(([x, y, r]) => { ctx.beginPath(); ctx.arc(cx + x * R, cy + y * R + b, r * R, 0, 7); ctx.stroke(); });
+    puffs.forEach(([x, y, r]) => { const g = ctx.createRadialGradient(cx + x * R - r * R * .4, cy + y * R - r * R * .4 + b, r * R * .1, cx + x * R, cy + y * R + b, r * R); g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#b9bccb'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx + x * R, cy + y * R + b, r * R, 0, 7); ctx.fill(); });
+    ctx.restore();
+    for (let i = 0; i < 3; i++) { const k = ((t / 40 + i / 3) % 1); ctx.fillStyle = `rgba(190,192,205,${.7 * (1 - k)})`; ctx.beginPath(); ctx.arc(cx + R * (.75 + k * .4), cy + R * (.5 - k * .5), R * (.08 + k * .1), 0, 7); ctx.fill(); }
+    cuteFace(ctx, cx, cy + R * .02 + b, R, 'smile');
+  },
+  // ナゾノエキタイ：色が変わり続けるぷにぷに。おでこに「？」のバッジ
+  nazono(ctx, cx, cy, R, t) {
+    const hue = (t * 2) % 360; cuteBody(ctx, cx, cy, R, hslToHex(hue, .55, .6));
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = '#5a4a8a'; ctx.lineWidth = R * .03; ctx.beginPath(); ctx.arc(cx, cy - R * .48, R * .17, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#5a4a8a'; ctx.font = `bold ${R * .24}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('?', cx, cy - R * .46);
+    cuteFace(ctx, cx, cy + R * .02, R, 'o', Math.sin(t / 14));
+    ctx.fillStyle = 'rgba(140,200,255,.9)'; ctx.beginPath(); ctx.moveTo(cx + R * .62, cy - R * .2); ctx.quadraticCurveTo(cx + R * .7, cy - R * .02, cx + R * .62, cy + R * .02); ctx.quadraticCurveTo(cx + R * .54, cy - R * .02, cx + R * .62, cy - R * .2); ctx.fill();
+  },
+  // ニセラベル・スライム：つけひげで変装したスライム。ななめの「灯油?」のたすき
+  niselabel(ctx, cx, cy, R, t) {
+    cuteBody(ctx, cx, cy, R, '#46c26a');
+    cuteFace(ctx, cx, cy - R * .05, R, 'smug', Math.sin(t / 15));
+    ctx.fillStyle = '#3a2418'; [-1, 1].forEach(s => { ctx.beginPath(); ctx.ellipse(cx + s * R * .12, cy + R * .14, R * .13, R * .05, s * .35, 0, 7); ctx.fill(); }); // つけひげ
+    ctx.save(); ctx.translate(cx, cy + R * .48); ctx.rotate(-.28 + Math.sin(t / 20) * .04);
+    ctx.fillStyle = lin(ctx, 0, -R * .12, 0, R * .12, ['#fffbea', '#e8dcb0']); rr(ctx, -R * .78, -R * .13, R * 1.56, R * .26, R * .06); ctx.fill(); ctx.strokeStyle = '#b33'; ctx.lineWidth = R * .03; ctx.stroke();
+    ctx.fillStyle = '#b33'; ctx.font = `bold ${R * .17}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('灯油?', 0, R * .01); ctx.restore();
+  },
+  // ハカリン：真ちゅうのまるい体の天びん。両手で皿を持って、かたむく
+  hakarin(ctx, cx, cy, R, t) {
+    const tilt = Math.sin(t / 18) * .18;
+    ctx.save(); ctx.translate(cx, cy - R * .5); ctx.rotate(tilt);
+    ctx.strokeStyle = '#7a5418'; ctx.lineWidth = R * .07; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-R * .95, 0); ctx.lineTo(R * .95, 0); ctx.stroke();
+    [-1, 1].forEach(sd => { ctx.lineWidth = R * .02; ctx.beginPath(); ctx.moveTo(sd * R * .9, 0); ctx.lineTo(sd * R * .9 - R * .18, R * .45); ctx.moveTo(sd * R * .9, 0); ctx.lineTo(sd * R * .9 + R * .18, R * .45); ctx.stroke();
+      ctx.fillStyle = lin(ctx, 0, R * .4, 0, R * .56, ['#ffeaa8', '#c8922a']); ctx.beginPath(); ctx.ellipse(sd * R * .9, R * .5, R * .28, R * .08, 0, 0, 7); ctx.fill(); ctx.strokeStyle = '#7a5418'; ctx.lineWidth = R * .025; ctx.stroke();
+      ctx.fillStyle = sd < 0 ? '#e55' : '#58c'; rr(ctx, sd * R * .9 - R * .08, R * .3, R * .16, R * .16, R * .03); ctx.fill(); });
+    ctx.restore();
+    cuteBody(ctx, cx, cy + R * .1, R * .78, '#e0b040');
+    ctx.fillStyle = '#7a5418'; ctx.beginPath(); ctx.arc(cx, cy - R * .5, R * .08, 0, 7); ctx.fill();
+    cuteFace(ctx, cx, cy + R * .12, R * .8, 'smile');
+  },
+
+  // バイスウ・ミミック：宝箱。前の板に「量÷指定数量」、足して1以上かを言いたげ
+  mimic(ctx, cx, cy, R, t) {
+    const open = (Math.sin(t / 10) + 1) * .06 + .08, wood = (y0, y1) => lin(ctx, 0, y0, 0, y1, ['#d29a58', '#8a5a2a']);
+    ctx.fillStyle = wood(cy, cy + R * .8); rr(ctx, cx - R * .85, cy - R * .05, R * 1.7, R * .85, R * .18); ctx.fill(); ctx.strokeStyle = '#5a3418'; ctx.lineWidth = R * .05; ctx.stroke();
+    ctx.fillStyle = '#7a1a2a'; rr(ctx, cx - R * .75, cy - R * .05 - R * open * 2, R * 1.5, R * open * 2 + R * .06, R * .06); ctx.fill();
+    ctx.fillStyle = '#ff8aa0'; ctx.beginPath(); ctx.ellipse(cx + R * .1, cy + R * .02, R * .22, R * .08, .2, 0, 7); ctx.fill(); // 舌
+    ctx.save(); ctx.translate(0, -R * open * 2); ctx.fillStyle = wood(cy - R * .6, cy); rr(ctx, cx - R * .9, cy - R * .62, R * 1.8, R * .6, R * .26); ctx.fill(); ctx.strokeStyle = '#5a3418'; ctx.lineWidth = R * .05; ctx.stroke();
+    ctx.fillStyle = '#f2c94a'; rr(ctx, cx - R * .1, cy - R * .2, R * .2, R * .24, R * .04); ctx.fill(); cuteFace(ctx, cx, cy - R * .38, R * .75, 'smug', Math.sin(t / 14)); ctx.restore();
+    ctx.fillStyle = '#fff8e0'; rr(ctx, cx - R * .5, cy + R * .3, R * 1.0, R * .34, R * .06); ctx.fill(); ctx.strokeStyle = '#8a5a2a'; ctx.lineWidth = R * .025; ctx.stroke();
+    ctx.fillStyle = '#5a3418'; ctx.font = `bold ${R * .15}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('量÷指定数量', cx, cy + R * .47);
+  },
+  // トオカ・オーガ：「仮」の札のたるをかつぐ鬼。カレンダーに「10日」
+  ogre(ctx, cx, cy, R, t) {
+    [-1, 1].forEach(s => { ctx.fillStyle = '#fff2d0'; ctx.beginPath(); ctx.moveTo(cx + s * R * .32, cy - R * .62); ctx.lineTo(cx + s * R * .44, cy - R * .95); ctx.lineTo(cx + s * R * .5, cy - R * .58); ctx.fill(); ctx.strokeStyle = '#8a6a3a'; ctx.lineWidth = R * .03; ctx.stroke(); });
+    cuteBody(ctx, cx, cy, R * 1.05, '#e86a4a', 1, 1.05);
+    cuteFace(ctx, cx, cy - R * .12, R, 'smile');
+    ctx.save(); ctx.translate(cx - R * .62, cy + R * .3); ctx.rotate(-.15);
+    ctx.fillStyle = lin(ctx, -R * .3, 0, R * .3, 0, ['#c88a48', '#7a4a20']); rr(ctx, -R * .3, -R * .36, R * .6, R * .72, R * .14); ctx.fill(); ctx.strokeStyle = '#4a2a10'; ctx.lineWidth = R * .03; ctx.stroke();
+    ctx.fillStyle = '#fff'; rr(ctx, -R * .16, -R * .16, R * .32, R * .32, R * .05); ctx.fill(); ctx.fillStyle = '#c33'; ctx.font = `bold ${R * .24}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('仮', 0, R * .01); ctx.restore();
+    ctx.save(); ctx.translate(cx + R * .62, cy + R * .22); ctx.rotate(.12); ctx.fillStyle = '#fff'; rr(ctx, -R * .26, -R * .26, R * .52, R * .5, R * .05); ctx.fill(); ctx.strokeStyle = '#555'; ctx.lineWidth = R * .02; ctx.stroke();
+    ctx.fillStyle = '#d33'; ctx.fillRect(-R * .26, -R * .26, R * .52, R * .12); ctx.fillStyle = '#333'; ctx.font = `bold ${R * .2}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('10日', 0, R * .06); ctx.restore();
+  },
+  // カクレタンク：葉っぱでかくれたタンク。すき間から目だけ
+  kakuretank(ctx, cx, cy, R, t) {
+    ctx.fillStyle = lin(ctx, cx - R * .7, 0, cx + R * .7, 0, ['#9aa4ae', '#e4e8ec', '#7a8490']); rr(ctx, cx - R * .7, cy - R * .55, R * 1.4, R * 1.2, R * .3); ctx.fill(); ctx.strokeStyle = '#4a5260'; ctx.lineWidth = R * .05; ctx.stroke();
+    ctx.fillStyle = '#4a5260'; ctx.fillRect(cx - R * .12, cy - R * .75, R * .24, R * .22);
+    cuteFace(ctx, cx, cy - R * .25, R * .9, 'o', Math.sin(t / 12));
+    for (let i = 0; i < 16; i++) { const a = i / 16 * 6.28, x = cx + Math.cos(a) * R * .72, y = cy + R * .38 + Math.sin(a) * R * .22 + (i % 3) * R * .05; ctx.fillStyle = i % 2 ? '#3f9a40' : '#58b84a'; ctx.beginPath(); ctx.ellipse(x, y, R * .22, R * .12, a + .6, 0, 7); ctx.fill(); ctx.strokeStyle = '#2a6a2a'; ctx.lineWidth = R * .02; ctx.stroke(); }
+    for (let i = 0; i < 7; i++) { ctx.fillStyle = i % 2 ? '#3f9a40' : '#6ac85a'; ctx.beginPath(); ctx.ellipse(cx - R * .6 + i * R * .2, cy + R * .45, R * .2, R * .11, (i - 3) * .3, 0, 7); ctx.fill(); }
+  },
+  // ムキョカ・ゴーレム：石の体に「許可」のはんこ。でも大きな×
+  mukyoka(ctx, cx, cy, R, t) {
+    const st = (x, y, w, h) => { ctx.fillStyle = lin(ctx, x, y, x + w, y + h, ['#c8c2b6', '#8a8478']); rr(ctx, x, y, w, h, R * .1); ctx.fill(); ctx.strokeStyle = '#5a554c'; ctx.lineWidth = R * .04; ctx.stroke(); };
+    st(cx - R * .95, cy - R * .2, R * .35, R * .6); st(cx + R * .6, cy - R * .2, R * .35, R * .6); st(cx - R * .5, cy + R * .55, R * .38, R * .32); st(cx + R * .12, cy + R * .55, R * .38, R * .32);
+    st(cx - R * .62, cy - R * .5, R * 1.24, R * 1.1); st(cx - R * .38, cy - R * .95, R * .76, R * .5);
+    cuteFace(ctx, cx, cy - R * .72, R * .6, 'smug');
+    ctx.strokeStyle = '#d33'; ctx.lineWidth = R * .05; ctx.beginPath(); ctx.arc(cx, cy + R * .05, R * .3, 0, 7); ctx.stroke(); ctx.fillStyle = '#d33'; ctx.font = `bold ${R * .22}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('許可', cx, cy + R * .06);
+    ctx.strokeStyle = '#222'; ctx.lineWidth = R * .07; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(cx - R * .34, cy - R * .28); ctx.lineTo(cx + R * .34, cy + R * .38); ctx.moveTo(cx + R * .34, cy - R * .28); ctx.lineTo(cx - R * .34, cy + R * .38); ctx.stroke();
+  },
+  // ミケンサ・ゴースト：空っぽのチェック表をかかえたおばけ（完成検査の前に使っちゃう）
+  mikensa(ctx, cx, cy, R, t) {
+    const b = Math.sin(t / 10) * R * .05; ctx.save(); ctx.translate(0, b); ctx.globalAlpha = .92;
+    ctx.beginPath(); ctx.moveTo(cx - R * .7, cy + R * .7); ctx.quadraticCurveTo(cx - R * .8, cy - R * .9, cx, cy - R * .9); ctx.quadraticCurveTo(cx + R * .8, cy - R * .9, cx + R * .7, cy + R * .7);
+    for (let i = 0; i < 4; i++) ctx.quadraticCurveTo(cx + R * (.52 - i * .35), cy + R * .95, cx + R * (.35 - i * .35), cy + R * .7);
+    const g = ctx.createRadialGradient(cx - R * .3, cy - R * .5, R * .1, cx, cy, R); g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#bcd0ec'); ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = '#6a80a8'; ctx.lineWidth = R * .04; ctx.stroke(); ctx.restore();
+    cuteFace(ctx, cx, cy - R * .42 + b, R * .85, 'o');
+    ctx.save(); ctx.translate(cx + R * .1, cy + R * .45 + b); ctx.rotate(.1); ctx.fillStyle = '#a07040'; rr(ctx, -R * .3, -R * .34, R * .6, R * .7, R * .05); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillRect(-R * .24, -R * .26, R * .48, R * .56);
+    ctx.strokeStyle = '#557'; ctx.lineWidth = R * .02; for (let i = 0; i < 3; i++) { ctx.strokeRect(-R * .19, -R * .18 + i * R * .16, R * .09, R * .09); ctx.beginPath(); ctx.moveTo(-R * .04, -R * .13 + i * R * .16); ctx.lineTo(R * .18, -R * .13 + i * R * .16); ctx.stroke(); }
+    ctx.fillStyle = '#d33'; ctx.font = `bold ${R * .13}px sans-serif`; ctx.textAlign = 'center'; ctx.fillText('検査?', 0, -R * .28); ctx.restore();
+  },
+  // トドケワスレ・バット：「届」の封筒をくわえたまま、なにか忘れた顔のこうもり
+  todokewasure(ctx, cx, cy, R, t) {
+    const f = Math.sin(t / 4) * .25;
+    [-1, 1].forEach(s => { ctx.save(); ctx.translate(cx + s * R * .35, cy - R * .1); ctx.rotate(s * f); ctx.fillStyle = '#5a4a7a'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(s * R * .5, -R * .55, s * R * .95, -R * .2); ctx.quadraticCurveTo(s * R * .75, -R * .05, s * R * .78, R * .15); ctx.quadraticCurveTo(s * R * .55, R * .02, s * R * .5, R * .22); ctx.quadraticCurveTo(s * R * .3, R * .08, 0, R * .2); ctx.fill(); ctx.strokeStyle = '#2e2440'; ctx.lineWidth = R * .03; ctx.stroke(); ctx.restore(); });
+    cuteBody(ctx, cx, cy - R * .1, R * .62, '#7a68a8');
+    [-1, 1].forEach(s => { ctx.fillStyle = '#7a68a8'; ctx.beginPath(); ctx.moveTo(cx + s * R * .2, cy - R * .52); ctx.lineTo(cx + s * R * .34, cy - R * .8); ctx.lineTo(cx + s * R * .42, cy - R * .44); ctx.fill(); });
+    cuteFace(ctx, cx, cy - R * .12, R * .62, 'o');
+    ctx.save(); ctx.translate(cx, cy + R * .42); ctx.rotate(-.12); ctx.fillStyle = '#fffbea'; rr(ctx, -R * .3, -R * .18, R * .6, R * .36, R * .04); ctx.fill(); ctx.strokeStyle = '#a07040'; ctx.lineWidth = R * .02; ctx.stroke(); ctx.beginPath(); ctx.moveTo(-R * .3, -R * .18); ctx.lineTo(0, R * .02); ctx.lineTo(R * .3, -R * .18); ctx.stroke();
+    ctx.fillStyle = '#d33'; ctx.font = `bold ${R * .17}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('届', 0, R * .07); ctx.restore();
+    ctx.fillStyle = '#333'; ctx.font = `bold ${R * .3}px sans-serif`; ctx.textAlign = 'center'; ctx.fillText('?', cx + R * .55, cy - R * .6 + Math.sin(t / 8) * R * .04);
+  },
+  // カッテカイゾウ・トロール：スパナを持ち、ガムテープで継ぎはぎしたタンクを背負う
+  troll(ctx, cx, cy, R, t) {
+    ctx.fillStyle = lin(ctx, cx + R * .3, 0, cx + R * .95, 0, ['#c0c8d0', '#7a8490']); rr(ctx, cx + R * .3, cy - R * .7, R * .62, R * 1.0, R * .2); ctx.fill(); ctx.strokeStyle = '#4a5260'; ctx.lineWidth = R * .04; ctx.stroke();
+    ctx.fillStyle = 'rgba(220,200,120,.95)'; [[.4, -.4, .3], [.5, -.05, -.4]].forEach(([x, y, a]) => { ctx.save(); ctx.translate(cx + R * x + R * .2, cy + R * y); ctx.rotate(a); ctx.fillRect(-R * .25, -R * .05, R * .5, R * .1); ctx.restore(); });
+    cuteBody(ctx, cx - R * .1, cy + R * .05, R * .95, '#6aa86a');
+    cuteFace(ctx, cx - R * .1, cy - R * .02, R * .95, 'smug');
+    ctx.save(); ctx.translate(cx - R * .75, cy + R * .25); ctx.rotate(-.6 + Math.sin(t / 12) * .15); ctx.fillStyle = lin(ctx, -R * .05, 0, R * .05, 0, ['#e0e4e8', '#8a929a']); ctx.fillRect(-R * .05, -R * .55, R * .1, R * .6);
+    ctx.beginPath(); ctx.arc(0, -R * .6, R * .13, 0, 7); ctx.fill(); ctx.fillStyle = '#6aa86a'; ctx.fillRect(-R * .05, -R * .78, R * .1, R * .14); ctx.restore();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(cx + R * .62, cy - R * .62, R * .14, 0, 7); ctx.fill(); ctx.fillStyle = '#c33'; ctx.font = `bold ${R * .16}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('改', cx + R * .62, cy - R * .61);
+  },
+  // ムシカク・ゴブリン：「免状」のカードがまっ白。それでもひしゃくで油をくむ
+  mushikaku(ctx, cx, cy, R, t) {
+    [-1, 1].forEach(s => { ctx.fillStyle = '#8ac860'; ctx.beginPath(); ctx.moveTo(cx + s * R * .5, cy - R * .4); ctx.lineTo(cx + s * R * .95, cy - R * .6); ctx.lineTo(cx + s * R * .6, cy - R * .15); ctx.fill(); ctx.strokeStyle = '#3a6a2a'; ctx.lineWidth = R * .03; ctx.stroke(); });
+    cuteBody(ctx, cx, cy, R * .85, '#8ac860');
+    cuteFace(ctx, cx, cy - R * .05, R * .85, 'smile', Math.sin(t / 13));
+    ctx.save(); ctx.translate(cx - R * .55, cy + R * .45); ctx.rotate(-.2); ctx.fillStyle = '#fff'; rr(ctx, -R * .28, -R * .18, R * .56, R * .36, R * .04); ctx.fill(); ctx.strokeStyle = '#557'; ctx.lineWidth = R * .02; ctx.stroke();
+    ctx.fillStyle = '#557'; ctx.font = `bold ${R * .1}px sans-serif`; ctx.textAlign = 'center'; ctx.fillText('免状', 0, -R * .06); ctx.fillStyle = '#d33'; ctx.font = `bold ${R * .14}px sans-serif`; ctx.fillText('なし', 0, R * .1); ctx.restore();
+    ctx.save(); ctx.translate(cx + R * .6, cy + R * .2); ctx.rotate(.5); ctx.fillStyle = '#9a6a3a'; ctx.fillRect(-R * .03, -R * .55, R * .06, R * .55); ctx.fillStyle = '#7a8a9a'; ctx.beginPath(); ctx.ellipse(0, R * .02, R * .14, R * .1, 0, 0, 7); ctx.fill(); ctx.fillStyle = '#e8c04a'; ctx.beginPath(); ctx.ellipse(0, -R * .01, R * .1, R * .04, 0, 0, 7); ctx.fill(); ctx.restore();
+  },
+  // ジュウネン・ミイラ：包帯の体。写真の古い免状に「10年」
+  furumenjo(ctx, cx, cy, R, t) {
+    cuteBody(ctx, cx, cy, R * .9, '#ece2c8');
+    ctx.save(); ctx.beginPath(); ctx.ellipse(cx, cy + R * .1, R * .8, R * .68, 0, 0, 7); ctx.clip(); ctx.strokeStyle = 'rgba(160,140,100,.6)'; ctx.lineWidth = R * .035; for (let i = 0; i < 7; i++) { ctx.beginPath(); ctx.moveTo(cx - R * .85, cy - R * .5 + i * R * .2); ctx.quadraticCurveTo(cx, cy - R * .42 + i * R * .2 + (i % 2 ? R * .08 : -R * .08), cx + R * .85, cy - R * .5 + i * R * .2); ctx.stroke(); } ctx.restore();
+    cuteFace(ctx, cx, cy - R * .12, R * .85, 'o');
+    ctx.save(); ctx.translate(cx + R * .45, cy + R * .4); ctx.rotate(.15); ctx.fillStyle = '#e8d9a8'; rr(ctx, -R * .32, -R * .22, R * .64, R * .44, R * .04); ctx.fill(); ctx.strokeStyle = '#8a7040'; ctx.lineWidth = R * .02; ctx.stroke();
+    ctx.fillStyle = '#b8a88a'; ctx.fillRect(-R * .26, -R * .15, R * .2, R * .26); ctx.fillStyle = '#8a7040'; ctx.font = `bold ${R * .1}px sans-serif`; ctx.textAlign = 'left'; ctx.fillText('免状', -R * .02, -R * .05); ctx.fillStyle = '#c33'; ctx.font = `bold ${R * .13}px sans-serif`; ctx.fillText('10年', -R * .02, R * .12); ctx.restore();
+  },
+  // サンネン・サボリン：「保安講習」の本をまくらに、ねむる。「3年」のふせん
+  saborin(ctx, cx, cy, R, t) {
+    ctx.fillStyle = lin(ctx, 0, cy + R * .45, 0, cy + R * .8, ['#4a7ac8', '#2a4a8a']); rr(ctx, cx - R * .8, cy + R * .45, R * 1.6, R * .3, R * .05); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = `bold ${R * .14}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('保安講習', cx - R * .15, cy + R * .6);
+    ctx.fillStyle = '#ffe066'; ctx.fillRect(cx + R * .45, cy + R * .3, R * .26, R * .2); ctx.fillStyle = '#a33'; ctx.font = `bold ${R * .12}px sans-serif`; ctx.fillText('3年', cx + R * .58, cy + R * .41);
+    cuteBody(ctx, cx - R * .05, cy - R * .2, R * .78, '#f0a0c0', 1.15, .8);
+    ctx.strokeStyle = '#3a2228'; ctx.lineWidth = R * .04; ctx.lineCap = 'round'; [-1, 1].forEach(s => { ctx.beginPath(); ctx.arc(cx - R * .05 + s * R * .2, cy - R * .2, R * .08, .2, 2.9); ctx.stroke(); });
+    ctx.fillStyle = 'rgba(255,110,130,.45)'; [-1, 1].forEach(s => { ctx.beginPath(); ctx.ellipse(cx - R * .05 + s * R * .38, cy - R * .08, R * .09, R * .05, 0, 0, 7); ctx.fill(); });
+    ctx.fillStyle = '#334'; ctx.font = `bold ${R * .22}px sans-serif`; [0, 1, 2].forEach(i => { const k = ((t / 30 + i / 3) % 1); ctx.globalAlpha = 1 - k; ctx.fillText('z', cx + R * (.5 + k * .3), cy - R * (.5 + k * .5)); }); ctx.globalAlpha = 1;
+  },
+  // イチネン・ロボ：くもの巣とさび。点検表は「1年に1回」なのに、まっさら
+  hottarakashi(ctx, cx, cy, R, t) {
+    ctx.fillStyle = lin(ctx, cx - R * .6, 0, cx + R * .6, 0, ['#a8b0b8', '#d8dde2', '#88909a']); rr(ctx, cx - R * .6, cy - R * .3, R * 1.2, R * .95, R * .14); ctx.fill(); ctx.strokeStyle = '#4a5260'; ctx.lineWidth = R * .04; ctx.stroke();
+    rr(ctx, cx - R * .45, cy - R * .85, R * .9, R * .58, R * .16); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = '#4a5260'; ctx.beginPath(); ctx.moveTo(cx, cy - R * .85); ctx.lineTo(cx, cy - R * 1.02); ctx.stroke(); ctx.fillStyle = '#d33'; ctx.beginPath(); ctx.arc(cx, cy - R * 1.05, R * .05, 0, 7); ctx.fill();
+    ctx.fillStyle = 'rgba(160,90,40,.55)'; [[-.4, .1], [.3, .35], [-.2, -.6], [.35, -.55]].forEach(([x, y]) => { ctx.beginPath(); ctx.ellipse(cx + R * x, cy + R * y, R * .08, R * .05, x, 0, 7); ctx.fill(); });
+    cuteFace(ctx, cx, cy - R * .58, R * .6, 'o');
+    ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = R * .012; const wx = cx + R * .45, wy = cy - R * .85; for (let a = 0; a < 5; a++) { ctx.beginPath(); ctx.moveTo(wx, wy); ctx.lineTo(wx - Math.cos(a * .4) * R * .35, wy + Math.sin(a * .4) * R * .35); ctx.stroke(); } for (let r = 1; r < 4; r++) { ctx.beginPath(); ctx.arc(wx, wy, r * R * .09, Math.PI / 2, Math.PI); ctx.stroke(); }
+    ctx.fillStyle = '#fff'; rr(ctx, cx - R * .36, cy - R * .18, R * .72, R * .68, R * .04); ctx.fill(); ctx.fillStyle = '#335'; ctx.font = `bold ${R * .11}px sans-serif`; ctx.textAlign = 'center'; ctx.fillText('定期点検', cx, cy - R * .05); ctx.fillStyle = '#c33'; ctx.fillText('1年に1回', cx, cy + R * .1);
+    ctx.strokeStyle = '#557'; ctx.lineWidth = R * .02; for (let i = 0; i < 2; i++) ctx.strokeRect(cx - R * .25 + i * R * .3, cy + R * .2, R * .18, R * .18);
+  },
+  // ロッカゲツ・ハリボテ：段ボールの板に「保安監督者」の腕章。後ろにつっかえ棒。「6か月?」の札
+  haribote(ctx, cx, cy, R, t) {
+    const sw = Math.sin(t / 16) * .05; ctx.save(); ctx.translate(cx, cy + R * .9); ctx.rotate(sw);
+    ctx.strokeStyle = '#8a6a3a'; ctx.lineWidth = R * .06; ctx.beginPath(); ctx.moveTo(R * .1, -R * .6); ctx.lineTo(R * .6, 0); ctx.stroke();
+    ctx.fillStyle = '#d8b07a'; ctx.beginPath(); ctx.moveTo(-R * .62, 0); ctx.lineTo(-R * .66, -R * 1.2); ctx.quadraticCurveTo(-R * .66, -R * 1.9, 0, -R * 1.92); ctx.quadraticCurveTo(R * .66, -R * 1.9, R * .66, -R * 1.2); ctx.lineTo(R * .62, 0); ctx.closePath(); ctx.fill(); ctx.strokeStyle = '#8a6a3a'; ctx.lineWidth = R * .04; ctx.stroke();
+    ctx.strokeStyle = 'rgba(140,100,50,.4)'; ctx.lineWidth = R * .015; for (let i = 0; i < 8; i++) { ctx.beginPath(); ctx.moveTo(-R * .6 + i * R * .17, -R * 1.85); ctx.lineTo(-R * .6 + i * R * .17, -R * .05); ctx.stroke(); }
+    ctx.fillStyle = '#2a3a6a'; rr(ctx, -R * .48, -R * 2.02, R * .96, R * .22, R * .06); ctx.fill(); ctx.fillStyle = '#f2c94a'; ctx.beginPath(); ctx.arc(0, -R * 1.92, R * .06, 0, 7); ctx.fill();
+    ctx.restore(); cuteFace(ctx, cx, cy - R * .62, R * .75, 'smug');
+    ctx.fillStyle = '#d33'; rr(ctx, cx - R * .55, cy - R * .1, R * 1.1, R * .2, R * .04); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = `bold ${R * .14}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('保安監督者', cx, cy);
+    ctx.fillStyle = '#fffbea'; rr(ctx, cx - R * .3, cy + R * .3, R * .6, R * .26, R * .04); ctx.fill(); ctx.fillStyle = '#333'; ctx.font = `bold ${R * .14}px sans-serif`; ctx.fillText('6か月?', cx, cy + R * .43);
+  },
+  // ヒバナ：星の形の火花の子。しっぽに小さな火花
+  hibana(ctx, cx, cy, R, t) {
+    for (let i = 0; i < 8; i++) { const k = ((t / 25 + i / 8) % 1), a = 2.4 + (i % 3) * .3; ctx.fillStyle = `rgba(255,${200 - k * 120},60,${1 - k})`; ctx.beginPath(); ctx.arc(cx + Math.cos(a) * R * (.5 + k * .6), cy + Math.sin(a) * R * (.2 + k * .5) + R * .2, R * (.07 * (1 - k) + .02), 0, 7); ctx.fill(); }
+    glow(ctx, cx, cy, R * .95, 'rgba(255,230,120,.55)', 'rgba(255,140,40,0)');
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(Math.sin(t / 14) * .12); ctx.beginPath();
+    for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? R * .34 : R * .7; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); } ctx.closePath();
+    const g = ctx.createRadialGradient(-R * .15, -R * .2, R * .05, 0, 0, R * .75); g.addColorStop(0, '#fffbe0'); g.addColorStop(.5, '#ffd84a'); g.addColorStop(1, '#ff9a2a'); ctx.fillStyle = g; ctx.lineJoin = 'round'; ctx.fill(); ctx.strokeStyle = '#c8601a'; ctx.lineWidth = R * .05; ctx.stroke(); ctx.restore();
+    cuteFace(ctx, cx, cy + R * .02, R * .7, 'smile');
+  },
+
+  // ---- 危険物施設の国（D）----
+  // ジュウメートル・ゾンビ：家にぴったりくっつく。巻き尺の札「住居10m・学校30m・文化財50m」
+  chikazuki(ctx, cx, cy, R, t) {
+    ctx.fillStyle = '#f0e2c4'; ctx.fillRect(cx + R * .25, cy - R * .2, R * .7, R * .7); ctx.strokeStyle = '#8a6a3a'; ctx.lineWidth = R * .03; ctx.strokeRect(cx + R * .25, cy - R * .2, R * .7, R * .7);
+    ctx.fillStyle = '#b4472f'; ctx.beginPath(); ctx.moveTo(cx + R * .18, cy - R * .2); ctx.lineTo(cx + R * .6, cy - R * .58); ctx.lineTo(cx + R * 1.02, cy - R * .2); ctx.fill(); ctx.fillStyle = '#6a4428'; ctx.fillRect(cx + R * .52, cy + R * .2, R * .16, R * .3);
+    cuteBody(ctx, cx - R * .3, cy + R * .05, R * .75, '#9ac88a');
+    ctx.fillStyle = '#9ac88a'; [-.05, .15].forEach(y => { rr(ctx, cx - R * .05, cy + R * y, R * .38, R * .12, R * .06); ctx.fill(); });
+    cuteFace(ctx, cx - R * .3, cy - R * .02, R * .75, 'o');
+    tag(ctx, cx, cy + R * .68, '10m・30m', R, { fs: .13 }); tag(ctx, cx, cy + R * .92, '50m', R, { fs: .12 });   },
+  // アキチツブシ・ゴーレム：空地を木箱でうめる。「空地 3m／5m」
+  tsumekomi(ctx, cx, cy, R, t) {
+    crate(ctx, cx - R * .95, cy + R * .15, R * .5, R * .5, R); crate(ctx, cx + R * .45, cy + R * .15, R * .5, R * .5, R); crate(ctx, cx - R * .7, cy - R * .35, R * .45, R * .45, R);
+    cuteBody(ctx, cx, cy, R * .8, '#a89a88');
+    ctx.strokeStyle = 'rgba(80,70,60,.4)'; ctx.lineWidth = R * .03; ctx.beginPath(); ctx.moveTo(cx - R * .3, cy - R * .4); ctx.lineTo(cx - R * .1, cy - R * .2); ctx.lineTo(cx - R * .25, cy); ctx.stroke();
+    cuteFace(ctx, cx, cy - R * .02, R * .8, 'smug');
+    tag(ctx, cx, cy + R * .78, '3m・5m', R, { fs: .14 });   },
+  // レイテンサン・プレート：何も書いていない板。物差しに「0.3m×0.6m」
+  muhyouji(ctx, cx, cy, R, t) {
+    ctx.fillStyle = '#6a4428'; ctx.fillRect(cx - R * .06, cy + R * .3, R * .12, R * .6);
+    ctx.fillStyle = '#ffffff'; rr(ctx, cx - R * .75, cy - R * .55, R * 1.5, R * .9, R * .08); ctx.fill(); ctx.strokeStyle = '#333'; ctx.lineWidth = R * .05; ctx.stroke();
+    cuteFace(ctx, cx, cy - R * .15, R * .8, 'o', Math.sin(t / 12));
+    ctx.fillStyle = '#f2c94a'; ctx.fillRect(cx - R * .75, cy + R * .4, R * 1.5, R * .12); ctx.fillStyle = '#333'; for (let i = 0; i <= 10; i++) ctx.fillRect(cx - R * .75 + i * R * .15, cy + R * .4, R * .015, R * (i % 5 ? .05 : .09));
+    tag(ctx, cx, cy + R * .7, '0.3×0.6', R, { fs: .14, color: '#333' });   },
+  // ショウカマゼ・ガーゴイル：第1種〜第5種の消火設備を、ごちゃまぜにかかえる
+  mazekoze(ctx, cx, cy, R, t) {
+    [-1, 1].forEach(s => { ctx.fillStyle = '#7a7a8a'; ctx.beginPath(); ctx.moveTo(cx + s * R * .4, cy - R * .2); ctx.quadraticCurveTo(cx + s * R * 1.05, cy - R * .75, cx + s * R * .95, cy + R * .05); ctx.quadraticCurveTo(cx + s * R * .7, cy - R * .05, cx + s * R * .4, cy + R * .1); ctx.fill(); ctx.strokeStyle = '#4a4a58'; ctx.lineWidth = R * .03; ctx.stroke(); });
+    cuteBody(ctx, cx, cy, R * .75, '#9a9aaa');
+    [-1, 1].forEach(s => { ctx.fillStyle = '#9a9aaa'; ctx.beginPath(); ctx.moveTo(cx + s * R * .18, cy - R * .45); ctx.lineTo(cx + s * R * .3, cy - R * .75); ctx.lineTo(cx + s * R * .38, cy - R * .38); ctx.fill(); });
+    cuteFace(ctx, cx, cy - R * .05, R * .75, 'smug');
+    ['5', '1', '3', '2', '4'].forEach((n, i) => { const x = cx - R * .6 + i * R * .3, y = cy + R * .55 + (i % 2) * R * .08; can(ctx, x - R * .1, y - R * .2, R * .2, R * .3, '#d33', R); ctx.fillStyle = '#fff'; ctx.font = `bold ${R * .12}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(n, x, y - R * .04); });
+    tag(ctx, cx, cy - R * .78, '1〜5種', R, { fs: .13 });   },
+  // キジュンクズシ将軍：ぐにゃりと曲げた物差しをふりかざす
+  kijunkuzushi(ctx, cx, cy, R, t) {
+    ctx.fillStyle = '#5a2a8a'; ctx.beginPath(); ctx.moveTo(cx - R * .7, cy - R * .2); ctx.quadraticCurveTo(cx - R * 1.05, cy + R * .6, cx - R * .6, cy + R * .85); ctx.lineTo(cx + R * .6, cy + R * .85); ctx.quadraticCurveTo(cx + R * 1.05, cy + R * .6, cx + R * .7, cy - R * .2); ctx.fill();
+    cuteBody(ctx, cx, cy, R * .85, '#c8a26a');
+    ctx.fillStyle = lin(ctx, 0, cy - R * 1.0, 0, cy - R * .55, ['#e8e8f0', '#8a8a9a']); ctx.beginPath(); ctx.ellipse(cx, cy - R * .55, R * .6, R * .38, 0, Math.PI, 0); ctx.fill(); ctx.strokeStyle = '#4a4a58'; ctx.lineWidth = R * .03; ctx.stroke();
+    ctx.fillStyle = '#d33'; ctx.beginPath(); ctx.moveTo(cx, cy - R * .95); ctx.quadraticCurveTo(cx + R * .25, cy - R * 1.2, cx + R * .1, cy - R * .88); ctx.fill();
+    cuteFace(ctx, cx, cy - R * .05, R * .85, 'smug');
+    ctx.save(); ctx.translate(cx + R * .7, cy - R * .1); ctx.rotate(-.4 + Math.sin(t / 12) * .1); ctx.strokeStyle = '#f2c94a'; ctx.lineWidth = R * .12; ctx.lineCap = 'butt'; ctx.beginPath(); ctx.moveTo(0, R * .5); ctx.bezierCurveTo(R * .3, R * .1, -R * .3, -R * .2, R * .1, -R * .6); ctx.stroke();
+    ctx.strokeStyle = '#333'; ctx.lineWidth = R * .015; for (let i = 0; i < 8; i++) { ctx.beginPath(); const k = i / 7, x = (1 - k) * 0 + k * R * .1 + Math.sin(k * 3) * R * .1, y = R * .5 - k * R * 1.1; ctx.moveTo(x - R * .05, y); ctx.lineTo(x + R * .02, y); ctx.stroke(); } ctx.restore();
+  },
+  // キュウジュウハチ・ボトル：中身があふれる容器。目盛り「液体98%・固体95%」
+  tsumesugi(ctx, cx, cy, R, t) {
+    ctx.fillStyle = 'rgba(210,235,255,.9)'; rr(ctx, cx - R * .5, cy - R * .5, R * 1.0, R * 1.3, R * .2); ctx.fill(); ctx.strokeStyle = '#4a6a8a'; ctx.lineWidth = R * .05; ctx.stroke();
+    ctx.fillStyle = '#e8a83a'; rr(ctx, cx - R * .46, cy - R * .46, R * .92, R * 1.22, R * .17); ctx.fill();
+    ctx.fillStyle = '#4a6a8a'; ctx.fillRect(cx - R * .2, cy - R * .72, R * .4, R * .24);
+    for (let i = 0; i < 3; i++) { ctx.fillStyle = '#e8a83a'; ctx.beginPath(); ctx.ellipse(cx + (i - 1) * R * .28, cy - R * .52 - Math.abs(Math.sin(t / 8 + i)) * R * .08, R * .12, R * .09, 0, 0, 7); ctx.fill(); }
+    ctx.fillStyle = '#e8a83a'; ctx.beginPath(); ctx.moveTo(cx + R * .5, cy - R * .4); ctx.quadraticCurveTo(cx + R * .75, cy, cx + R * .65, cy + R * .6); ctx.quadraticCurveTo(cx + R * .58, cy, cx + R * .45, cy - R * .3); ctx.fill();
+    cuteFace(ctx, cx, cy, R * .8, 'o');
+    tag(ctx, cx, cy + R * .95, '98%・95%', R, { fs: .13 });   },
+  // マゼヅミ・スライム：「4」のスライムが「1」「6」とくっつこうとして×
+  mazezumi(ctx, cx, cy, R, t) {
+    cuteBody(ctx, cx, cy, R * .8, '#e84a4a');
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(cx, cy - R * .5, R * .14, 0, 7); ctx.fill(); ctx.fillStyle = '#c33'; ctx.font = `bold ${R * .2}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('4', cx, cy - R * .49);
+    cuteFace(ctx, cx, cy, R * .8, 'smile');
+    [[-1, '1', '#f0c040'], [1, '6', '#7ac0e8']].forEach(([s, n, c]) => { const x = cx + s * R * .82, y = cy + R * .35; cuteBody(ctx, x, y - R * .15, R * .28, c); ctx.fillStyle = '#333'; ctx.font = `bold ${R * .18}px sans-serif`; ctx.fillText(n, x, y - R * .12); bigX(ctx, x, y - R * .1, R * .16, R * .05); });
+    tag(ctx, cx, cy + R * .85, '2・3・5類OK', R, { fs: .13 });   },
+  // ヒョウシキナシ・カート：前に掲げるはずの「危」の標識が空っぽ
+  hyoshikinashi(ctx, cx, cy, R, t) {
+    ctx.fillStyle = lin(ctx, 0, cy - R * .2, 0, cy + R * .5, ['#6ac0e8', '#2a7aa8']); rr(ctx, cx - R * .85, cy - R * .25, R * 1.7, R * .75, R * .15); ctx.fill(); ctx.strokeStyle = '#1a4a6a'; ctx.lineWidth = R * .04; ctx.stroke();
+    can(ctx, cx - R * .7, cy - R * .62, R * .32, R * .4, '#d84a3a', R); can(ctx, cx - R * .3, cy - R * .58, R * .32, R * .36, '#4a8ad8', R);
+    [-1, 1].forEach(s => { ctx.fillStyle = '#333'; ctx.beginPath(); ctx.arc(cx + s * R * .5, cy + R * .55, R * .18, 0, 7); ctx.fill(); ctx.fillStyle = '#aaa'; ctx.beginPath(); ctx.arc(cx + s * R * .5, cy + R * .55, R * .07, 0, 7); ctx.fill(); });
+    cuteFace(ctx, cx - R * .15, cy + R * .08, R * .65, 'o');
+    ctx.setLineDash([R * .06, R * .05]); ctx.strokeStyle = '#333'; ctx.lineWidth = R * .03; ctx.strokeRect(cx + R * .35, cy - R * .7, R * .42, R * .42); ctx.setLineDash([]);
+    ctx.fillStyle = 'rgba(240,200,40,.5)'; ctx.font = `bold ${R * .26}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('危?', cx + R * .56, cy - R * .48);
+    tag(ctx, cx, cy + R * .92, '0.3m 黒黄', R, { fs: .13 });   },
+  // フタリノリ・ローリー：ひとりで運転してうとうと。「4時間・9時間なら2人」
+  wanman(ctx, cx, cy, R, t) {
+    ctx.fillStyle = lin(ctx, 0, cy - R * .45, 0, cy + R * .3, ['#f0f2f4', '#a8b0b8']); rr(ctx, cx - R * .95, cy - R * .45, R * 1.25, R * .75, R * .35); ctx.fill(); ctx.strokeStyle = '#5a6270'; ctx.lineWidth = R * .04; ctx.stroke();
+    ctx.fillStyle = '#e8a83a'; rr(ctx, cx + R * .3, cy - R * .3, R * .6, R * .6, R * .1); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#bfe4ff'; rr(ctx, cx + R * .45, cy - R * .22, R * .35, R * .22, R * .04); ctx.fill();
+    [-.6, .05, .65].forEach(x => { ctx.fillStyle = '#333'; ctx.beginPath(); ctx.arc(cx + R * x, cy + R * .38, R * .16, 0, 7); ctx.fill(); });
+    ctx.strokeStyle = '#3a2228'; ctx.lineWidth = R * .035; [-1, 1].forEach(s => { ctx.beginPath(); ctx.arc(cx - R * .35 + s * R * .18, cy - R * .1, R * .07, .2, 2.9); ctx.stroke(); });
+    ctx.fillStyle = '#334'; ctx.font = `bold ${R * .2}px sans-serif`; ctx.textAlign = 'center'; ctx.fillText('z', cx + R * .1, cy - R * .55 - Math.abs(Math.sin(t / 15)) * R * .1);
+    tag(ctx, cx, cy - R * .78, '2人', R, { fs: .12 });     tag(ctx, cx - R * .35, cy + R * .7, '免状', R, { fs: .13, color: '#336' });
+  },
+  // サンメートル団長：3mより高く積み上げた荷物をかつぐ
+  muchahakobi(ctx, cx, cy, R, t) {
+    const sw = Math.sin(t / 10) * .06; ctx.save(); ctx.translate(cx + R * .35, cy - R * .15); ctx.rotate(sw);
+    for (let i = 0; i < 5; i++) crate(ctx, -R * .22 + (i % 2) * R * .04, -R * .25 - i * R * .26, R * .44, R * .26, R);
+    ctx.restore();
+    ctx.strokeStyle = '#c33'; ctx.lineWidth = R * .03; ctx.setLineDash([R * .05, R * .04]); ctx.beginPath(); ctx.moveTo(cx - R * .1, cy - R * .62); ctx.lineTo(cx + R * .95, cy - R * .62); ctx.stroke(); ctx.setLineDash([]);
+    tag(ctx, cx + R * .9, cy - R * .75, '3m', R, { fs: .14 });
+    cuteBody(ctx, cx - R * .3, cy + R * .15, R * .75, '#e8884a');
+    ctx.fillStyle = '#2a3a6a'; rr(ctx, cx - R * .72, cy - R * .42, R * .84, R * .18, R * .06); ctx.fill(); ctx.fillStyle = '#f2c94a'; ctx.beginPath(); ctx.arc(cx - R * .3, cy - R * .33, R * .05, 0, 7); ctx.fill();
+    cuteFace(ctx, cx - R * .3, cy + R * .12, R * .75, 'smug');
+  },
+  // ナイショハイシ・ネズミ：「廃止」の紙を背中にかくして「しーっ」
+  naishohaishi(ctx, cx, cy, R, t) {
+    ctx.strokeStyle = '#c89aa0'; ctx.lineWidth = R * .04; ctx.beginPath(); ctx.moveTo(cx - R * .55, cy + R * .5); ctx.quadraticCurveTo(cx - R * 1.0, cy + R * .6, cx - R * .9, cy + R * .1); ctx.stroke();
+    [-1, 1].forEach(s => { ctx.fillStyle = '#b8b4c4'; ctx.beginPath(); ctx.arc(cx + s * R * .38, cy - R * .5, R * .22, 0, 7); ctx.fill(); ctx.fillStyle = '#f4b8c4'; ctx.beginPath(); ctx.arc(cx + s * R * .38, cy - R * .5, R * .12, 0, 7); ctx.fill(); });
+    cuteBody(ctx, cx, cy, R * .7, '#b8b4c4');
+    cuteFace(ctx, cx, cy - R * .02, R * .7, 'o');
+    ctx.save(); ctx.translate(cx + R * .62, cy + R * .25); ctx.rotate(.25); ctx.fillStyle = '#fffbea'; rr(ctx, -R * .25, -R * .32, R * .5, R * .64, R * .04); ctx.fill(); ctx.strokeStyle = '#8a6a3a'; ctx.lineWidth = R * .02; ctx.stroke();
+    ctx.fillStyle = '#c33'; ctx.font = `bold ${R * .16}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('用途', 0, -R * .1); ctx.fillText('廃止', 0, R * .1); ctx.restore();
+    ctx.fillStyle = '#f4d0c0'; rr(ctx, cx - R * .04, cy + R * .02, R * .08, R * .22, R * .04); ctx.fill();
+    tag(ctx, cx - R * .2, cy + R * .8, '遅滞なく', R, { fs: .13 });   },
+  // キテイナシ・ゴースト：中が白紙の「予防規程」の本。「認可」のはんこがない
+  kiteinashi(ctx, cx, cy, R, t) {
+    const b = Math.sin(t / 10) * R * .05; ctx.save(); ctx.translate(0, b);
+    ctx.beginPath(); ctx.moveTo(cx - R * .65, cy + R * .65); ctx.quadraticCurveTo(cx - R * .75, cy - R * .85, cx, cy - R * .85); ctx.quadraticCurveTo(cx + R * .75, cy - R * .85, cx + R * .65, cy + R * .65);
+    for (let i = 0; i < 4; i++) ctx.quadraticCurveTo(cx + R * (.48 - i * .33), cy + R * .9, cx + R * (.32 - i * .33), cy + R * .65);
+    const g = ctx.createRadialGradient(cx - R * .3, cy - R * .5, R * .1, cx, cy, R); g.addColorStop(0, '#fff'); g.addColorStop(1, '#d8c8f0'); ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = '#7a6aa8'; ctx.lineWidth = R * .04; ctx.stroke();
+    cuteFace(ctx, cx, cy - R * .4, R * .8, 'o');
+    ctx.fillStyle = '#3a5a9a'; rr(ctx, cx - R * .42, cy - R * .02, R * .84, R * .56, R * .05); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillRect(cx - R * .36, cy + R * .04, R * .34, R * .44); ctx.fillRect(cx + R * .02, cy + R * .04, R * .34, R * .44);
+    ctx.fillStyle = '#3a5a9a'; ctx.font = `bold ${R * .1}px sans-serif`; ctx.textAlign = 'center'; ctx.fillText('予防', cx - R * .19, cy + R * .2); ctx.fillText('規程', cx - R * .19, cy + R * .34);
+    ctx.setLineDash([R * .04, R * .03]); ctx.strokeStyle = '#c33'; ctx.lineWidth = R * .025; ctx.beginPath(); ctx.arc(cx + R * .19, cy + R * .26, R * .12, 0, 7); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = 'rgba(200,50,50,.6)'; ctx.fillText('認可?', cx + R * .19, cy + R * .3);
+    ctx.restore();
+  },
+  // チラカシ・ゴブリン：届けていない缶をあちこちにちらかす
+  chirakashi(ctx, cx, cy, R, t) {
+    [['#d84a3a', -.85, .35], ['#4a8ad8', .6, .4], ['#e8b83a', -.55, .62], ['#6ab84a', .85, .1]].forEach(([c, x, y], i) => { ctx.save(); ctx.translate(cx + R * x, cy + R * y); ctx.rotate((i - 1.5) * .4); can(ctx, -R * .12, -R * .18, R * .24, R * .32, c, R); ctx.restore(); });
+    [-1, 1].forEach(s => { ctx.fillStyle = '#c8a060'; ctx.beginPath(); ctx.moveTo(cx + s * R * .45, cy - R * .35); ctx.lineTo(cx + s * R * .85, cy - R * .55); ctx.lineTo(cx + s * R * .55, cy - R * .1); ctx.fill(); });
+    cuteBody(ctx, cx, cy, R * .7, '#c8a060');
+    cuteFace(ctx, cx, cy - R * .02, R * .7, 'smug', Math.sin(t / 10));
+    tag(ctx, cx, cy - R * .8, '届けた量', R, { fs: .13 });   },
+  // ナガレッパナシ・スライム：たおれた缶から流れ出たまま。砂のバケツは置きっぱなし
+  nagareppanashi(ctx, cx, cy, R, t) {
+    ctx.fillStyle = 'rgba(232,168,58,.85)'; ctx.beginPath(); ctx.ellipse(cx, cy + R * .6, R * 1.0, R * .25, 0, 0, 7); ctx.fill();
+    ctx.save(); ctx.translate(cx - R * .75, cy + R * .3); ctx.rotate(-1.4); can(ctx, -R * .15, -R * .2, R * .3, R * .4, '#d84a3a', R); ctx.restore();
+    cuteBody(ctx, cx + R * .05, cy + R * .1, R * .65, '#e8a83a', 1.2, .75);
+    cuteFace(ctx, cx + R * .05, cy + R * .15, R * .65, 'smile');
+    ctx.fillStyle = '#c84a3a'; rr(ctx, cx + R * .65, cy + R * .1, R * .3, R * .32, R * .04); ctx.fill(); ctx.fillStyle = '#e8d8a0'; ctx.fillRect(cx + R * .67, cy + R * .1, R * .26, R * .08);
+    tag(ctx, cx, cy - R * .65, '直ちに', R, { fs: .14 });   },
+  // ムトドケ：「届」の封筒をびりびりにした王さま
+  mutodoke(ctx, cx, cy, R, t) {
+    ctx.fillStyle = '#7a1a3a'; ctx.beginPath(); ctx.moveTo(cx - R * .75, cy - R * .2); ctx.quadraticCurveTo(cx - R * 1.1, cy + R * .6, cx - R * .7, cy + R * .9); ctx.lineTo(cx + R * .7, cy + R * .9); ctx.quadraticCurveTo(cx + R * 1.1, cy + R * .6, cx + R * .75, cy - R * .2); ctx.fill();
+    cuteBody(ctx, cx, cy, R * .9, '#8a6ab8');
+    ctx.fillStyle = lin(ctx, 0, cy - R * 1.05, 0, cy - R * .6, ['#ffe680', '#d8a020']); ctx.beginPath(); ctx.moveTo(cx - R * .4, cy - R * .62); for (let i = 0; i <= 4; i++) ctx.lineTo(cx - R * .4 + i * R * .2, cy - R * (i % 2 ? .78 : 1.02)); ctx.lineTo(cx + R * .4, cy - R * .62); ctx.fill(); ctx.strokeStyle = '#8a6418'; ctx.lineWidth = R * .03; ctx.stroke();
+    cuteFace(ctx, cx, cy - R * .05, R * .9, 'smug');
+    for (let i = 0; i < 4; i++) { const k = ((t / 40 + i / 4) % 1); ctx.save(); ctx.translate(cx + R * (-.8 + i * .5), cy + R * (.4 + k * .5)); ctx.rotate(k * 3 + i); ctx.globalAlpha = 1 - k * .6; ctx.fillStyle = '#fffbea'; ctx.fillRect(-R * .12, -R * .08, R * .24, R * .16); ctx.fillStyle = '#c33'; ctx.font = `bold ${R * .1}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('届', 0, 0); ctx.restore(); }
+  },
+  // ---- 工事の現場（Q）----
+  // レイテンロク・モグラ：浅く掘ってタンクを埋めようとする。「頂部は地面から0.6m以上下」
+  asabori(ctx, cx, cy, R, t) {
+    ctx.fillStyle = '#8a6a48'; ctx.fillRect(cx - R, cy + R * .35, R * 2, R * .6); ctx.fillStyle = '#6a4a2a'; ctx.fillRect(cx - R, cy + R * .35, R * 2, R * .06);
+    ctx.fillStyle = lin(ctx, 0, cy + R * .2, 0, cy + R * .6, ['#e0e4e8', '#8a929a']); rr(ctx, cx + R * .1, cy + R * .2, R * .8, R * .4, R * .18); ctx.fill(); ctx.strokeStyle = '#5a6270'; ctx.lineWidth = R * .03; ctx.stroke();
+    ctx.strokeStyle = '#c33'; ctx.lineWidth = R * .03; ctx.beginPath(); ctx.moveTo(cx + R * .95, cy + R * .37); ctx.lineTo(cx + R * .95, cy + R * .9); ctx.stroke(); tag(ctx, cx + R * .6, cy + R * .78, '0.6m', R, { fs: .13 });     cuteBody(ctx, cx - R * .35, cy - R * .05, R * .6, '#7a5a48');
+    ctx.fillStyle = '#f4a8b0'; ctx.beginPath(); ctx.ellipse(cx - R * .35, cy + R * .1, R * .1, R * .07, 0, 0, 7); ctx.fill();
+    cuteFace(ctx, cx - R * .35, cy - R * .15, R * .6, 'smile');
+    ctx.fillStyle = '#f4d0b0'; [-1, 1].forEach(s => { ctx.beginPath(); ctx.ellipse(cx - R * .35 + s * R * .45, cy + R * .3, R * .14, R * .08, s * .5, 0, 7); ctx.fill(); });
+  },
+  // ヒャクジュウ・ガエル：防油堤を足でけやぶる。「110%」
+  tsutsumiyaburi(ctx, cx, cy, R, t) {
+    ctx.fillStyle = '#b8b0a0'; ctx.fillRect(cx - R, cy + R * .35, R * .7, R * .3); ctx.fillRect(cx + R * .3, cy + R * .35, R * .7, R * .3); ctx.strokeStyle = '#6a645a'; ctx.lineWidth = R * .03; ctx.strokeRect(cx - R, cy + R * .35, R * .7, R * .3); ctx.strokeRect(cx + R * .3, cy + R * .35, R * .7, R * .3);
+    ctx.fillStyle = 'rgba(232,168,58,.8)'; ctx.beginPath(); ctx.ellipse(cx, cy + R * .8, R * .4, R * .12, 0, 0, 7); ctx.fill();
+    [-1, 1].forEach(s => { ctx.fillStyle = '#6ac04a'; ctx.beginPath(); ctx.arc(cx + s * R * .3, cy - R * .5, R * .2, 0, 7); ctx.fill(); ctx.strokeStyle = '#2a6a2a'; ctx.lineWidth = R * .03; ctx.stroke(); });
+    cuteBody(ctx, cx, cy - R * .05, R * .7, '#6ac04a', 1.15, .85);
+    [-1, 1].forEach(s => { const x = cx + s * R * .3, y = cy - R * .5; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, R * .13, 0, 7); ctx.fill(); ctx.fillStyle = '#14141f'; ctx.beginPath(); ctx.arc(x, y + R * .02, R * .08, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x - R * .03, y - R * .03, R * .03, 0, 7); ctx.fill(); });
+    ctx.strokeStyle = '#2a4a2a'; ctx.lineWidth = R * .035; ctx.beginPath(); ctx.arc(cx, cy - R * .1, R * .3, .3, 2.84); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,110,130,.45)'; [-1, 1].forEach(s => { ctx.beginPath(); ctx.ellipse(cx + s * R * .5, cy - R * .12, R * .09, R * .05, 0, 0, 7); ctx.fill(); });
+    tag(ctx, cx, cy - R * .85, '110%', R, { fs: .14 });   },
+  // ヨンセンリットル・タンク：中の仕切りがない。点線の仕切りに「4,000Lごと」、全部で「30,000L以下」
+  shikirinashi(ctx, cx, cy, R, t) {
+    ctx.fillStyle = lin(ctx, 0, cy - R * .5, 0, cy + R * .3, ['#f0f2f4', '#a8b0b8']); rr(ctx, cx - R * .95, cy - R * .5, R * 1.9, R * .8, R * .38); ctx.fill(); ctx.strokeStyle = '#5a6270'; ctx.lineWidth = R * .04; ctx.stroke();
+    ctx.setLineDash([R * .05, R * .05]); ctx.strokeStyle = '#c33'; ctx.lineWidth = R * .025; [-.45, 0, .45].forEach(x => { ctx.beginPath(); ctx.moveTo(cx + R * x, cy - R * .45); ctx.lineTo(cx + R * x, cy + R * .25); ctx.stroke(); }); ctx.setLineDash([]);
+    [-.7, 0, .7].forEach(x => { ctx.fillStyle = '#333'; ctx.beginPath(); ctx.arc(cx + R * x, cy + R * .42, R * .14, 0, 7); ctx.fill(); });
+    cuteFace(ctx, cx, cy - R * .12, R * .7, 'o');
+    tag(ctx, cx, cy - R * .72, '4,000L', R, { fs: .13 }); tag(ctx, cx, cy + R * .78, '30,000L', R, { fs: .13, color: '#336' });   },
+  // セマスギ・スタンド：給油空地がせまくて、ぎゅうぎゅう。「間口10m・奥行6m」
+  semasugi(ctx, cx, cy, R, t) {
+    ctx.fillStyle = '#c8ccd0'; ctx.fillRect(cx - R * .9, cy + R * .5, R * 1.8, R * .3);
+    ctx.fillStyle = lin(ctx, cx - R * .4, 0, cx + R * .4, 0, ['#f04a3a', '#b02a1a']); rr(ctx, cx - R * .4, cy - R * .55, R * .8, R * 1.1, R * .14); ctx.fill(); ctx.strokeStyle = '#6a1a10'; ctx.lineWidth = R * .04; ctx.stroke();
+    ctx.fillStyle = '#fff'; rr(ctx, cx - R * .3, cy - R * .45, R * .6, R * .3, R * .05); ctx.fill(); ctx.fillStyle = '#333'; ctx.font = `bold ${R * .14}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('給油', cx, cy - R * .3);
+    ctx.strokeStyle = '#333'; ctx.lineWidth = R * .05; ctx.beginPath(); ctx.moveTo(cx + R * .4, cy - R * .1); ctx.quadraticCurveTo(cx + R * .7, cy, cx + R * .62, cy + R * .3); ctx.stroke();
+    cuteFace(ctx, cx, cy + R * .1, R * .65, 'o');
+    [-1, 1].forEach(s => { ctx.fillStyle = '#8a929a'; rr(ctx, cx + s * R * .5 - (s > 0 ? 0 : R * .4), cy + R * .05, R * .4, R * .45, R * .06); ctx.fill(); });
+    tag(ctx, cx, cy + R * .9, '10m×6m', R, { fs: .13 });   },
+  // ニカイダテ・ゴースト：2階を建てたがる倉庫のおばけ。屋内貯蔵所は「平屋」
+  nikaidate(ctx, cx, cy, R, t) {
+    const b = Math.sin(t / 10) * R * .04;
+    ctx.fillStyle = 'rgba(220,225,245,.92)'; rr(ctx, cx - R * .6, cy - R * .1 + b, R * 1.2, R * .8, R * .1); ctx.fill(); ctx.strokeStyle = '#6a7aa8'; ctx.lineWidth = R * .04; ctx.stroke();
+    ctx.globalAlpha = .55; rr(ctx, cx - R * .5, cy - R * .75 + b, R * 1.0, R * .62, R * .1); ctx.fill(); ctx.stroke(); ctx.globalAlpha = 1;
+    bigX(ctx, cx, cy - R * .45 + b, R * .2, R * .06);
+    cuteFace(ctx, cx, cy + R * .25 + b, R * .7, 'o');
+    tag(ctx, cx, cy + R * .88, '平屋', R, { fs: .14 });   },
+  // ロッピャク・ポット：小さなタンクを4つ目まで置こうとする。「1基600L・3基まで」
+  yottsume(ctx, cx, cy, R, t) {
+    [-.75, -.25, .25].forEach((x, i) => { cuteBody(ctx, cx + R * x, cy + R * .15, R * .3, ['#5aa8e8', '#e8a83a', '#8ac860'][i]); });
+    ctx.save(); ctx.globalAlpha = .75; cuteBody(ctx, cx + R * .75, cy + R * .15, R * .3, '#c8a0e8'); ctx.restore(); bigX(ctx, cx + R * .75, cy + R * .12, R * .16, R * .05);
+    [-.75, -.25, .25].forEach(x => { eyes(ctx, cx + R * x, cy + R * .15, R * .08, R * .045); });
+    tag(ctx, cx, cy - R * .5, '600L×3', R, { fs: .13 });     tag(ctx, cx + R * .75, cy + R * .65, '4つ目', R, { fs: .12 });
+  },
+  // ノザラシ・ドラム：屋根のない外に置かれたドラム缶。ガソリンは置けない
+  nozarashi(ctx, cx, cy, R, t) {
+    ctx.fillStyle = 'rgba(160,170,190,.9)'; [[-.3, -.85, .25], [0, -.92, .3], [.3, -.85, .25]].forEach(([x, y, r]) => { ctx.beginPath(); ctx.arc(cx + R * x, cy + R * y, R * r, 0, 7); ctx.fill(); });
+    ctx.strokeStyle = 'rgba(90,140,220,.8)'; ctx.lineWidth = R * .02; for (let i = 0; i < 6; i++) { const k = ((t / 20 + i / 6) % 1); ctx.beginPath(); ctx.moveTo(cx + R * (-.4 + i * .16), cy - R * (.6 - k * .5)); ctx.lineTo(cx + R * (-.43 + i * .16), cy - R * (.5 - k * .5)); ctx.stroke(); }
+    ctx.fillStyle = lin(ctx, cx - R * .45, 0, cx + R * .45, 0, ['#4a8ad8', '#2a5aa8', '#1a3a78']); rr(ctx, cx - R * .45, cy - R * .3, R * .9, R * 1.05, R * .1); ctx.fill(); ctx.strokeStyle = '#0a1a48'; ctx.lineWidth = R * .04; ctx.stroke();
+    ctx.strokeStyle = '#1a3a78'; ctx.lineWidth = R * .03; [0, .35, .7].forEach(y => { ctx.beginPath(); ctx.moveTo(cx - R * .45, cy - R * .1 + R * y); ctx.lineTo(cx + R * .45, cy - R * .1 + R * y); ctx.stroke(); });
+    cuteFace(ctx, cx, cy + R * .1, R * .7, 'smile');
+    tag(ctx, cx, cy + R * .92, 'ガソリン×', R, { fs: .12 });   },
+  // ジュウゴバイ・ショウニン：店でじょうごを使って詰め替える商人。「第1種15倍以下・第2種40倍以下」
+  tsumekae(ctx, cx, cy, R, t) {
+    cuteBody(ctx, cx - R * .1, cy + R * .1, R * .75, '#e8c87a');
+    ctx.fillStyle = '#3a7a4a'; ctx.beginPath(); ctx.ellipse(cx - R * .1, cy - R * .42, R * .5, R * .15, 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.ellipse(cx - R * .1, cy - R * .55, R * .28, R * .2, 0, Math.PI, 0); ctx.fill();
+    cuteFace(ctx, cx - R * .1, cy + R * .05, R * .75, 'smile');
+    ctx.save(); ctx.translate(cx + R * .65, cy - R * .05); ctx.fillStyle = '#c8ccd0'; ctx.beginPath(); ctx.moveTo(-R * .2, -R * .2); ctx.lineTo(R * .2, -R * .2); ctx.lineTo(R * .03, R * .1); ctx.lineTo(R * .03, R * .3); ctx.lineTo(-R * .03, R * .3); ctx.lineTo(-R * .03, R * .1); ctx.closePath(); ctx.fill(); ctx.strokeStyle = '#5a6270'; ctx.lineWidth = R * .02; ctx.stroke(); ctx.restore();
+    can(ctx, cx + R * .5, cy + R * .3, R * .3, R * .38, '#d84a3a', R);
+    bigX(ctx, cx + R * .65, cy + R * .05, R * .22, R * .05);
+    tag(ctx, cx, cy + R * .9, '15倍・40倍', R, { fs: .11 });   },
+
+  // ---- 物理・化学の国（P）----
+  // サンヨウソ・ドラゴン：3つの玉「可燃物・酸素・点火源」を持つ子竜
+  sanyouso(ctx, cx, cy, R, t) {
+    [-1, 1].forEach(s => { ctx.fillStyle = '#f08a5a'; ctx.beginPath(); ctx.moveTo(cx + s * R * .35, cy - R * .1); ctx.quadraticCurveTo(cx + s * R * .95, cy - R * .6, cx + s * R * .85, cy + R * .05); ctx.closePath(); ctx.fill(); ctx.strokeStyle = '#8a3a1a'; ctx.lineWidth = R * .03; ctx.stroke(); });
+    cuteBody(ctx, cx, cy + R * .05, R * .72, '#f07a4a');
+    [-1, 1].forEach(s => { ctx.fillStyle = '#ffe0a0'; ctx.beginPath(); ctx.moveTo(cx + s * R * .15, cy - R * .5); ctx.lineTo(cx + s * R * .25, cy - R * .78); ctx.lineTo(cx + s * R * .35, cy - R * .45); ctx.fill(); });
+    cuteFace(ctx, cx, cy + R * .02, R * .72, 'smile');
+    [['可燃物', '#a07040'], ['酸素', '#5ab0e8'], ['点火源', '#ff7a2a']].forEach(([n, c], i) => { const x = cx + (i - 1) * R * .62, y = cy + R * .78; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, R * .2, 0, 7); ctx.fill(); ctx.strokeStyle = shade(c, -.5); ctx.lineWidth = R * .02; ctx.stroke(); txt(ctx, x, y, n, R * .1, '#fff'); });
+    tag(ctx, cx, cy - R * .9, '3要素', R, { fs: .14 });   },
+  // ヨツモエ・ランタン：4つの窓に「蒸発・分解・表面・自己」
+  yotsumoe(ctx, cx, cy, R, t) {
+    ctx.fillStyle = '#5a4a3a'; ctx.fillRect(cx - R * .05, cy - R * .95, R * .1, R * .2); ctx.strokeStyle = '#5a4a3a'; ctx.lineWidth = R * .05; ctx.beginPath(); ctx.arc(cx, cy - R * .95, R * .12, Math.PI, 0); ctx.stroke();
+    ctx.fillStyle = '#6a5a48'; rr(ctx, cx - R * .7, cy - R * .78, R * 1.4, R * .16, R * .05); ctx.fill(); rr(ctx, cx - R * .7, cy + R * .58, R * 1.4, R * .16, R * .05); ctx.fill();
+    ['蒸発', '分解', '表面', '自己'].forEach((n, i) => { const x = cx - R * .62 + (i % 2) * R * .64, y = cy - R * .6 + Math.floor(i / 2) * R * .6; ctx.fillStyle = 'rgba(255,230,150,.95)'; rr(ctx, x, y, R * .6, R * .56, R * .05); ctx.fill(); ctx.strokeStyle = '#6a5a48'; ctx.lineWidth = R * .03; ctx.stroke(); flame(ctx, x + R * .3, y + R * .3, R * .15, t + i * 9); txt(ctx, x + R * .3, y + R * .47, n, R * .11, '#7a3a10'); });
+    cuteFace(ctx, cx, cy - R * .02, R * .55, 'smile');
+  },
+  // インカテン・ウィスプ：温度計に「引火点」と、もっと上に「発火点」
+  inkaten(ctx, cx, cy, R, t) {
+    glow(ctx, cx - R * .2, cy, R * .8, 'rgba(160,220,255,.6)', 'rgba(160,220,255,0)');
+    cuteBody(ctx, cx - R * .2, cy + R * .05, R * .58, '#8ad0f8');
+    flame(ctx, cx - R * .2, cy - R * .55, R * .22, t, '#e0f6ff', '#5ab0f0');
+    cuteFace(ctx, cx - R * .2, cy + R * .05, R * .58, 'o');
+    ctx.fillStyle = '#fff'; rr(ctx, cx + R * .55, cy - R * .8, R * .18, R * 1.35, R * .09); ctx.fill(); ctx.strokeStyle = '#557'; ctx.lineWidth = R * .025; ctx.stroke(); ctx.fillStyle = '#e33'; ctx.beginPath(); ctx.arc(cx + R * .64, cy + R * .62, R * .14, 0, 7); ctx.fill(); ctx.fillRect(cx + R * .6, cy - R * .2, R * .08, R * .8);
+    tag(ctx, cx + R * .3, cy + R * .25, '引火点', R, { fs: .12 }); tag(ctx, cx + R * .3, cy - R * .55, '発火点', R, { fs: .12 });
+    tag(ctx, cx - R * .2, cy + R * .82, '燃焼範囲', R, { fs: .12, color: '#336' });   },
+  // ジネンモエ・ボロ：油のしみた布が積み重なって、熱がこもる
+  jinenmoe(ctx, cx, cy, R, t) {
+    ['#c8a070', '#b89060', '#d8b080', '#a88050'].forEach((c, i) => { ctx.fillStyle = c; ctx.beginPath(); ctx.ellipse(cx + (i % 2 ? .15 : -.15) * R, cy + R * (.55 - i * .22), R * (.85 - i * .12), R * .16, (i - 1.5) * .06, 0, 7); ctx.fill(); ctx.strokeStyle = '#6a4a2a'; ctx.lineWidth = R * .025; ctx.stroke(); ctx.fillStyle = 'rgba(160,110,30,.45)'; ctx.beginPath(); ctx.ellipse(cx + R * (.2 - i * .1), cy + R * (.55 - i * .22), R * .2, R * .06, 0, 0, 7); ctx.fill(); });
+    ctx.strokeStyle = 'rgba(255,120,40,.7)'; ctx.lineWidth = R * .03; for (let i = 0; i < 3; i++) { const k = ((t / 30 + i / 3) % 1); ctx.beginPath(); ctx.moveTo(cx + R * (-.3 + i * .3), cy - R * (.25 + k * .4)); ctx.quadraticCurveTo(cx + R * (-.25 + i * .3), cy - R * (.35 + k * .4), cx + R * (-.3 + i * .3), cy - R * (.45 + k * .4)); ctx.stroke(); }
+    cuteFace(ctx, cx, cy + R * .05, R * .6, 'o');
+    tag(ctx, cx, cy - R * .88, '乾性油', R, { fs: .12 });   },
+  // モエサカル王：炎の冠と炎のマント
+  moesakaru(ctx, cx, cy, R, t) {
+    for (let i = 0; i < 7; i++) flame(ctx, cx + (i - 3) * R * .3, cy + R * .45 - Math.abs(i - 3) * R * .08, R * .32, t + i * 7);
+    cuteBody(ctx, cx, cy, R * .78, '#ff7a3a');
+    ctx.fillStyle = lin(ctx, 0, cy - R * 1.0, 0, cy - R * .55, ['#ffe680', '#d8a020']); ctx.beginPath(); ctx.moveTo(cx - R * .4, cy - R * .56); for (let i = 0; i <= 4; i++) ctx.lineTo(cx - R * .4 + i * R * .2, cy - R * (i % 2 ? .72 : .98)); ctx.lineTo(cx + R * .4, cy - R * .56); ctx.fill(); ctx.strokeStyle = '#8a6418'; ctx.lineWidth = R * .03; ctx.stroke();
+    cuteFace(ctx, cx, cy - R * .02, R * .78, 'smug');
+  },
+  // キエヌ・トーチ：消えないたいまつ。まわりに消し方「冷却・窒息・除去・抑制」
+  kienu(ctx, cx, cy, R, t) {
+    ctx.fillStyle = lin(ctx, cx - R * .1, 0, cx + R * .1, 0, ['#a07040', '#6a4420']); rr(ctx, cx - R * .13, cy - R * .1, R * .26, R * .95, R * .06); ctx.fill();
+    flame(ctx, cx, cy - R * .35, R * .48, t);
+    cuteFace(ctx, cx, cy - R * .3, R * .5, 'smug');
+    [['冷却', -.85, -.5], ['窒息', .85, -.5], ['除去', -.85, .3], ['抑制', .85, .3]].forEach(([n, x, y]) => tag(ctx, cx + R * x * .8, cy + R * y, n, R, { fs: .13, color: '#2a6ab8' }));
+  },
+  // マチガイ・ショウカキ：油の火に棒状の水をかけて×。アルコールには「耐アルコール泡」
+  machigai(ctx, cx, cy, R, t) {
+    ctx.fillStyle = lin(ctx, cx - R * .35, 0, cx + R * .35, 0, ['#ff6a5a', '#c82a1a', '#8a1a10']); rr(ctx, cx - R * .35, cy - R * .5, R * .7, R * 1.25, R * .3); ctx.fill(); ctx.strokeStyle = '#5a1008'; ctx.lineWidth = R * .04; ctx.stroke();
+    ctx.fillStyle = '#333'; rr(ctx, cx - R * .15, cy - R * .72, R * .3, R * .24, R * .05); ctx.fill(); ctx.strokeStyle = '#333'; ctx.lineWidth = R * .06; ctx.beginPath(); ctx.moveTo(cx + R * .1, cy - R * .62); ctx.quadraticCurveTo(cx + R * .55, cy - R * .7, cx + R * .65, cy - R * .4); ctx.stroke();
+    ctx.strokeStyle = 'rgba(90,170,240,.9)'; ctx.lineWidth = R * .07; ctx.beginPath(); ctx.moveTo(cx + R * .65, cy - R * .4); ctx.lineTo(cx + R * .9, cy + R * .1); ctx.stroke(); flame(ctx, cx + R * .9, cy + R * .3, R * .22, t); bigX(ctx, cx + R * .82, cy - R * .1, R * .16, R * .05);
+    cuteFace(ctx, cx, cy + R * .1, R * .6, 'o');
+    tag(ctx, cx - R * .2, cy + R * .92, '耐アルコール泡', R, { fs: .12 });   },
+  // エービーシー・スライム：A（白・普通）B（黄・油）C（青・電気）の3つ
+  abckonran(ctx, cx, cy, R, t) {
+    [['A', '#f4f4f4', '普通'], ['B', '#f2c94a', '油'], ['C', '#4a8ad8', '電気']].forEach(([k, c, n], i) => { const x = cx + (i - 1) * R * .62, y = cy + R * (i === 1 ? -.15 : .15); cuteBody(ctx, x, y, R * .38, c); txt(ctx, x, y - R * .12, k, R * .2, i === 0 ? '#333' : '#fff'); eyes(ctx, x, y + R * .08, R * .1, R * .05); tag(ctx, x, y + R * .48, n, R, { fs: .12, color: '#333' }); });
+    tag(ctx, cx, cy - R * .8, 'B火災', R, { fs: .13 });   },
+  // セイデンキ・ネコ：毛が逆立ってパチパチ。しっぽの先に「アース」
+  seidenki(ctx, cx, cy, R, t) {
+    for (let i = 0; i < 18; i++) { const a = i / 18 * 6.28; ctx.strokeStyle = '#e8d8f8'; ctx.lineWidth = R * .05; ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * R * .55, cy + Math.sin(a) * R * .5); ctx.lineTo(cx + Math.cos(a) * R * .72, cy + Math.sin(a) * R * .66); ctx.stroke(); }
+    [-1, 1].forEach(s => { ctx.fillStyle = '#d8c8f0'; ctx.beginPath(); ctx.moveTo(cx + s * R * .2, cy - R * .5); ctx.lineTo(cx + s * R * .45, cy - R * .85); ctx.lineTo(cx + s * R * .55, cy - R * .35); ctx.fill(); ctx.strokeStyle = '#6a5a8a'; ctx.lineWidth = R * .03; ctx.stroke(); });
+    cuteBody(ctx, cx, cy, R * .62, '#d8c8f0');
+    cuteFace(ctx, cx, cy - R * .02, R * .62, 'o');
+    ctx.strokeStyle = '#ffd23a'; ctx.lineWidth = R * .035; for (let i = 0; i < 3; i++) { if (Math.sin(t / 4 + i * 2) < 0) continue; const x = cx + R * (-.7 + i * .7), y = cy - R * .75; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + R * .08, y + R * .1); ctx.lineTo(x - R * .02, y + R * .14); ctx.lineTo(x + R * .06, y + R * .26); ctx.stroke(); }
+    ctx.strokeStyle = '#6a5a8a'; ctx.lineWidth = R * .05; ctx.beginPath(); ctx.moveTo(cx + R * .55, cy + R * .4); ctx.quadraticCurveTo(cx + R * .9, cy + R * .5, cx + R * .85, cy + R * .85); ctx.stroke();
+    tag(ctx, cx + R * .5, cy + R * .9, 'アース', R, { fs: .12, color: '#336' });   },
+  // ミズブッカケ大将：何にでも水をぶっかける。油の火事は広がる
+  mizubukkake(ctx, cx, cy, R, t) {
+    cuteBody(ctx, cx - R * .1, cy + R * .05, R * .78, '#5a8ad0');
+    ctx.fillStyle = '#2a3a6a'; rr(ctx, cx - R * .55, cy - R * .62, R * .9, R * .18, R * .06); ctx.fill(); ctx.fillStyle = '#d33'; ctx.beginPath(); ctx.moveTo(cx - R * .1, cy - R * .62); ctx.quadraticCurveTo(cx + R * .15, cy - R * .9, cx, cy - R * .58); ctx.fill();
+    cuteFace(ctx, cx - R * .1, cy, R * .78, 'smug');
+    ctx.save(); ctx.translate(cx + R * .65, cy - R * .25); ctx.rotate(.6); ctx.fillStyle = lin(ctx, -R * .2, 0, R * .2, 0, ['#c8ccd0', '#7a8490']); ctx.beginPath(); ctx.moveTo(-R * .2, -R * .2); ctx.lineTo(R * .2, -R * .2); ctx.lineTo(R * .15, R * .2); ctx.lineTo(-R * .15, R * .2); ctx.fill(); ctx.restore();
+    ctx.fillStyle = 'rgba(90,170,240,.8)'; for (let i = 0; i < 6; i++) { const k = ((t / 15 + i / 6) % 1); ctx.beginPath(); ctx.arc(cx + R * (.85 + k * .1), cy - R * .1 + k * R * .6, R * .05, 0, 7); ctx.fill(); }
+    flame(ctx, cx + R * .7, cy + R * .65, R * .2, t); flame(ctx, cx + R * .95, cy + R * .7, R * .16, t + 5);
+    tag(ctx, cx - R * .2, cy + R * .92, '水×', R, { fs: .12 });   },
+  // ミツガワリ・スライム：氷・水・湯気の3つの姿
+  mitsugawari(ctx, cx, cy, R, t) {
+    ctx.fillStyle = lin(ctx, cx - R * .95, cy - R * .1, cx - R * .45, cy + R * .4, ['#ffffff', '#a8d8f8']); rr(ctx, cx - R * .95, cy - R * .05, R * .5, R * .5, R * .08); ctx.fill(); ctx.strokeStyle = '#5a8ab8'; ctx.lineWidth = R * .03; ctx.stroke(); eyes(ctx, cx - R * .7, cy + R * .2, R * .1, R * .05);
+    cuteBody(ctx, cx, cy + R * .05, R * .42, '#4aa0e8'); eyes(ctx, cx, cy + R * .1, R * .11, R * .055);
+    [[.7, -.1, .22], [.88, .05, .16], [.6, .08, .17]].forEach(([x, y, r]) => { ctx.fillStyle = 'rgba(235,240,250,.95)'; ctx.beginPath(); ctx.arc(cx + R * x, cy + R * y, R * r, 0, 7); ctx.fill(); }); eyes(ctx, cx + R * .7, cy, R * .08, R * .045);
+    txt(ctx, cx - R * .35, cy - R * .32, '融解→', R * .1, '#2a6ab8'); txt(ctx, cx + R * .35, cy - R * .32, '蒸発→', R * .1, '#2a6ab8');
+    tag(ctx, cx, cy + R * .7, '昇華', R, { fs: .13 });   },
+  // ウキシズミ・ガメ：ガソリン（0.7）は浮き、二硫化炭素（1.3）は沈む
+  ukishizumi(ctx, cx, cy, R, t) {
+    ctx.fillStyle = 'rgba(90,170,230,.55)'; ctx.fillRect(cx - R, cy, R * 2, R * .9); ctx.strokeStyle = 'rgba(40,110,180,.8)'; ctx.lineWidth = R * .03; ctx.beginPath(); for (let x = -1; x <= 1; x += .1) ctx.lineTo(cx + R * x, cy + Math.sin(x * 9 + t / 8) * R * .03); ctx.stroke();
+    ctx.fillStyle = '#6aa04a'; [-1, 1].forEach(s => { ctx.beginPath(); ctx.ellipse(cx + s * R * .55, cy + R * .05, R * .14, R * .08, s * .4, 0, 7); ctx.fill(); });
+    ctx.fillStyle = lin(ctx, 0, cy - R * .5, 0, cy + R * .1, ['#9acb5a', '#4a7a2a']); ctx.beginPath(); ctx.ellipse(cx, cy - R * .05, R * .55, R * .4, 0, Math.PI, 0); ctx.fill(); ctx.strokeStyle = '#2a4a1a'; ctx.lineWidth = R * .03; ctx.stroke();
+    ctx.strokeStyle = 'rgba(40,70,20,.5)'; [[-.2, -.3], [.2, -.3], [0, -.18]].forEach(([x, y]) => { ctx.beginPath(); ctx.arc(cx + R * x, cy + R * y, R * .12, 0, 7); ctx.stroke(); });
+    ctx.fillStyle = '#9acb5a'; ctx.beginPath(); ctx.arc(cx - R * .6, cy - R * .2, R * .22, 0, 7); ctx.fill(); ctx.stroke(); eyes(ctx, cx - R * .62, cy - R * .22, R * .08, R * .045);
+    tag(ctx, cx + R * .55, cy - R * .62, '0.7 浮く', R, { fs: .11 }); tag(ctx, cx + R * .3, cy + R * .65, '1.3 沈む', R, { fs: .11, color: '#336' });   },
+  // ヨンテンニ・ナベ：熱をどんどん食べる鍋。「熱量＝比熱×質量×温度差」
+  netsukui(ctx, cx, cy, R, t) {
+    for (let i = 0; i < 3; i++) flame(ctx, cx + (i - 1) * R * .35, cy + R * .7, R * .2, t + i * 5);
+    ctx.fillStyle = lin(ctx, cx - R * .8, 0, cx + R * .8, 0, ['#9aa4ae', '#d8dde2', '#6a747e']); ctx.beginPath(); ctx.moveTo(cx - R * .75, cy - R * .2); ctx.lineTo(cx + R * .75, cy - R * .2); ctx.quadraticCurveTo(cx + R * .7, cy + R * .55, cx, cy + R * .55); ctx.quadraticCurveTo(cx - R * .7, cy + R * .55, cx - R * .75, cy - R * .2); ctx.fill(); ctx.strokeStyle = '#3a424a'; ctx.lineWidth = R * .04; ctx.stroke();
+    [-1, 1].forEach(s => { ctx.strokeStyle = '#3a424a'; ctx.lineWidth = R * .06; ctx.beginPath(); ctx.moveTo(cx + s * R * .75, cy - R * .1); ctx.lineTo(cx + s * R * .95, cy - R * .15); ctx.stroke(); });
+    cuteFace(ctx, cx, cy + R * .12, R * .6, 'smile');
+    tag(ctx, cx, cy - R * .82, '比熱4.2', R, { fs: .12, color: '#336' });   },
+  // フクラミ・ドラム：温まってふくらむ。伝導・対流・放射の矢印、「すき間を残す」
+  fukurami(ctx, cx, cy, R, t) {
+    const k = 1 + Math.sin(t / 10) * .04;
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(k * 1.08, 1); ctx.fillStyle = lin(ctx, -R * .5, 0, R * .5, 0, ['#f08a4a', '#c84a1a', '#8a2a0a']); rr(ctx, -R * .5, -R * .5, R * 1.0, R * 1.05, R * .25); ctx.fill(); ctx.strokeStyle = '#4a1a08'; ctx.lineWidth = R * .04; ctx.stroke(); ctx.restore();
+    ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(cx - R * .45, cy - R * .45, R * .9, R * .12);
+    cuteFace(ctx, cx, cy + R * .1, R * .62, 'o');
+    tag(ctx, cx, cy - R * .62, 'すき間', R, { fs: .13 });     tag(ctx, cx, cy + R * .82, '伝導対流放射', R, { fs: .13, color: '#336' });   },
+  // フットウ大魔人：泡がぼこぼこ。「沸点：蒸気圧＝外の圧力」
+  futtou(ctx, cx, cy, R, t) {
+    cuteBody(ctx, cx, cy, R * .9, '#e8603a');
+    for (let i = 0; i < 6; i++) { const k = ((t / 20 + i / 6) % 1); ctx.fillStyle = `rgba(255,220,200,${1 - k})`; ctx.beginPath(); ctx.arc(cx + R * (-.6 + i * .24), cy - R * (.6 + k * .5), R * (.06 + k * .06), 0, 7); ctx.fill(); }
+    [-1, 1].forEach(s => { ctx.fillStyle = '#ffd0a0'; ctx.beginPath(); ctx.moveTo(cx + s * R * .25, cy - R * .62); ctx.lineTo(cx + s * R * .4, cy - R * .92); ctx.lineTo(cx + s * R * .5, cy - R * .55); ctx.fill(); });
+    cuteFace(ctx, cx, cy - R * .02, R * .9, 'smug');
+    tag(ctx, cx, cy + R * .85, '沸点', R, { fs: .12 });   },
+  // ゴチャマゼ・ツボ：中に「単体・化合物・混合物」がごちゃまぜ
+  gochamaze(ctx, cx, cy, R, t) {
+    ctx.fillStyle = lin(ctx, cx - R * .7, 0, cx + R * .7, 0, ['#d8a878', '#a87040', '#7a4a20']); ctx.beginPath(); ctx.moveTo(cx - R * .35, cy - R * .6); ctx.quadraticCurveTo(cx - R * .9, cy - R * .2, cx - R * .6, cy + R * .6); ctx.lineTo(cx + R * .6, cy + R * .6); ctx.quadraticCurveTo(cx + R * .9, cy - R * .2, cx + R * .35, cy - R * .6); ctx.closePath(); ctx.fill(); ctx.strokeStyle = '#4a2a10'; ctx.lineWidth = R * .04; ctx.stroke();
+    [['O₂', '#5ab0e8'], ['H₂O', '#4a8ad8'], ['空気', '#c8c8d0']].forEach(([n, c], i) => { const x = cx + (i - 1) * R * .32, y = cy - R * (.72 + (i % 2) * .12) + Math.sin(t / 8 + i) * R * .03; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, R * .15, 0, 7); ctx.fill(); txt(ctx, x, y, n, R * .09, '#fff'); });
+    cuteFace(ctx, cx, cy + R * .05, R * .62, 'smug');
+    tag(ctx, cx, cy + R * .82, '混合物', R, { fs: .12 });   },
+  // カズアワズ・ハカセ：黒板に反応式。「1molは22.4L」
+  kazuawazu(ctx, cx, cy, R, t) {
+    ctx.fillStyle = '#2a4a3a'; rr(ctx, cx - R * .95, cy - R * .9, R * 1.9, R * .6, R * .05); ctx.fill(); ctx.strokeStyle = '#8a6a3a'; ctx.lineWidth = R * .05; ctx.stroke();
+    txt(ctx, cx, cy - R * .72, '2H₂＋O₂→2H₂O', R * .15, '#fff'); txt(ctx, cx, cy - R * .48, '1mol＝22.4L', R * .13, '#ffe680');
+    cuteBody(ctx, cx, cy + R * .3, R * .58, '#e8e0d0');
+    ctx.fillStyle = '#ddd'; ctx.beginPath(); ctx.ellipse(cx - R * .45, cy - R * .05, R * .15, R * .12, 0, 0, 7); ctx.ellipse(cx + R * .45, cy - R * .05, R * .15, R * .12, 0, 0, 7); ctx.fill();
+    cuteFace(ctx, cx, cy + R * .3, R * .58, 'o');
+    ctx.strokeStyle = '#333'; ctx.lineWidth = R * .025; [-1, 1].forEach(s => { ctx.beginPath(); ctx.arc(cx + s * R * .16, cy + R * .3, R * .1, 0, 7); ctx.stroke(); });
+  },
+  // サビツキ・ナイト：さびた鎧。「酸化と還元は同時」
+  sabitsuki(ctx, cx, cy, R, t) {
+    ctx.fillStyle = lin(ctx, cx - R * .6, 0, cx + R * .6, 0, ['#b8c0c8', '#e8ecf0', '#8a929a']); ctx.beginPath(); ctx.ellipse(cx, cy - R * .25, R * .5, R * .45, 0, Math.PI, 0); ctx.lineTo(cx + R * .5, cy + R * .1); ctx.lineTo(cx - R * .5, cy + R * .1); ctx.fill(); ctx.strokeStyle = '#4a5260'; ctx.lineWidth = R * .04; ctx.stroke();
+    rr(ctx, cx - R * .58, cy + R * .1, R * 1.16, R * .62, R * .14); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = 'rgba(180,90,30,.7)'; [[-.3, -.4], [.25, .3], [-.35, .45], [.3, -.15]].forEach(([x, y]) => { ctx.beginPath(); ctx.ellipse(cx + R * x, cy + R * y, R * .1, R * .07, x, 0, 7); ctx.fill(); });
+    ctx.fillStyle = '#1a1a2a'; rr(ctx, cx - R * .35, cy - R * .32, R * .7, R * .26, R * .08); ctx.fill(); eyes(ctx, cx, cy - R * .19, R * .14, R * .07);
+    ctx.fillStyle = '#d33'; ctx.beginPath(); ctx.moveTo(cx, cy - R * .7); ctx.quadraticCurveTo(cx + R * .3, cy - R * 1.0, cx + R * .15, cy - R * .65); ctx.fill();
+    tag(ctx, cx, cy + R * .88, '酸化・還元', R, { fs: .12 });   },
+  // ペーハーナナ・ゼリー：左が酸（赤）、右が塩基（青）。まん中に「pH7」
+  suppaniga(ctx, cx, cy, R, t) {
+    ctx.save(); ctx.beginPath(); ctx.rect(cx - R * 1.2, cy - R * 1.2, R * 1.2, R * 2.4); ctx.clip(); cuteBody(ctx, cx, cy, R * .8, '#ff6a7a'); ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.rect(cx, cy - R * 1.2, R * 1.2, R * 2.4); ctx.clip(); cuteBody(ctx, cx, cy, R * .8, '#5a8ae8'); ctx.restore();
+    cuteFace(ctx, cx, cy - R * .02, R * .8, 'o');
+    tag(ctx, cx - R * .5, cy + R * .55, '酸', R, { fs: .12 }); tag(ctx, cx + R * .5, cy + R * .55, '塩基', R, { fs: .12, color: '#336' }); tag(ctx, cx, cy - R * .8, 'pH7', R, { fs: .13, color: '#333' });   },
+  // タンソクサリ大王：炭素（C）の鎖をじゃらじゃら
+  tansokusari(ctx, cx, cy, R, t) {
+    cuteBody(ctx, cx, cy, R * .85, '#4a4a5a');
+    ctx.fillStyle = lin(ctx, 0, cy - R * 1.0, 0, cy - R * .6, ['#ffe680', '#d8a020']); ctx.beginPath(); ctx.moveTo(cx - R * .4, cy - R * .6); for (let i = 0; i <= 4; i++) ctx.lineTo(cx - R * .4 + i * R * .2, cy - R * (i % 2 ? .76 : 1.0)); ctx.lineTo(cx + R * .4, cy - R * .6); ctx.fill();
+    cuteFace(ctx, cx, cy - R * .02, R * .85, 'smug');
+    for (let i = 0; i < 6; i++) { const a = -2.6 + i * .52 + Math.sin(t / 15) * .05, x = cx + Math.cos(a) * R * .95, y = cy + R * .35 + Math.sin(a) * -R * .45 + R * .3; ctx.fillStyle = '#2a2a38'; ctx.beginPath(); ctx.arc(x, y, R * .13, 0, 7); ctx.fill(); ctx.strokeStyle = '#8a8a9a'; ctx.lineWidth = R * .025; ctx.stroke(); txt(ctx, x, y, 'C', R * .13, '#fff'); }
+    tag(ctx, cx, cy + R * .92, '炭素C', R, { fs: .12 });   },
+
+  // ---- 危険物の性質の国（H）----
+  // ルイチガイ・キメラ：6つの首に第1類〜第6類。まん中が第4類
+  ruichigai(ctx, cx, cy, R, t) {
+    const n = [['1', '酸化性固体', '#e8e8f0'], ['2', '可燃性固体', '#d8b048'], ['3', '自然発火・禁水', '#e87a3a'], ['5', '自己反応性', '#c84a8a'], ['6', '酸化性液体', '#8ac8e8']];
+    n.forEach(([k, l, c], i) => { const a = Math.PI * (1.1 + i * .2), x = cx + Math.cos(a) * R * .72, y = cy - R * .05 + Math.sin(a) * R * .62; cuteBody(ctx, x, y, R * .2, c); txt(ctx, x, y - R * .04, k, R * .13, '#333'); eyes(ctx, x, y + R * .07, R * .06, R * .03); });
+    cuteBody(ctx, cx, cy + R * .3, R * .45, '#f07a4a'); cuteFace(ctx, cx, cy + R * .3, R * .45, 'smug'); txt(ctx, cx, cy + R * .05, '4', R * .16, '#fff');
+    tag(ctx, cx, cy + R * .88, '第4類', R, { fs: .13 });   },
+  // アブラウキ・スライム：油は水に浮く。蒸気は下へ流れる
+  aburauki(ctx, cx, cy, R, t) {
+    ctx.fillStyle = 'rgba(90,170,230,.6)'; rr(ctx, cx - R * .95, cy + R * .3, R * 1.9, R * .5, R * .1); ctx.fill();
+    cuteBody(ctx, cx - R * .15, cy + R * .02, R * .52, '#e8b840', 1.15, .9); cuteFace(ctx, cx - R * .15, cy, R * .52, 'smile');
+    ctx.fillStyle = 'rgba(200,190,150,.55)'; for (let i = 0; i < 4; i++) { const k = (t / 25 + i / 4) % 1; ctx.beginPath(); ctx.ellipse(cx + R * (.4 + k * .5), cy + R * (.05 + k * .2), R * .16, R * .06, 0, 0, 7); ctx.fill(); }
+    tag(ctx, cx + R * .55, cy - R * .2, '蒸気重い', R, { fs: .1, color: '#555' });     tag(ctx, cx - R * .1, cy + R * .62, '水に浮く', R, { fs: .11, color: '#246' });       },
+  // ヒバナマキ・コゾウ：火花をまき散らす子ども
+  hibanamaki(ctx, cx, cy, R, t) {
+    cuteBody(ctx, cx, cy + R * .1, R * .58, '#f0a050'); ctx.fillStyle = '#5a3a2a'; ctx.beginPath(); ctx.ellipse(cx, cy - R * .38, R * .4, R * .15, 0, Math.PI, 0); ctx.fill();
+    cuteFace(ctx, cx, cy + R * .08, R * .58, 'smug');
+    for (let i = 0; i < 10; i++) { const a = i * .63 + t / 9, d = R * (.7 + (i % 3) * .08); ctx.fillStyle = i % 2 ? '#ffe040' : '#ff8a2a'; ctx.beginPath(); ctx.arc(cx + Math.cos(a) * d, cy + Math.sin(a) * d * .8, R * .035, 0, 7); ctx.fill(); }
+    tag(ctx, cx - R * .45, cy - R * .78, '密栓', R, { fs: .11 }); tag(ctx, cx + R * .45, cy - R * .78, '換気', R, { fs: .11 });       },
+  // アワツブシ・ガニ：泡をつぶすカニ。水は×、窒息消火
+  awatsubushi(ctx, cx, cy, R, t) {
+    [-1, 1].forEach(s => { ctx.strokeStyle = '#a83a2a'; ctx.lineWidth = R * .07; ctx.beginPath(); ctx.moveTo(cx + s * R * .4, cy); ctx.lineTo(cx + s * R * .7, cy - R * .3); ctx.stroke(); ctx.fillStyle = '#e8503a'; ctx.beginPath(); ctx.arc(cx + s * R * .75, cy - R * .4, R * .17, 0, 7); ctx.fill(); ctx.strokeStyle = '#6a1a10'; ctx.lineWidth = R * .025; ctx.stroke(); ctx.fillStyle = '#ffe8e0'; ctx.beginPath(); ctx.moveTo(cx + s * R * .75, cy - R * .4); ctx.lineTo(cx + s * R * .92, cy - R * .5); ctx.lineTo(cx + s * R * .9, cy - R * .32); ctx.fill(); });
+    for (let i = 0; i < 4; i++) { ctx.strokeStyle = '#a83a2a'; ctx.lineWidth = R * .04; [-1, 1].forEach(s => { ctx.beginPath(); ctx.moveTo(cx + s * R * .35, cy + R * (.1 + i * .08)); ctx.lineTo(cx + s * R * .6, cy + R * (.25 + i * .1)); ctx.stroke(); }); }
+    cuteBody(ctx, cx, cy + R * .05, R * .5, '#e8503a', 1.2, .85); cuteFace(ctx, cx, cy + R * .02, R * .5, 'o');
+    ctx.fillStyle = 'rgba(255,255,255,.9)'; for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.arc(cx + R * (-.6 + i * .3), cy - R * (.55 + (i % 2) * .1), R * .08, 0, 7); ctx.fill(); }
+    tag(ctx, cx, cy + R * .7, '窒息', R, { fs: .11 }); tag(ctx, cx, cy - R * .85, '水×', R, { fs: .11 });   },
+  // ダイヨンルイ将軍：かぶとに「4」
+  yonrui(ctx, cx, cy, R, t) {
+    cuteBody(ctx, cx, cy + R * .08, R * .78, '#e86a3a');
+    ctx.fillStyle = lin(ctx, 0, cy - R * .8, 0, cy - R * .35, ['#5a5a6a', '#2a2a3a']); ctx.beginPath(); ctx.ellipse(cx, cy - R * .35, R * .62, R * .32, 0, Math.PI, 0); ctx.fill(); ctx.fillRect(cx - R * .72, cy - R * .38, R * 1.44, R * .08);
+    ctx.fillStyle = '#e8c040'; ctx.beginPath(); ctx.moveTo(cx, cy - R * .62); ctx.quadraticCurveTo(cx - R * .5, cy - R * .8, cx - R * .55, cy - R * 1.0); ctx.quadraticCurveTo(cx - R * .2, cy - R * .8, cx, cy - R * .7); ctx.quadraticCurveTo(cx + R * .2, cy - R * .8, cx + R * .55, cy - R * 1.0); ctx.quadraticCurveTo(cx + R * .5, cy - R * .8, cx, cy - R * .62); ctx.fill(); txt(ctx, cx, cy - R * .5, '4', R * .2, '#ffe680');
+    cuteFace(ctx, cx, cy + R * .08, R * .78, 'smug');
+      },
+  // ゴジュウ・アサシン：黒紫・短剣・50
+  tokushu(ctx, cx, cy, R, t) {
+    const [bx, by] = hfolk(ctx, cx, cy, R, t, 'toku', '50', { mood: 'smug' });
+    ctx.fillStyle = '#3a1a4a'; ctx.beginPath(); ctx.moveTo(bx - R * .55, by - R * .1); ctx.quadraticCurveTo(bx, by - R * .95, bx + R * .55, by - R * .1); ctx.quadraticCurveTo(bx, by - R * .5, bx - R * .55, by - R * .1); ctx.fill();
+    tag(ctx, cx, cy - R * .85, '100℃', R, { fs: .11 }); tag(ctx, cx, cy + R * .82, '−20℃・40℃', R, { fs: .1, color: '#424' });   },
+  // マイナス45・エーテル：ねむり薬。引火点−45℃がいちばん低い
+  ether(ctx, cx, cy, R, t) {
+    const [bx, by] = hfolk(ctx, cx, cy, R, t, 'toku', '50', {});
+    ctx.fillStyle = '#7a4aa0'; ctx.beginPath(); ctx.ellipse(bx, by - R * .1, R * .3, R * .14, 0, 0, 7); ctx.fill(); sleepy(ctx, bx, by - R * .1, R * .15, R * .07);
+    txt(ctx, bx + R * .45, by - R * .6, 'Zz', R * .16, '#8a6ab8');
+    tag(ctx, cx - R * .3, cy - R * .82, '−45℃', R, { fs: .11 }); tag(ctx, cx, cy + R * .82, '麻酔', R, { fs: .11, color: '#424' });   },
+  // キュウジュウ・ニリュウ：水の中にしずむ。発火点90℃
+  nisuika(ctx, cx, cy, R, t) {
+    ctx.fillStyle = 'rgba(90,170,230,.35)'; rr(ctx, cx - R * .85, cy - R * .5, R * 1.7, R * 1.2, R * .1); ctx.fill(); ctx.strokeStyle = 'rgba(40,110,180,.7)'; ctx.lineWidth = R * .03; ctx.stroke();
+    [-1, 1].forEach(s => { ctx.fillStyle = '#3a1a4a'; ctx.beginPath(); ctx.moveTo(cx + s * R * .2, cy - R * .2); ctx.lineTo(cx + s * R * .4, cy - R * .5); ctx.lineTo(cx + s * R * .45, cy - R * .1); ctx.fill(); });
+    const [bx, by] = hfolk(ctx, cx, cy + R * .1, R, t, 'toku', '50', { mood: 'o', s: .9 });
+    ctx.fillStyle = 'rgba(255,255,255,.7)'; for (let i = 0; i < 3; i++) { const k = (t / 20 + i / 3) % 1; ctx.beginPath(); ctx.arc(cx - R * .6 + i * R * .1, cy + R * .4 - k * R * .8, R * .04, 0, 7); ctx.fill(); }
+    tag(ctx, cx, cy - R * .78, '90℃', R, { fs: .11 }); tag(ctx, cx, cy + R * .86, '水中保存', R, { fs: .11, color: '#246' });   },
+  // アルデとプロピの双子：窒素ボンベ、水に溶ける
+  futago(ctx, cx, cy, R, t) {
+    [[-.42, '#8a5ab0', 'アルデ'], [.42, '#6a3a90', 'プロピ']].forEach(([x, c, n]) => { cuteBody(ctx, cx + R * x, cy + R * .1, R * .36, c); cuteFace(ctx, cx + R * x, cy + R * .08, R * .36, 'smile'); drop(ctx, cx + R * x - R * .28, cy + R * .3, R * .07); tag(ctx, cx + R * x, cy + R * .52, n, R, { fs: .1 }); });
+    can(ctx, cx - R * .1, cy - R * .5, R * .2, R * .38, '#5a9a6a', R); txt(ctx, cx, cy - R * .3, 'N₂', R * .1, '#fff');
+    tag(ctx, cx, cy - R * .8, 'N₂封入', R, { fs: .11 }); tag(ctx, cx, cy + R * .82, '21℃', R, { fs: .1, color: '#424' });   },
+  // ミツヒクイ魔王：3つの首に「引火点・発火点・沸点」
+  mitsuhikui(ctx, cx, cy, R, t) {
+    cuteBody(ctx, cx, cy + R * .35, R * .55, '#5a2a7a');
+    [[-.6, '引火点', '−45℃'], [0, '発火点', '90℃'], [.6, '沸点', '21℃']].forEach(([x, a, b], i) => { const y = cy - R * (.25 + (i === 1 ? .15 : 0)); ctx.strokeStyle = '#5a2a7a'; ctx.lineWidth = R * .12; ctx.beginPath(); ctx.moveTo(cx + R * x * .4, cy + R * .15); ctx.lineTo(cx + R * x, y); ctx.stroke(); cuteBody(ctx, cx + R * x, y, R * .24, '#7a4aa0'); eyes(ctx, cx + R * x, y + R * .02, R * .08, R * .04); tag(ctx, cx + R * x, y - R * .32, a, R, { fs: .09 }); tag(ctx, cx + R * x, cy + R * .75, b, R, { fs: .08, color: '#424' }); });
+    crown(ctx, cx, cy - R * .5, R * .2, R);
+  },
+  // ニジュウイチ・フェンサー：赤・細剣・200
+  fencer21(ctx, cx, cy, R, t) {
+    const [bx, by] = hfolk(ctx, cx, cy, R, t, 's1', '200', { mood: 'smug' });
+    ctx.fillStyle = '#2a2a3a'; ctx.beginPath(); ctx.ellipse(bx, by - R * .42, R * .3, R * .08, 0, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(bx + R * .1, by - R * .45); ctx.quadraticCurveTo(bx + R * .4, by - R * .8, bx + R * .3, by - R * .4); ctx.fill();
+    tag(ctx, cx, cy - R * .85, '21℃未満', R, { fs: .12 });   },
+  // ニヒャク・ガソリン：オレンジ色に着色。走って静電気
+  gasoline(ctx, cx, cy, R, t) {
+    ctx.strokeStyle = 'rgba(255,150,40,.5)'; ctx.lineWidth = R * .04; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(cx - R * .95, cy + R * (-.1 + i * .15)); ctx.lineTo(cx - R * .7, cy + R * (-.1 + i * .15)); ctx.stroke(); }
+    const [bx, by] = hfolk(ctx, cx, cy, R, t, 's1', '200', { mood: 'smile' });
+    ctx.fillStyle = '#ff8a1a'; ctx.beginPath(); ctx.arc(bx, by - R * .3, R * .34, Math.PI * 1.05, Math.PI * 1.95); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillRect(bx - R * .3, by - R * .48, R * .6, R * .05);
+    tag(ctx, cx, cy - R * .85, '−40℃', R, { fs: .1 }); tag(ctx, cx, cy + R * .82, '1.4〜7.6%', R, { fs: .11, color: '#246' });   },
+  // ベンゼン・カオリドク：甘い香りと毒。冬に固まる
+  benzen(ctx, cx, cy, R, t) {
+    ctx.strokeStyle = '#3a3a4a'; ctx.lineWidth = R * .035; ctx.beginPath(); for (let i = 0; i <= 6; i++) { const a = i / 6 * 6.28 + .52; ctx.lineTo(cx - R * .12 + Math.cos(a) * R * .5, cy + R * .02 + Math.sin(a) * R * .5); } ctx.stroke();
+    const [bx, by] = hfolk(ctx, cx, cy, R, t, 's1', '200', { mood: 'o' });
+    ctx.strokeStyle = 'rgba(200,120,200,.7)'; ctx.lineWidth = R * .03; for (let i = 0; i < 3; i++) { ctx.beginPath(); for (let k = 0; k < 10; k++) ctx.lineTo(bx - R * .5 + i * R * .4 + Math.sin(k + t / 8) * R * .04, by - R * .5 - k * R * .03); ctx.stroke(); }
+    tag(ctx, cx - R * .3, cy - R * .88, '−11℃', R, { fs: .1 }); tag(ctx, cx + R * .35, cy - R * .68, '4℃', R, { fs: .1 });   },
+  // ヨンヒャク・アセトン：汗。水に溶ける→400
+  aseton(ctx, cx, cy, R, t) {
+    const [bx, by] = hfolk(ctx, cx, cy, R, t, 's1', '400', { mood: 'o', sol: 1 });
+    ctx.fillStyle = 'rgba(150,210,255,.9)'; [[.35, -.35], [-.35, -.4], [.42, -.1]].forEach(([x, y]) => { ctx.beginPath(); ctx.ellipse(bx + R * x, by + R * y, R * .04, R * .07, 0, 0, 7); ctx.fill(); });
+    tag(ctx, cx, cy - R * .85, '−20℃', R, { fs: .1 }); tag(ctx, cx, cy + R * .82, '耐アルコール泡', R, { fs: .12, color: '#246' });
+  },
+  // イチセキ大剣豪：冠。ガソリン・ベンゼン・トルエン・アセトン
+  ichiseki(ctx, cx, cy, R, t) {
+    const [bx, by] = hfolk(ctx, cx, cy, R, t, 's1', '200', { mood: 'smug', s: 1.15 });
+    crown(ctx, bx, by - R * .55, R * .4, R);
+    tag(ctx, cx, cy + R * .9, '〜ン', R, { fs: .09 });   },
+  // スケスケ・マドウシ：青白く透ける・杖・400
+  sukesuke(ctx, cx, cy, R, t) {
+    ctx.globalAlpha = .8; const [bx, by] = hfolk(ctx, cx, cy, R, t, 'alc', '400', { sol: 1 }); ctx.globalAlpha = 1;
+    ctx.fillStyle = '#6a7ab8'; ctx.beginPath(); ctx.moveTo(bx - R * .4, by - R * .38); ctx.lineTo(bx, by - R * 1.0); ctx.lineTo(bx + R * .4, by - R * .38); ctx.fill();
+    tag(ctx, cx, cy + R * .82, 'C1〜3', R, { fs: .1, color: '#246' });   },
+  // シツメイ・メタノ：毒。炭素1個
+  metano(ctx, cx, cy, R, t) {
+    const [bx, by] = hfolk(ctx, cx, cy, R, t, 'alc', '400', { sol: 1, mood: 'smug' });
+    ctx.fillStyle = '#7a3aa8'; ctx.beginPath(); ctx.arc(bx + R * .38, by - R * .42, R * .1, 0, 7); ctx.fill(); txt(ctx, bx + R * .38, by - R * .42, '☠', R * .12, '#fff');
+    tag(ctx, cx - R * .3, cy - R * .85, 'C1', R, { fs: .11 }); tag(ctx, cx, cy + R * .82, '11℃ 毒', R, { fs: .11, color: '#424' });   },
+  // エタノ・ヨイドレ：お酒のさかずき。炭素2個
+  etano(ctx, cx, cy, R, t) {
+    const [bx, by] = hfolk(ctx, cx, cy, R, t, 'alc', '400', { sol: 1, mood: 'smile' });
+    ctx.fillStyle = 'rgba(255,120,140,.5)'; ctx.beginPath(); ctx.ellipse(bx, by - R * .02, R * .38, R * .08, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#d83a2a'; ctx.beginPath(); ctx.ellipse(bx - R * .5, by + R * .05, R * .14, R * .05, 0, 0, Math.PI); ctx.fill();
+    tag(ctx, cx - R * .3, cy - R * .85, 'C2', R, { fs: .11 }); tag(ctx, cx, cy + R * .82, '13℃', R, { fs: .11, color: '#246' });   },
+  // カゲビ・ゴースト：炎が見えにくい
+  kagebi(ctx, cx, cy, R, t) {
+    ctx.globalAlpha = .55 + Math.sin(t / 10) * .2; flame(ctx, cx, cy - R * .2, R * .7, t, 'rgba(220,240,255,.6)', 'rgba(120,170,255,.3)'); ctx.globalAlpha = 1;
+    ctx.globalAlpha = .75; cuteBody(ctx, cx, cy + R * .15, R * .52, '#c8e4ff'); ctx.globalAlpha = 1; cuteFace(ctx, cx, cy + R * .12, R * .52, 'o');
+    drop(ctx, cx - R * .4, cy + R * .35, R * .08);
+    tag(ctx, cx, cy - R * .85, '見えない炎', R, { fs: .11 }); tag(ctx, cx, cy + R * .82, '耐アルコール泡', R, { fs: .11, color: '#246' });   },
+  // アルコール大司教：杖の宝玉が3つ＝炭素3個まで
+  arukoru(ctx, cx, cy, R, t) {
+    const [bx, by] = hfolk(ctx, cx, cy, R, t, 'alc', '400', { sol: 1, s: 1.15, mood: 'smug' });
+    ctx.fillStyle = '#f4f4ff'; ctx.beginPath(); ctx.moveTo(bx - R * .3, by - R * .5); ctx.lineTo(bx - R * .2, by - R * 1.0); ctx.lineTo(bx, by - R * .85); ctx.lineTo(bx + R * .2, by - R * 1.0); ctx.lineTo(bx + R * .3, by - R * .5); ctx.fill(); ctx.strokeStyle = '#d0a040'; ctx.lineWidth = R * .03; ctx.stroke();
+    ['C', 'C', 'C'].forEach((c, i) => { const x = cx + R * (.45 + i * .17), y = cy - R * (.7 - i * .05); ctx.fillStyle = '#9ad8ff'; ctx.beginPath(); ctx.arc(x, y, R * .08, 0, 7); ctx.fill(); txt(ctx, x, y, c, R * .08, '#246'); });
+    tag(ctx, cx, cy + R * .9, 'C3まで', R, { fs: .1 });   },
+  // セン・ランサー：黄・槍・1,000
+  niseki(ctx, cx, cy, R, t) {
+    const [bx, by] = hfolk(ctx, cx, cy, R, t, 's2', '1,000', { mood: 'smug' });
+    ctx.fillStyle = 'rgba(255,240,180,.45)'; for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.arc(cx - R * .7 + i * R * .2, cy - R * .55 + Math.sin(i + t / 9) * R * .04, R * .1, 0, 7); ctx.fill(); }
+    tag(ctx, cx, cy - R * .85, '21〜70℃', R, { fs: .11 }); tag(ctx, cx, cy + R * .82, '霧・布', R, { fs: .1, color: '#246' });   },
+  // ヨンジュウ・トウユ：灯油。ガソリンを混ぜるな
+  touyu(ctx, cx, cy, R, t) {
+    const [bx, by] = hfolk(ctx, cx, cy, R, t, 's2', '1,000', { mood: 'smile' });
+    can(ctx, cx - R * .95, cy + R * .2, R * .28, R * .38, '#d83a2a', R); can(ctx, cx - R * .62, cy + R * .2, R * .28, R * .38, '#2a6ad8', R); bigX(ctx, cx - R * .63, cy + R * .15, R * .1, R * .04);
+    tag(ctx, cx, cy - R * .85, '40℃', R, { fs: .11 }); tag(ctx, cx, cy + R * .82, '混ぜるな', R, { fs: .11, color: '#a22' });   },
+  // ヨンジュウゴ・ケイユ：軽油。クロロベンゼンは水より重い
+  keiyu(ctx, cx, cy, R, t) {
+    const [bx, by] = hfolk(ctx, cx, cy, R, t, 's2', '1,000', { mood: 'smile' });
+    ctx.fillStyle = '#2a5aa8'; ctx.beginPath(); ctx.arc(bx, by - R * .32, R * .34, Math.PI, 0); ctx.fill(); ctx.fillRect(bx, by - R * .36, R * .5, R * .07);
+    tag(ctx, cx, cy - R * .85, '45℃', R, { fs: .11 }); tag(ctx, cx, cy + R * .82, '1.1 沈む', R, { fs: .11, color: '#246' });   },
+  // ニセン・サクサン：すっぱい顔・凍ると氷酢酸・2,000
+  sakusan(ctx, cx, cy, R, t) {
+    const [bx, by] = hfolk(ctx, cx, cy, R, t, 's2', '2,000', { sol: 1, mood: 'o' });
+    ctx.fillStyle = 'rgba(220,240,255,.85)'; ctx.strokeStyle = '#8ab8e0'; ctx.lineWidth = R * .02; [[-.45, -.45], [.25, -.55]].forEach(([x, y]) => { ctx.beginPath(); for (let i = 0; i < 6; i++) { const a = i / 6 * 6.28; ctx.lineTo(bx + R * x + Math.cos(a) * R * .08, by + R * y + Math.sin(a) * R * .08); } ctx.closePath(); ctx.fill(); ctx.stroke(); });
+    tag(ctx, cx, cy - R * .85, '17℃', R, { fs: .11 }); tag(ctx, cx, cy + R * .82, '腐食', R, { fs: .11, color: '#246' });   },
+  // ニセキ大槍王
+  nisekio(ctx, cx, cy, R, t) {
+    ctx.fillStyle = 'rgba(255,240,180,.4)'; for (let i = 0; i < 7; i++) { ctx.beginPath(); ctx.arc(cx - R * .9 + i * R * .3, cy + R * .55, R * .16, 0, 7); ctx.fill(); }
+    const [bx, by] = hfolk(ctx, cx, cy, R, t, 's2', '1,000', { mood: 'smug', s: 1.15 });
+    crown(ctx, bx, by - R * .55, R * .4, R);
+      },
+  // ニセン・アックス：茶・斧・2,000
+  sanseki(ctx, cx, cy, R, t) {
+    const [bx, by] = hfolk(ctx, cx, cy, R, t, 's3', '2,000', { mood: 'smug' });
+    tag(ctx, cx, cy - R * .85, '70〜200℃', R, { fs: .11 });   },
+  // ジュウユ・ドロオノ：どろっと垂れる
+  juuyu(ctx, cx, cy, R, t) {
+    const [bx, by] = hfolk(ctx, cx, cy, R, t, 's3', '2,000', { mood: 'o' });
+    ctx.fillStyle = '#6a4020'; [[-.48, .15], [.45, .2], [-.38, .26]].forEach(([x, h]) => { ctx.beginPath(); ctx.ellipse(bx + R * x, by + R * .1 + R * h / 2, R * .05, R * h / 2, 0, 0, 7); ctx.fill(); });
+    tag(ctx, cx, cy - R * .85, '0.9〜1.0', R, { fs: .1 }); tag(ctx, cx, cy + R * .82, 'SO₂', R, { fs: .11, color: '#642' });   },
+  // ヨンセン・グリコ：あまい。水に溶ける→4,000
+  glycol(ctx, cx, cy, R, t) {
+    const [bx, by] = hfolk(ctx, cx, cy, R, t, 's3', '4,000', { sol: 1, mood: 'smile' });
+    ctx.fillStyle = '#ff8ab8'; ctx.beginPath(); ctx.arc(bx - R * .55, by - R * .45, R * .1, 0, 7); ctx.fill(); ctx.fillStyle = '#ffd0e0'; [-1, 1].forEach(s => { ctx.beginPath(); ctx.moveTo(bx - R * .55 + s * R * .1, by - R * .45); ctx.lineTo(bx - R * .55 + s * R * .2, by - R * .52); ctx.lineTo(bx - R * .55 + s * R * .2, by - R * .38); ctx.fill(); });
+    tag(ctx, cx + R * .2, cy - R * .85, '不凍液', R, { fs: .1 });   },
+  // ロクセン・ハンマー：灰・ハンマー・6,000
+  yonseki(ctx, cx, cy, R, t) {
+    const [bx, by] = hfolk(ctx, cx, cy, R, t, 's4', '6,000', { mood: 'smile' });
+    ctx.strokeStyle = '#5a626a'; ctx.lineWidth = R * .03; [[-.3, -.2], [.3, -.2]].forEach(([x, y]) => { ctx.beginPath(); ctx.arc(bx + R * x, by + R * y, R * .03, 0, 7); ctx.stroke(); });
+    tag(ctx, cx, cy - R * .85, '200〜250℃', R, { fs: .1 }); tag(ctx, cx, cy + R * .82, 'ギヤー油', R, { fs: .11, color: '#444' });   },
+  // オモアブラ大魔像：茶と灰の巨像
+  omoabura(ctx, cx, cy, R, t) {
+    ctx.save(); ctx.beginPath(); ctx.rect(cx - R * 1.2, cy - R * 1.2, R * 1.2, R * 2.4); ctx.clip(); cuteBody(ctx, cx, cy, R * .85, '#a8703a'); ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.rect(cx, cy - R * 1.2, R * 1.2, R * 2.4); ctx.clip(); cuteBody(ctx, cx, cy, R * .85, '#9098a2'); ctx.restore();
+    cuteFace(ctx, cx, cy - R * .05, R * .85, 'smug'); crown(ctx, cx, cy - R * .62, R * .4, R);
+    tag(ctx, cx - R * .45, cy + R * .55, '2,000', R, { fs: .1 }); tag(ctx, cx + R * .45, cy + R * .55, '6,000', R, { fs: .1, color: '#444' });   },
+  // イチマン・アーチャー：緑・弓・10,000
+  archer(ctx, cx, cy, R, t) {
+    const [bx, by] = hfolk(ctx, cx, cy, R, t, 'oil', '10,000', { mood: 'smile' });
+    ctx.fillStyle = '#3a8a3a'; ctx.beginPath(); ctx.moveTo(bx - R * .4, by - R * .35); ctx.quadraticCurveTo(bx, by - R * .9, bx + R * .4, by - R * .35); ctx.lineTo(bx + R * .5, by - R * .55); ctx.lineTo(bx + R * .3, by - R * .3); ctx.fill();
+    tag(ctx, cx, cy - R * .88, '最大', R, { fs: .11 }); tag(ctx, cx, cy + R * .82, '水×', R, { fs: .11, color: '#a22' });   },
+  // ヨウソカ・ツル：葉っぱに「I」（ヨウ素）
+  yousoka(ctx, cx, cy, R, t) {
+    ctx.strokeStyle = '#3a7a2a'; ctx.lineWidth = R * .05; ctx.beginPath(); for (let i = 0; i <= 20; i++) { const a = i / 20 * 9; ctx.lineTo(cx + Math.cos(a) * R * (.45 + i * .015), cy + Math.sin(a) * R * (.4 + i * .012)); } ctx.stroke();
+    for (let i = 0; i < 6; i++) { const a = i * 1.5, x = cx + Math.cos(a) * R * .7, y = cy + Math.sin(a) * R * .6; ctx.fillStyle = '#8ac04a'; ctx.beginPath(); ctx.ellipse(x, y, R * .1, R * .06, a, 0, 7); ctx.fill(); txt(ctx, x, y, 'I', R * .08, '#fff'); }
+    cuteBody(ctx, cx, cy, R * .42, '#6ab04a'); cuteFace(ctx, cx, cy - R * .02, R * .42, 'smile');
+    tag(ctx, cx, cy - R * .85, 'ヨウ素価', R, { fs: .11 }); tag(ctx, cx, cy + R * .85, '自然発火', R, { fs: .1, color: '#a22' });   },
+  // アマニ・カワキ：3本のびん「乾性・半乾性・不乾性」
+  amani(ctx, cx, cy, R, t) {
+    [['乾性', '130', '#d8a030'], ['半乾性', '100', '#c8b850'], ['不乾性', '↓', '#a8c060']].forEach(([n, v, c], i) => { const x = cx + (i - 1) * R * .62; ctx.fillStyle = 'rgba(255,255,255,.6)'; rr(ctx, x - R * .07, cy - R * .5, R * .14, R * .16, R * .03); ctx.fill(); cuteBody(ctx, x, cy + R * .05, R * .27, c, .9, 1.2); eyes(ctx, x, cy, R * .08, R * .04); tag(ctx, x, cy + R * .45, n, R, { fs: .1 }); tag(ctx, x, cy - R * .62, v, R, { fs: .09, color: '#333' }); });
+    tag(ctx, cx, cy + R * .82, 'アマニ油', R, { fs: .11, color: '#a22' });   },
+  // ボロキレ・ヒトリビ：積み重ねたぼろ布に、ひとりでに火
+  boro(ctx, cx, cy, R, t) {
+    ctx.fillStyle = '#a89070'; ctx.beginPath(); ctx.moveTo(cx - R * .7, cy + R * .6); ctx.quadraticCurveTo(cx - R * .8, cy - R * .2, cx - R * .1, cy - R * .4); ctx.quadraticCurveTo(cx + R * .7, cy - R * .3, cx + R * .7, cy + R * .6); ctx.closePath(); ctx.fill(); ctx.strokeStyle = '#5a4a30'; ctx.lineWidth = R * .03; ctx.stroke();
+    ctx.strokeStyle = '#7a6a50'; [[-.5, .1, .4, .2], [-.4, .35, .5, .3]].forEach(([a, b, c, d]) => { ctx.beginPath(); ctx.moveTo(cx + R * a, cy + R * b); ctx.lineTo(cx + R * c, cy + R * d); ctx.stroke(); });
+    ctx.fillStyle = 'rgba(180,130,30,.4)'; ctx.beginPath(); ctx.ellipse(cx + R * .2, cy + R * .3, R * .2, R * .1, 0, 0, 7); ctx.fill();
+    flame(ctx, cx - R * .1, cy - R * .55, R * .22, t);
+    cuteFace(ctx, cx, cy + R * .08, R * .55, 'o');
+    tag(ctx, cx, cy - R * .88, '自然発火', R, { fs: .11 }); tag(ctx, cx, cy + R * .82, '重ねない', R, { fs: .1, color: '#246' });   },
+  // ジネンハッカ大樹：根元にぼろ布の山
+  jinentaiju(ctx, cx, cy, R, t) {
+    ctx.fillStyle = lin(ctx, cx - R * .3, 0, cx + R * .3, 0, ['#8a5a2a', '#5a3a1a']); rr(ctx, cx - R * .28, cy - R * .2, R * .56, R * .85, R * .1); ctx.fill();
+    [[-.45, -.55, .4], [.45, -.55, .4], [0, -.75, .45]].forEach(([x, y, r]) => { cuteBody(ctx, cx + R * x, cy + R * y, R * r, '#4a9a3a'); });
+    cuteFace(ctx, cx, cy + R * .1, R * .45, 'smug');
+    ctx.fillStyle = '#b8a080'; ctx.beginPath(); ctx.ellipse(cx + R * .55, cy + R * .6, R * .3, R * .15, 0, 0, 7); ctx.fill(); flame(ctx, cx + R * .55, cy + R * .38, R * .13, t);
+    tag(ctx, cx - R * .45, cy + R * .6, '乾性油', R, { fs: .11 }); tag(ctx, cx, cy + R * .9, '130以上', R, { fs: .1, color: '#a22' });   },
+  // セイデン・キュウユキ：給油機。静電気除去シートに触れる
+  seidenkyu(ctx, cx, cy, R, t) {
+    ctx.fillStyle = lin(ctx, cx - R * .4, 0, cx + R * .4, 0, ['#f0f0f4', '#c8ccd4']); rr(ctx, cx - R * .42, cy - R * .6, R * .84, R * 1.25, R * .12); ctx.fill(); ctx.strokeStyle = '#4a4e5a'; ctx.lineWidth = R * .04; ctx.stroke();
+    ctx.fillStyle = '#ff8a1a'; rr(ctx, cx - R * .42, cy - R * .6, R * .84, R * .2, R * .1); ctx.fill();
+    cuteFace(ctx, cx, cy - R * .05, R * .55, 'o');
+    ctx.strokeStyle = '#2a2a3a'; ctx.lineWidth = R * .05; ctx.beginPath(); ctx.moveTo(cx + R * .42, cy + R * .1); ctx.quadraticCurveTo(cx + R * .8, cy + R * .2, cx + R * .75, cy - R * .3); ctx.stroke();
+    ctx.strokeStyle = '#ffd23a'; ctx.lineWidth = R * .04; if (Math.sin(t / 4) > -.3) { ctx.beginPath(); ctx.moveTo(cx + R * .75, cy - R * .4); ctx.lineTo(cx + R * .85, cy - R * .5); ctx.lineTo(cx + R * .78, cy - R * .55); ctx.lineTo(cx + R * .9, cy - R * .68); ctx.stroke(); }
+    tag(ctx, cx, cy - R * .85, '静電気', R, { fs: .1 }); tag(ctx, cx, cy + R * .82, '金属容器', R, { fs: .11, color: '#246' });   },
+  // アヤマリ・ローリー：まちがった注入口
+  ayamari(ctx, cx, cy, R, t) {
+    ctx.fillStyle = lin(ctx, 0, cy - R * .4, 0, cy + R * .3, ['#f4f4f8', '#b8bcc8']); rr(ctx, cx - R * .8, cy - R * .4, R * 1.1, R * .65, R * .3); ctx.fill(); ctx.strokeStyle = '#4a4e5a'; ctx.lineWidth = R * .035; ctx.stroke();
+    ctx.fillStyle = '#d83a2a'; rr(ctx, cx + R * .32, cy - R * .25, R * .5, R * .5, R * .1); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#bde'; rr(ctx, cx + R * .5, cy - R * .18, R * .25, R * .18, R * .04); ctx.fill();
+    ctx.fillStyle = '#2a2a2a'; [-.55, -.05, .55].forEach(x => { ctx.beginPath(); ctx.arc(cx + R * x, cy + R * .3, R * .12, 0, 7); ctx.fill(); });
+    cuteFace(ctx, cx - R * .25, cy - R * .1, R * .45, 'o');
+    ctx.fillStyle = '#111'; rr(ctx, cx + R * .38, cy - R * .48, R * .2, R * .18, R * .02); ctx.fill(); txt(ctx, cx + R * .48, cy - R * .39, '危', R * .13, '#ffd23a'); 
+    tag(ctx, cx - R * .3, cy - R * .88, '誤注入', R, { fs: .11 }); tag(ctx, cx, cy + R * .7, '空き容量', R, { fs: .1, color: '#246' });   },
+  // モレアナ・モグラ：さびた配管に穴
+  moreana(ctx, cx, cy, R, t) {
+    ctx.fillStyle = '#8a6a4a'; ctx.fillRect(cx - R, cy + R * .2, R * 2, R * .7);
+    ctx.fillStyle = lin(ctx, 0, cy + R * .35, 0, cy + R * .55, ['#b0b8c0', '#6a727a']); ctx.fillRect(cx - R, cy + R * .35, R * 2, R * .2); ctx.fillStyle = 'rgba(180,90,30,.8)'; ctx.beginPath(); ctx.arc(cx + R * .5, cy + R * .45, R * .08, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(230,190,80,.8)'; ctx.beginPath(); ctx.ellipse(cx + R * .6, cy + R * .7, R * .15, R * .05, 0, 0, 7); ctx.fill();
+    cuteBody(ctx, cx - R * .2, cy - R * .05, R * .45, '#7a6a7a'); ctx.fillStyle = '#ffb0c0'; ctx.beginPath(); ctx.ellipse(cx - R * .2, cy + R * .05, R * .08, R * .06, 0, 0, 7); ctx.fill(); eyes(ctx, cx - R * .2, cy - R * .12, R * .12, R * .05);
+    tag(ctx, cx, cy - R * .78, '腐食', R, { fs: .11 }); tag(ctx, cx, cy + R * .92, '在庫記録', R, { fs: .09, color: '#246' });   },
+  // タマリガス・スライム：くぼみにたまる
+  tamarigas(ctx, cx, cy, R, t) {
+    ctx.fillStyle = '#7a6a5a'; ctx.fillRect(cx - R, cy + R * .05, R * .35, R * .8); ctx.fillRect(cx + R * .65, cy + R * .05, R * .35, R * .8); ctx.fillStyle = '#5a4a3a'; ctx.fillRect(cx - R * .65, cy + R * .65, R * 1.3, R * .2);
+    cuteBody(ctx, cx, cy + R * .4, R * .42, '#c0b090', 1.4, .7); cuteFace(ctx, cx, cy + R * .38, R * .42, 'smug');
+    ctx.fillStyle = 'rgba(200,190,150,.5)'; for (let i = 0; i < 3; i++) { const k = (t / 30 + i / 3) % 1; ctx.beginPath(); ctx.ellipse(cx - R * .9 + k * R * .5, cy - R * .05 + k * R * .25, R * .15, R * .05, 0, 0, 7); ctx.fill(); }
+    tag(ctx, cx, cy - R * .55, '低い所', R, { fs: .11 }); tag(ctx, cx, cy - R * .85, '検知器', R, { fs: .11, color: '#246' });   },
+  // 低きを這う蒸気竜：地面すれすれの長い竜
+  steamdragon(ctx, cx, cy, R, t) {
+    for (let i = 7; i >= 0; i--) { const x = cx + R * (.75 - i * .24), y = cy + R * .45 + Math.sin(i * .9 + t / 10) * R * .05; ctx.fillStyle = `rgba(200,195,170,${.95 - i * .08})`; ctx.beginPath(); ctx.ellipse(x, y, R * (.22 - i * .012), R * .14, 0, 0, 7); ctx.fill(); }
+    cuteBody(ctx, cx + R * .55, cy + R * .2, R * .35, '#c8c0a0', 1.2, .8); cuteFace(ctx, cx + R * .55, cy + R * .18, R * .35, 'smug');
+    [-1, 1].forEach(s => { ctx.fillStyle = '#e8e0c0'; ctx.beginPath(); ctx.moveTo(cx + R * (.55 + s * .15), cy - R * .02); ctx.lineTo(cx + R * (.55 + s * .25), cy - R * .3); ctx.lineTo(cx + R * (.55 + s * .3), cy); ctx.fill(); });
+    crown(ctx, cx + R * .55, cy - R * .1, R * .25, R);
+    tag(ctx, cx - R * .1, cy - R * .55, '重い', R, { fs: .12 });   },
+
+  // ---- 忘却の塔（F）----
+  // ワスレナ・ホウレイ：白紙になった法令の本
+  wasure1(ctx, cx, cy, R, t) {
+    ghost(ctx, cx, cy, R * .85, '#a8a8c0', t); cuteFace(ctx, cx, cy - R * .1, R * .55, 'o');
+    ctx.fillStyle = '#f4f0e0'; rr(ctx, cx - R * .3, cy + R * .2, R * .6, R * .3, R * .03); ctx.fill(); ctx.strokeStyle = '#6a5a3a'; ctx.lineWidth = R * .02; ctx.stroke(); txt(ctx, cx, cy + R * .35, '法令？', R * .1, '#aaa');
+    tag(ctx, cx, cy - R * .85, '法令', R, { fs: .1 });   },
+  // ワスレナ・ブツカガ：中身が消えたフラスコ
+  wasure2(ctx, cx, cy, R, t) {
+    ghost(ctx, cx, cy, R * .85, '#a8b8d0', t); cuteFace(ctx, cx, cy - R * .1, R * .55, 'o');
+    ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.beginPath(); ctx.moveTo(cx - R * .06, cy + R * .1); ctx.lineTo(cx + R * .06, cy + R * .1); ctx.lineTo(cx + R * .2, cy + R * .45); ctx.lineTo(cx - R * .2, cy + R * .45); ctx.closePath(); ctx.fill(); ctx.strokeStyle = '#5a6a8a'; ctx.lineWidth = R * .02; ctx.stroke(); txt(ctx, cx, cy + R * .35, '？', R * .12, '#88a');
+    tag(ctx, cx, cy - R * .85, '物化', R, { fs: .1 });   },
+  // ワスレナ・キケンブツ：色の抜けた品名の旗
+  wasure3(ctx, cx, cy, R, t) {
+    ghost(ctx, cx, cy, R * .85, '#b8a8a8', t); cuteFace(ctx, cx, cy - R * .1, R * .55, 'o');
+    ['#7a4aa0', '#e85040', '#b8e0f8', '#f2c43a', '#a8703a', '#9098a2', '#5ab04a'].forEach((c, i) => { ctx.globalAlpha = .45; ctx.fillStyle = c; ctx.fillRect(cx - R * .42 + i * R * .12, cy + R * .25, R * .1, R * .18); }); ctx.globalAlpha = 1;
+    tag(ctx, cx, cy - R * .85, '性質', R, { fs: .1 });   },
+  // ユダン・ボウレイ：「どうせ大丈夫」とあくびする亡霊
+  yudan(ctx, cx, cy, R, t) {
+    ghost(ctx, cx, cy + R * .05, R * .9, '#9a9aa8', t);
+    sleepy(ctx, cx, cy - R * .15, R * .16, R * .08); ctx.fillStyle = '#5a2a2a'; ctx.beginPath(); ctx.ellipse(cx, cy + R * .08, R * .1, R * .13, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#fff'; rr(ctx, cx + R * .2, cy - R * .78, R * .72, R * .26, R * .1); ctx.fill(); ctx.strokeStyle = '#555'; ctx.lineWidth = R * .02; ctx.stroke(); txt(ctx, cx + R * .56, cy - R * .65, 'どうせ大丈夫…', R * .09, '#555');
+    tag(ctx, cx, cy + R * .85, '油断', R, { fs: .11, color: '#a22' });   },
+  // エンジョウ（法令の王）：灰色の羽根と、条文のくさり
+  enjou1(ctx, cx, cy, R, t) {
+    wings(ctx, cx, cy, R, '#9a9aa8', t);
+    for (let i = 0; i < 5; i++) flame(ctx, cx + (i - 2) * R * .22, cy - R * .45 - (2 - Math.abs(i - 2)) * R * .1, R * .25, t + i * 6);
+    cuteBody(ctx, cx, cy + R * .05, R * .62, '#ff7a2a'); cuteFace(ctx, cx, cy + R * .02, R * .62, 'smug');
+    ctx.strokeStyle = '#c8c8d8'; ctx.lineWidth = R * .04; for (let i = 0; i < 7; i++) { ctx.beginPath(); ctx.ellipse(cx - R * .55 + i * R * .18, cy + R * .45, R * .08, R * .05, 0, 0, 7); ctx.stroke(); }
+    tag(ctx, cx, cy + R * .82, '法令', R, { fs: .13 });   },
+  // エンジョウ第2形態：化学反応の泡
+  enjou2(ctx, cx, cy, R, t) {
+    wings(ctx, cx, cy, R, '#8ab0d8', t);
+    for (let i = 0; i < 5; i++) flame(ctx, cx + (i - 2) * R * .22, cy - R * .45 - (2 - Math.abs(i - 2)) * R * .1, R * .25, t + i * 6, '#e0f6ff', '#3a8ae8');
+    cuteBody(ctx, cx, cy + R * .05, R * .62, '#3a9ae8'); cuteFace(ctx, cx, cy + R * .02, R * .62, 'smug');
+    for (let i = 0; i < 4; i++) bubbleO2(ctx, cx - R * .6 + i * R * .4, cy + R * .55, R * .08, t, i);
+    tag(ctx, cx, cy + R * .82, '物化', R, { fs: .13 });   },
+  // エンジョウ最終形態：7色の炎と、地をはう蒸気
+  enjou3(ctx, cx, cy, R, t) {
+    wings(ctx, cx, cy, R, '#c8a0d8', t);
+    ['#7a4aa0', '#e85040', '#8ac8f0', '#f2c43a', '#a8703a', '#9098a2', '#5ab04a'].forEach((c, i) => flame(ctx, cx + (i - 3) * R * .17, cy - R * .45 - (3 - Math.abs(i - 3)) * R * .07, R * .22, t + i * 5, '#fff8d0', c));
+    ctx.fillStyle = 'rgba(200,195,170,.6)'; for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.ellipse(cx - R * .9 + i * R * .36, cy + R * .65 + Math.sin(i + t / 9) * R * .03, R * .22, R * .07, 0, 0, 7); ctx.fill(); }
+    cuteBody(ctx, cx, cy + R * .05, R * .62, '#e85a8a'); cuteFace(ctx, cx, cy + R * .02, R * .62, 'smug');
+    tag(ctx, cx, cy + R * .86, '7品名', R, { fs: .12 });   },
+  // ---- 火の国 第1類（酸化性固体）----
+  sansodashi(ctx, cx, cy, R, t) {
+    gem(ctx, cx, cy + R * .1, R * .5, '#e8f0ff'); eyes(ctx, cx, cy + R * .1, R * .14, R * .07);
+    for (let i = 0; i < 3; i++) bubbleO2(ctx, cx + R * (.55 + (i % 2) * .15), cy - R * .05, R * .1, t, i);
+    tag(ctx, cx, cy - R * .85, 'O₂', R, { fs: .11 }); tag(ctx, cx, cy + R * .82, '衝撃×', R, { fs: .11, color: '#246' });   },
+  ensosan(ctx, cx, cy, R, t) {
+    cuteBody(ctx, cx, cy + R * .1, R * .55, '#e8e8f0'); cuteFace(ctx, cx, cy + R * .08, R * .55, 'smug');
+    ctx.strokeStyle = '#6a4a2a'; ctx.lineWidth = R * .05; ctx.beginPath(); ctx.moveTo(cx, cy - R * .45); ctx.quadraticCurveTo(cx + R * .2, cy - R * .65, cx + R * .35, cy - R * .6); ctx.stroke(); flame(ctx, cx + R * .38, cy - R * .68, R * .1, t);
+    tag(ctx, cx - R * .1, cy - R * .85, 'KClO₃', R, { fs: .11 }); tag(ctx, cx, cy + R * .78, '潮解性', R, { fs: .1, color: '#246' });   },
+  mizugirai(ctx, cx, cy, R, t) {
+    cuteBody(ctx, cx, cy + R * .1, R * .55, '#f0e8d0'); cuteFace(ctx, cx, cy + R * .08, R * .55, 'o');
+    ctx.fillStyle = '#5ab0f0'; ctx.beginPath(); ctx.ellipse(cx + R * .7, cy - R * .25, R * .08, R * .12, 0, 0, 7); ctx.fill(); bigX(ctx, cx + R * .7, cy - R * .25, R * .14, R * .04);
+    ctx.fillStyle = '#d8c090'; ctx.beginPath(); ctx.ellipse(cx - R * .65, cy + R * .45, R * .25, R * .1, 0, Math.PI, 0); ctx.fill(); txt(ctx, cx - R * .65, cy + R * .38, '砂', R * .09, '#5a4a2a');
+    tag(ctx, cx, cy - R * .85, '禁水', R, { fs: .1 }); tag(ctx, cx, cy + R * .78, '乾燥砂', R, { fs: .11, color: '#246' });   },
+  shosankayaku(ctx, cx, cy, R, t) {
+    cuteBody(ctx, cx, cy + R * .1, R * .55, '#f4f4f8'); cuteFace(ctx, cx, cy + R * .08, R * .55, 'smile');
+    [['硫黄', '#f2d03a'], ['木炭', '#3a3a3a']].forEach(([n, c], i) => { const x = cx + (i ? .7 : -.7) * R; cuteBody(ctx, x, cy + R * .2, R * .2, c); tag(ctx, x, cy + R * .48, n, R, { fs: .09 }); });
+    tag(ctx, cx, cy - R * .85, '黒色火薬', R, { fs: .09 }); tag(ctx, cx, cy + R * .8, '黒紫', R, { fs: .1, color: '#536' });   },
+  sankanoou(ctx, cx, cy, R, t) {
+    gem(ctx, cx, cy + R * .15, R * .62, '#f0f4ff'); eyes(ctx, cx, cy + R * .15, R * .17, R * .08); crown(ctx, cx, cy - R * .55, R * .4, R);
+    for (let i = 0; i < 2; i++) bubbleO2(ctx, cx + R * (i ? .75 : -.75), cy, R * .1, t, i);
+    tag(ctx, cx, cy + R * .86, '水で冷却', R, { fs: .09 });   },
+  // ---- 第2類（可燃性固体）----
+  kanen(ctx, cx, cy, R, t) {
+    [[-.35, '#f2d03a'], [0, '#b84a3a'], [.35, '#8a8a8a']].forEach(([x, c], i) => { ctx.fillStyle = c; rr(ctx, cx + R * x - R * .17, cy - R * .5 + i % 2 * R * .05, R * .34, R * .3, R * .06); ctx.fill(); ctx.strokeStyle = shade(c, -.5); ctx.lineWidth = R * .025; ctx.stroke(); });
+    cuteBody(ctx, cx, cy + R * .2, R * .55, '#a89070'); cuteFace(ctx, cx, cy + R * .18, R * .55, 'smile');
+    tag(ctx, cx, cy - R * .85, '100kg', R, { fs: .1 }); tag(ctx, cx, cy + R * .82, '500・1,000', R, { fs: .1, color: '#246' });   },
+  iouyama(ctx, cx, cy, R, t) {
+    ctx.fillStyle = lin(ctx, 0, cy - R * .6, 0, cy + R * .6, ['#ffe860', '#d8b020']); ctx.beginPath(); ctx.moveTo(cx - R * .85, cy + R * .55); ctx.quadraticCurveTo(cx - R * .4, cy - R * .2, cx, cy - R * .6); ctx.quadraticCurveTo(cx + R * .4, cy - R * .2, cx + R * .85, cy + R * .55); ctx.closePath(); ctx.fill(); ctx.strokeStyle = '#8a6a10'; ctx.lineWidth = R * .035; ctx.stroke();
+    cuteFace(ctx, cx, cy + R * .1, R * .55, 'smile');
+    ctx.fillStyle = 'rgba(180,180,180,.55)'; for (let i = 0; i < 3; i++) { const k = (t / 25 + i / 3) % 1; ctx.beginPath(); ctx.arc(cx + Math.sin(i) * R * .1, cy - R * (.6 + k * .3), R * (.08 + k * .08), 0, 7); ctx.fill(); }
+    tag(ctx, cx + R * .45, cy - R * .78, 'SO₂', R, { fs: .1 }); tag(ctx, cx, cy + R * .78, '赤りん', R, { fs: .1, color: '#842' });   },
+  ginpun(ctx, cx, cy, R, t) {
+    glow(ctx, cx, cy, R, 'rgba(255,255,255,.9)', 'rgba(255,255,255,0)');
+    for (let i = 0; i < 8; i++) { const a = i / 8 * 6.28 + t / 20; ctx.strokeStyle = 'rgba(255,255,230,.9)'; ctx.lineWidth = R * .03; ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * R * .55, cy + Math.sin(a) * R * .5); ctx.lineTo(cx + Math.cos(a) * R * .8, cy + Math.sin(a) * R * .72); ctx.stroke(); }
+    cuteBody(ctx, cx, cy, R * .5, '#d8dde4'); cuteFace(ctx, cx, cy - R * .02, R * .5, 'smug');
+    tag(ctx, cx, cy - R * .88, 'H₂', R, { fs: .11 }); tag(ctx, cx, cy + R * .82, '乾燥砂', R, { fs: .11, color: '#246' });   },
+  kokei(ctx, cx, cy, R, t) {
+    can(ctx, cx - R * .45, cy - R * .1, R * .9, R * .6, '#c8ccd4', R);
+    ctx.fillStyle = '#eef0ff'; ctx.beginPath(); ctx.ellipse(cx, cy - R * .1, R * .45, R * .1, 0, 0, 7); ctx.fill();
+    flame(ctx, cx, cy - R * .32, R * .25, t, '#e8f4ff', '#5aa0f0');
+    cuteFace(ctx, cx, cy + R * .2, R * .45, 'smile');
+    tag(ctx, cx, cy - R * .82, '40℃未満', R, { fs: .1 }); tag(ctx, cx, cy + R * .78, '窒息', R, { fs: .11, color: '#246' });   },
+  kozanou(ctx, cx, cy, R, t) {
+    cuteBody(ctx, cx, cy + R * .05, R * .7, '#e8c030'); cuteFace(ctx, cx, cy + R * .02, R * .7, 'smug'); crown(ctx, cx, cy - R * .55, R * .4, R);
+    ctx.fillStyle = '#c84a2a'; ctx.fillRect(cx - R * .1, cy - R * .72, R * .2, R * .06);
+    tag(ctx, cx - R * .45, cy + R * .65, '硫黄→水', R, { fs: .09 }); tag(ctx, cx + R * .45, cy + R * .65, '金属→砂', R, { fs: .09, color: '#246' });   },
+  // ---- 第3類（自然発火性・禁水性）----
+  mizubi(ctx, cx, cy, R, t) {
+    cuteBody(ctx, cx, cy + R * .1, R * .55, '#6aa0c8'); cuteFace(ctx, cx, cy + R * .08, R * .55, 'o');
+    flame(ctx, cx - R * .3, cy - R * .45, R * .15, t); flame(ctx, cx + R * .3, cy - R * .45, R * .15, t + 5);
+    tag(ctx, cx, cy - R * .85, '空気・水', R, { fs: .11 }); tag(ctx, cx, cy + R * .8, '乾燥砂', R, { fs: .09, color: '#246' });   },
+  toyutsuke(ctx, cx, cy, R, t) {
+    ctx.fillStyle = 'rgba(240,230,190,.55)'; rr(ctx, cx - R * .65, cy - R * .35, R * 1.3, R * .95, R * .12); ctx.fill(); ctx.strokeStyle = '#8a7a4a'; ctx.lineWidth = R * .03; ctx.stroke(); txt(ctx, cx + R * .45, cy - R * .25, '灯油', R * .09, '#6a5a2a');
+    cuteBody(ctx, cx, cy + R * .15, R * .42, '#d8dde4'); cuteFace(ctx, cx, cy + R * .13, R * .42, 'smile');
+    [['Na', '#f2d03a'], ['K', '#a05ad8'], ['Li', '#e8403a']].forEach(([n, c], i) => { const x = cx + (i - 1) * R * .4, y = cy - R * .62; flame(ctx, x, y, R * .12, t + i * 4, '#fff', c); tag(ctx, x, y + R * .2, n, R, { fs: .08 }); });
+    tag(ctx, cx, cy + R * .82, '灯油中', R, { fs: .1, color: '#246' });   },
+  kirin(ctx, cx, cy, R, t) {
+    ctx.fillStyle = 'rgba(90,170,230,.35)'; rr(ctx, cx - R * .7, cy - R * .4, R * 1.4, R * 1.05, R * .1); ctx.fill(); ctx.strokeStyle = 'rgba(40,110,180,.7)'; ctx.lineWidth = R * .03; ctx.stroke();
+    ghost(ctx, cx, cy + R * .05, R * .55, '#f4f0c8', t); cuteFace(ctx, cx, cy - R * .02, R * .4, 'smile');
+    tag(ctx, cx, cy - R * .78, '50℃', R, { fs: .1 }); tag(ctx, cx, cy + R * .82, '水中', R, { fs: .1, color: '#246' });   },
+  carbide(ctx, cx, cy, R, t) {
+    ctx.fillStyle = lin(ctx, 0, cy - R * .4, 0, cy + R * .5, ['#8a8a92', '#4a4a52']); rr(ctx, cx - R * .45, cy - R * .35, R * .9, R * .85, R * .2); ctx.fill(); ctx.strokeStyle = '#2a2a32'; ctx.lineWidth = R * .035; ctx.stroke();
+    cuteFace(ctx, cx, cy + R * .08, R * .5, 'smug');
+    ctx.fillStyle = '#5ab0f0'; ctx.beginPath(); ctx.ellipse(cx - R * .65, cy - R * .2, R * .06, R * .1, 0, 0, 7); ctx.fill(); txt(ctx, cx - R * .65, cy - R * .02, '＋水', R * .08, '#246');
+    tag(ctx, cx + R * .2, cy - R * .78, 'アセチレン', R, { fs: .1 }); tag(ctx, cx, cy + R * .78, 'メタン', R, { fs: .1, color: '#246' });   },
+  numaou(ctx, cx, cy, R, t) {
+    ctx.fillStyle = 'rgba(90,120,80,.5)'; ctx.beginPath(); ctx.ellipse(cx, cy + R * .55, R * .9, R * .15, 0, 0, 7); ctx.fill();
+    cuteBody(ctx, cx, cy + R * .05, R * .65, '#4a8aa8'); cuteFace(ctx, cx, cy + R * .02, R * .65, 'smug'); crown(ctx, cx, cy - R * .5, R * .38, R);
+    tag(ctx, cx, cy + R * .86, '黄りん→水', R, { fs: .11, color: '#a22' });   },
+  // ---- 第5類（自己反応性）----
+  jibunmoe(ctx, cx, cy, R, t) {
+    cuteBody(ctx, cx, cy + R * .1, R * .55, '#e8a0b8'); cuteFace(ctx, cx, cy - R * .02, R * .55, 'smile');
+    ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.beginPath(); ctx.arc(cx, cy + R * .3, R * .12, 0, 7); ctx.fill(); txt(ctx, cx, cy + R * .3, 'O', R * .12, '#c33');
+    flame(ctx, cx, cy - R * .55, R * .15, t);
+    tag(ctx, cx, cy - R * .85, '自己燃焼', R, { fs: .11 }); tag(ctx, cx, cy + R * .78, '大量の水', R, { fs: .11, color: '#246' });   },
+  peroxa(ctx, cx, cy, R, t) {
+    ctx.fillStyle = lin(ctx, cx - R * .4, 0, cx + R * .4, 0, ['#f0f0f8', '#c8ccd8']); rr(ctx, cx - R * .38, cy - R * .3, R * .76, R * .85, R * .2); ctx.fill(); ctx.strokeStyle = '#4a4e5a'; ctx.lineWidth = R * .035; ctx.stroke();
+    ctx.fillStyle = '#6a6e7a'; rr(ctx, cx - R * .15, cy - R * .48, R * .3, R * .18, R * .04); ctx.fill(); ctx.fillStyle = '#fff'; [-.06, 0, .06].forEach(x => { ctx.beginPath(); ctx.arc(cx + R * x, cy - R * .39, R * .02, 0, 7); ctx.fill(); });
+    ctx.strokeStyle = 'rgba(160,160,180,.7)'; ctx.lineWidth = R * .02; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(cx + R * (-.06 + i * .06), cy - R * .5); ctx.lineTo(cx + R * (-.08 + i * .08), cy - R * .65); ctx.stroke(); }
+    cuteFace(ctx, cx, cy + R * .12, R * .5, 'o');
+    tag(ctx, cx, cy - R * .85, '通気栓', R, { fs: .1 }); tag(ctx, cx, cy + R * .8, '乾燥×', R, { fs: .1, color: '#246' });   },
+  nitrowata(ctx, cx, cy, R, t) {
+    for (let i = 0; i < 7; i++) { const a = i / 7 * 6.28; ctx.fillStyle = '#f8f8fc'; ctx.beginPath(); ctx.arc(cx + Math.cos(a) * R * .35, cy + Math.sin(a) * R * .3, R * .28, 0, 7); ctx.fill(); }
+    cuteBody(ctx, cx, cy, R * .45, '#f4f4fa'); cuteFace(ctx, cx, cy - R * .02, R * .45, 'smile');
+    ctx.fillStyle = '#5ab0f0'; ctx.beginPath(); ctx.ellipse(cx + R * .55, cy - R * .2, R * .05, R * .08, 0, 0, 7); ctx.fill();
+    tag(ctx, cx, cy - R * .82, '湿らせる', R, { fs: .08 });   },
+  picrin(ctx, cx, cy, R, t) {
+    cuteBody(ctx, cx, cy + R * .1, R * .55, '#f2d83a'); cuteFace(ctx, cx, cy + R * .08, R * .55, 'o');
+    ctx.fillStyle = '#5a6a3a'; ctx.beginPath(); ctx.ellipse(cx, cy - R * .35, R * .42, R * .2, 0, Math.PI, 0); ctx.fill(); ctx.fillRect(cx - R * .5, cy - R * .38, R * 1.0, R * .06);
+    ctx.fillStyle = '#c89a5a'; ctx.beginPath(); ctx.arc(cx + R * .7, cy + R * .1, R * .17, 0, 7); ctx.fill(); txt(ctx, cx + R * .7, cy + R * .1, 'TNT', R * .07, '#fff');
+    tag(ctx, cx - R * .1, cy - R * .85, '黄・苦い', R, { fs: .1 });   },
+  kobocho(ctx, cx, cy, R, t) {
+    cuteBody(ctx, cx, cy + R * .05, R * .68, '#d86a8a'); cuteFace(ctx, cx, cy + R * .02, R * .68, 'smug'); crown(ctx, cx, cy - R * .52, R * .38, R);
+    ctx.fillStyle = '#6a4a2a'; ctx.fillRect(cx - R * .45, cy + R * .35, R * .9, R * .12);
+    tag(ctx, cx - R * .4, cy + R * .7, '10kg', R, { fs: .1 }); tag(ctx, cx + R * .4, cy + R * .7, '100kg', R, { fs: .1 }); tag(ctx, cx, cy + R * .92, '大量の水', R, { fs: .1, color: '#246' });   },
+  // ---- 第6類（酸化性液体）----
+  moyasase(ctx, cx, cy, R, t) {
+    ctx.strokeStyle = '#5aa0c8'; ctx.lineWidth = R * .22; ctx.lineCap = 'round'; ctx.beginPath(); for (let i = 0; i <= 12; i++) ctx.lineTo(cx - R * .8 + i * R * .1, cy + R * .45 + Math.sin(i * .8 + t / 8) * R * .1); ctx.stroke();
+    cuteBody(ctx, cx + R * .3, cy, R * .45, '#6ab8e0'); cuteFace(ctx, cx + R * .3, cy - R * .02, R * .45, 'smug');
+    flame(ctx, cx - R * .55, cy - R * .2, R * .18, t);
+    tag(ctx, cx, cy - R * .82, '不燃', R, { fs: .1 });   },
+  oxybottle(ctx, cx, cy, R, t) {
+    ctx.fillStyle = lin(ctx, cx - R * .4, 0, cx + R * .4, 0, ['#f4f8ff', '#c8d8f0']); rr(ctx, cx - R * .36, cy - R * .25, R * .72, R * .8, R * .18); ctx.fill(); ctx.strokeStyle = '#4a5a7a'; ctx.lineWidth = R * .035; ctx.stroke();
+    ctx.fillStyle = '#e85a5a'; rr(ctx, cx - R * .14, cy - R * .45, R * .28, R * .2, R * .04); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(cx, cy - R * .35, R * .035, 0, 7); ctx.fill();
+    cuteFace(ctx, cx, cy + R * .15, R * .48, 'smile'); bubbleO2(ctx, cx + R * .6, cy - R * .1, R * .09, t);
+    tag(ctx, cx - R * .1, cy - R * .78, '栓に穴', R, { fs: .1 });   },
+  kasshoku(ctx, cx, cy, R, t) {
+    ctx.fillStyle = lin(ctx, cx - R * .4, 0, cx + R * .4, 0, ['#c8783a', '#8a4a1a', '#5a2a0a']); rr(ctx, cx - R * .42, cy - R * .3, R * .84, R * .9, R * .2); ctx.fill(); ctx.strokeStyle = '#3a1a08'; ctx.lineWidth = R * .04; ctx.stroke();
+    ctx.fillStyle = '#5a2a0a'; rr(ctx, cx - R * .15, cy - R * .52, R * .3, R * .24, R * .05); ctx.fill(); ctx.fillStyle = '#d33'; ctx.beginPath(); ctx.moveTo(cx, cy - R * .52); ctx.quadraticCurveTo(cx + R * .3, cy - R * .8, cx + R * .15, cy - R * .48); ctx.fill();
+    cuteFace(ctx, cx, cy + R * .12, R * .5, 'smug');
+    tag(ctx, cx, cy - R * .88, '褐色びん', R, { fs: .1 }); tag(ctx, cx, cy + R * .82, 'Au・Pt', R, { fs: .1, color: '#642' });   },
+  harokan(ctx, cx, cy, R, t) {
+    ctx.fillStyle = 'rgba(200,230,180,.55)'; for (let i = 0; i < 8; i++) { const a = i / 8 * 6.28 + t / 30; ctx.beginPath(); ctx.arc(cx + Math.cos(a) * R * .55, cy + Math.sin(a) * R * .4, R * .2, 0, 7); ctx.fill(); }
+    cuteBody(ctx, cx, cy, R * .45, '#b8e0a0'); cuteFace(ctx, cx, cy - R * .02, R * .45, 'smug');
+    ctx.fillStyle = '#5ab0f0'; ctx.beginPath(); ctx.ellipse(cx + R * .75, cy - R * .45, R * .06, R * .09, 0, 0, 7); ctx.fill(); bigX(ctx, cx + R * .75, cy - R * .45, R * .12, R * .035);
+    tag(ctx, cx - R * .1, cy - R * .82, '水×', R, { fs: .1 }); tag(ctx, cx, cy + R * .8, '乾燥砂', R, { fs: .1, color: '#246' });   },
+  sannojo(ctx, cx, cy, R, t) {
+    cuteBody(ctx, cx, cy + R * .05, R * .66, '#7ac8e8'); cuteFace(ctx, cx, cy + R * .02, R * .66, 'smile'); crown(ctx, cx, cy - R * .52, R * .38, R);
+    ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.beginPath(); ctx.moveTo(cx - R * .6, cy - R * .15); ctx.quadraticCurveTo(cx - R * .9, cy + R * .3, cx - R * .55, cy + R * .55); ctx.lineTo(cx - R * .5, cy); ctx.fill();
+    tag(ctx, cx, cy + R * .72, '300kg', R, { fs: .11 });   },
+};
+
+// 描き直した魔物を使う
+Object.assign(ENEMY_HQ, ENEMY_V2);
 
 // ===== 衛生管理者RPGの魔物（からだの国） =====
 Object.assign(ENEMY_HQ, {

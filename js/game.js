@@ -245,7 +245,7 @@ class Game {
   async menuLesson() {
     const s = this.state; s.flags.menu = true; this.updateMenuBtn(); $('#btnM').classList.add('glow');
     const MN = this.story ? this.story.mentor.name : 'ショウボウ老師';
-    await say([[MN, this.story ? 'それから、旅に役立つ「メニュー」を使えるようにしておきますね。右下のボタンです。' : 'それから、旅に役立つ「メニュー」を使えるようにしておこう。右下のボタンじゃ。']]);
+    await say([[MN, this.story ? 'それから、仕事に役立つ「メニュー」を使えるようにしておきますね。右下のボタンです。' : 'それから、旅に役立つ「メニュー」を使えるようにしておこう。右下のボタンじゃ。']]);
     const v = await choose('メニューの使い方', [{ label: '説明を聞く', value: 'y' }, { label: '知っているので飛ばす', value: 'n', note: '2周目の人など' }], { cancel: false });
     if (v === 'y') await say([
       [MN, hl('「つよさ」「とくぎ」で仲間の力と技、「ふくろ」で道具・《合言葉帳》・《事件の手帳》が見られます。')],
@@ -437,7 +437,7 @@ class Game {
   // 物語の分かれ道（データで決める）：続きへ進むか、ここでエンディングを見るか
   async storyChoice(C) {
     let v = null; while (!v) v = await choose(C.title, [{ label: C.go, value: 'go' }, { label: C.end, value: 'end' }]);
-    if (v === 'go') { await say(this.lines(C.goLines || [])); if (C.goTo) { const T = C.goTo; this.field.load(T.map, T.x, T.y); this.state.map = T.map; this.state.x = T.x; this.state.y = T.y; } return; }
+    if (v === 'go') { await say(this.lines(C.goLines || [])); if (C.goTo) { const T = C.goTo; this.field.load(T.map, T.x, T.y); this.state.map = T.map; this.state.x = T.x; this.state.y = T.y; this.state.lastInn = { map: T.map, x: T.x, y: T.y }; } return; }
     await this.storyRoll(C.roll);
     this.state.flags['ending_' + (C.key || 'main')] = true; this.state.flags.endingSeen = true;
     const W = C.back || this.world.start; this.field.load(W.map, W.x, W.y); this.state.map = W.map; this.state.lastInn = { map: W.map, x: W.x, y: W.y };
@@ -737,23 +737,27 @@ class Game {
     if (ev.id === 'firehouse' || ev.id === 'mentor') return this.roshi();
     if (ev.id === 'koshujo') return say([['講習所の係員', 'ここでは都道府県知事等が行う保安講習を開いています。'], ['講習所の係員', '製造所等で危険物の仕事をしている危険物取扱者は、決まった時期に受講してくださいね。受講しないと、免状の返納を命じられることがありますよ。']]);
     if (ev.id === 'elevator') { // 本社ビルのエレベーター：解決した職場の次の階まで行ける
+      if (!s.flags.tutorial) { await say(this.story ? this.story.mentor.notYet : 'まだ使えない。'); return; }
       const F = this.world.floors || [], here = this.field.mapId;
-      const opts = F.map(f => { const ok = !f.need || s.cleared[f.need]; return { label: f.label + (f.map === here ? '（いまの階）' : ''), value: f.map, disabled: !ok || f.map === here, note: ok ? '' : 'まだ行けない' }; });
+      const nx = F.find(f => f.map !== this.world.start.map && (!f.need || s.cleared[f.need]) && !s.cleared[f.map.slice(1) + '-boss']);
+      const lv = f => { const m = /^(B?)(\d+|R)F?/.exec(f.label) || []; return m[2] === 'R' ? 99 : m[1] ? -(+m[2]) : +m[2] || 0; };
+      const opts = F.slice().sort((a, b) => lv(b) - lv(a)).map(f => { const ok = !f.need || s.cleared[f.need]; return { label: (f === nx ? '★' : '') + f.label + (f.map === here ? '（いまの階）' : ''), value: f.map, disabled: !ok || f.map === here, note: ok ? (f === nx ? '次の職場' : '') : 'まだ行けない' }; });
       const v = await choose('エレベーター（行き先の階）', opts); if (!v) return;
       const f = F.find(x => x.map === v); Sound.se && Sound.se('ok'); this.field.load(f.map, f.x, f.y); s.map = f.map; s.x = f.x; s.y = f.y; Sound.bgm(this.mapBgm());
       const A = (this.world.maps[f.map] || {}).arrive; if (A && !s.flags['arr_' + f.map]) { s.flags['arr_' + f.map] = true; await say(this.lines(A)); } else await say(`${f.label.replace(/（.*）/, '')}に着いた。`);
       return;
     }
+    if (ev.id === 'room') { await say(this.lines(ev.text || [ev.label + 'だ。'])); return; }
     if (ev.id === 'inn') {
       const v = await choose(this.story ? (ev.label || '休憩室') : '宿屋「旅人のやすらぎ」', [{ label: this.story ? '休む（無料）' : '泊まる（無料）', value: 'stay' }]);
-      if (v) { this.healAll(); Sound.jingle('inn', this.mapBgm()); s.lastInn = { map: this.field.mapId, x: ev.x, y: ev.y + 1 }; await say('ぐっすり眠った。HPとMPが回復した！'); await this.letter(); }
+      if (v) { this.healAll(); Sound.jingle('inn', this.mapBgm()); const P = [[0, 1], [1, 0], [-1, 0], [0, -1]].map(([a, b]) => [ev.x + a, ev.y + b]).find(([a, b]) => this.field.canWalk(a, b)) || [ev.x, ev.y + 1]; s.lastInn = { map: this.field.mapId, x: P[0], y: P[1] }; await say(this.story ? 'ひと休みした。HPとMPが回復した！' : 'ぐっすり眠った。HPとMPが回復した！'); await this.letter(); }
       return;
     }
     if (ev.id === 'shop') {
       while (true) {
         const its = Object.entries(this.world.items).filter(([, I]) => I.price > 0).map(([k, I]) => ({ label: I.name, note: `${I.price}G（持っている数 ${s.items[k] || 0}）`, value: k, disabled: s.gold < I.price || (s.items[k] || 0) >= 9 }));
         its.push({ label: '知恵の釜（調合する）', value: 'kama', note: '問題に正解すると完成' });
-        const v = await choose(`道具屋（所持金 ${s.gold}G）`, its); if (!v) return;
+        const v = await choose(`${this.story ? '売店' : '道具屋'}（所持金 ${s.gold}G）`, its); if (!v) return;
         if (v === 'kama') { await this.kama(); continue; }
         s.gold -= this.world.items[v].price; s.items[v] = (s.items[v] || 0) + 1; toast(`${this.world.items[v].name}を買った`);
       }
@@ -927,7 +931,7 @@ class Game {
   // 知恵の釜（仕様書 第6章）：材料を入れ、問題に正解すると道具ができる。失敗しても材料は減らない
   async kama() {
     const s = this.state, I = this.world.items, R = this.world.recipes;
-    if (!s.flags.kama) { s.flags.kama = true; await say([['道具屋', 'それは「知恵の釜」。材料を入れて、釜の問いに正しく答えると、新しい道具ができるんだ。'], ['道具屋', 'まちがえても材料はなくならないよ。何度でもためしてごらん。']]); }
+    if (!s.flags.kama) { s.flags.kama = true; await say([[this.story ? '売店の人' : '道具屋', 'それは「知恵の釜」。材料を入れて、釜の問いに正しく答えると、新しい道具ができるんだ。'], ['道具屋', 'まちがえても材料はなくならないよ。何度でもためしてごらん。']]); }
     while (true) {
       const v = await choose('知恵の釜', Object.entries(R).map(([k, r]) => ({ label: I[k].name, note: r.need.map(([m, n]) => `${I[m].name}×${n}`).join('＋') + `（持っている数 ${s.items[k] || 0}）`, value: k,
         disabled: r.need.some(([m, n]) => (s.items[m] || 0) < n) || (s.items[k] || 0) >= 9 })));

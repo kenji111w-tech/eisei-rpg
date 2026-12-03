@@ -76,7 +76,7 @@ T['roof'] = """
 #TTTTTTTTTTTTTTTT#
 #T..RRRR....RRR.T#
 #T..RRRR....RRR.T#
-#T..e.......o...T#
+#T..e.i.....o...T#
 #T==============T#
 #T.1....a.....2.T#
 #T..WW.....WW...T#
@@ -179,6 +179,12 @@ def grid(s, flip=False):
     if flip: g = [r[::-1] for r in g]
     return g
 # 職場ごとの型と、左右反転・屋内の種類・エレベーターの表示
+ROOMS = dict(meeting=['会議室'], clinic=['相談室', '検査室', '休養室', '記録室'])
+ROOMTXT = {'会議室': ['会議室だ。長い机に、議事録のファイルが置いてある。', '（衛生委員会は《毎月1回以上》開く。議事録は《3年間》保存）'],
+           '相談室': ['相談室だ。面接指導や健康相談に使う、静かな部屋。', '（話の中身は、本人の同意なく広めない）'],
+           '検査室': ['検査室だ。身長計や血圧計が並んでいる。', '（雇い入れ時と、年1回の定期健康診断で使う）'],
+           '休養室': ['休養室だ。ベッドが静かに並んでいる。', '（常時《50人以上》か、女性《30人以上》なら、男女別の休養室か休養所が要る）'],
+           '記録室': ['記録室だ。健康診断の個人票が、鍵つきの棚にしまわれている。', '（健康診断個人票は《5年間》保存）']}
 PART1 = [('tS1', 'office', 0, 'office', '2F 営業部'), ('tS2', 'canteen', 0, 'canteen', 'B1 社員食堂'), ('tS3', 'office', 1, 'office', '3F 設計部'), ('tS4', 'call', 0, 'office', '4F 夜間コールセンター'),
          ('tK1', 'meeting', 0, 'office', '5F 総務部・役員会議室'), ('tK2', 'clinic', 0, 'office', '6F 健康管理室'), ('tK3', 'office', 0, 'office', '7F 新しい事務所フロア'), ('tK4', 'meeting', 1, 'office', '8F 人事部・勤怠管理室'),
          ('tE1', 'warehouse', 0, 'factory', 'B2 物流倉庫'), ('tE2', 'call', 1, 'office', '9F システム開発部'), ('tE3', 'roof', 0, 'roof', 'R 休憩室と屋上'), ('tE4', 'canteen', 1, 'canteen', 'B1 厨房・救護室')]
@@ -206,7 +212,7 @@ def build(W):
     for i, mid in enumerate(order): wild[mid] = (old.get('yume%d' % (i + 1)) or {}).get('wild') or []
     floors = []; new = {}
     def make(mid, tmpl, flip, indoor, label, part):
-        o = old[mid]; g = grid(T[tmpl], flip); evs = []; npcs = list(o.get('npcs', [])); spots = {}
+        o = old[mid]; g = grid(T[tmpl], flip); evs = []; rk = [0]; npcs = list(o.get('npcs', [])); spots = {}
         tw = mid[1:]; lab = {e['id']: e.get('label') for e in o['events'] if e['type'] == 'building'}
         for y, r in enumerate(g):
             for x, c in enumerate(r):
@@ -218,6 +224,9 @@ def build(W):
                 elif c == 'o': g[y][x] = 'D'; evs.append(dict(x=x, y=y, type='building', id='office', label=lab.get('office') or '総務部窓口'))
                 elif c == 'i': g[y][x] = 'D'; evs.append(dict(x=x, y=y, type='building', id='inn', label=lab.get('inn') or '休憩室', price=0))
                 elif c in 'abc': g[y][x] = '.'; spots[c] = (x, y)
+                elif c == 'D':
+                    nm = ROOMS[tmpl][rk[0] % len(ROOMS[tmpl])]; rk[0] += 1
+                    evs.append(dict(x=x, y=y, type='building', id='room', label=nm, text=ROOMTXT[nm]))
                 elif c == 'x': g[y][x] = '='; evs.append(dict(x=x, y=y, type='exit', to='site', tx=0, ty=0))
         for n, c in zip(npcs, 'abc'): n['x'], n['y'] = spots[c]
         stg = {e['id'] for e in evs if e['type'] == 'stage'}; assert all(tw + '-' + k in stg for k in ['1', '2', '3', '4', 'boss']), (mid, stg)
@@ -259,7 +268,7 @@ def build(W):
             if e['type'] == 'exit': e['tx'], e['ty'] = dx, dy + 1
     wsite = sorted({m for p in PART2[:4] for m in wild[p[0]]})
     check('site', g, evs)
-    new['site'] = dict(arrive=['新工場の敷地に出た。', '正門の先に、塗装棟・研磨棟・プレス棟・保全棟が並んでいる。建物には、左上から順に入っていこう。'], name='新工場の敷地', tiles=[''.join(r) for r in g], encounter=True, encTiles=['.'], bgm='field', wild=wsite, wildPre=wsite[:1], events=evs, npcs=[])
+    new['site'] = dict(arrive=['新工場の敷地に出た。', '正門の先に、塗装棟・研磨棟・プレス棟・保全棟が並んでいる。建物には、左上から順に入っていこう。'], name='新工場の敷地', tiles=[''.join(r) for r in g], encounter=True, encTiles=[], bgm='field', wild=wsite, wildPre=wsite[:1], events=evs, npcs=[])
     # 古い屋外の地図（yume*）は使わない
     for k in list(M):
         if k.startswith('yume') or k in new: M.pop(k)

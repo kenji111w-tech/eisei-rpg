@@ -26,7 +26,7 @@ export class Battle {
       this.weak = (E.boss || E.midboss) ? this.weakQs() : [];
       if (window.__log && (E.boss || E.midboss)) window.__log.push('weakpool:' + this.weak.length);
       if (this.weak.length) await say([[this.g.guide(), `気をつけて。この章で${this.g.state.name}さんが苦手だった問題も、ぶつけてくるみたい。`]]);
-      if (opt.tutorial) await say([['ショウボウ老師', '戦いは「知恵くらべ」じゃ。「たたかう」を選ぶと問題が出る。正しく答えれば攻撃が当たる。'], ['ショウボウ老師', '敵が攻撃してくる時も問題が出る。正しく答えれば受け流せる。すばやく正しく答えれば、かわしてミスにできるぞ。'], ['ショウボウ老師', '敵が「力を溜めている」時は大技の前ぶれじゃ。次の問題に正しく答えれば、大技は不発に終わる！']]);
+      if (opt.tutorial) await say(this.g.story ? [['ドクター・ミマモリ', '戦いは「知恵くらべ」です。「たたかう」を選ぶと問題が出ます。正しく答えれば攻撃が当たります。'], ['ドクター・ミマモリ', '魔物が攻撃してくる時も問題が出ます。正しく答えれば受け流せますし、すばやく正しく答えれば、かわしてミスにできますよ。'], ['ドクター・ミマモリ', '困ったら仲間に「相談」もできます。あせらず、問題文をよく読んでくださいね。']] : [['ショウボウ老師', '戦いは「知恵くらべ」じゃ。「たたかう」を選ぶと問題が出る。正しく答えれば攻撃が当たる。'], ['ショウボウ老師', '敵が攻撃してくる時も問題が出る。正しく答えれば受け流せる。すばやく正しく答えれば、かわしてミスにできるぞ。'], ['ショウボウ老師', '敵が「力を溜めている」時は大技の前ぶれじゃ。次の問題に正しく答えれば、大技は不発に終わる！']]);
       const result = await this.loop();
       await this.after(result);
       return result;
@@ -49,7 +49,7 @@ export class Battle {
   unmount() { if (this.root) this.root.remove(); this.root = null; }
   drawScene() {
     const c = this.cv.getContext('2d'), W = this.cv.width, H = this.cv.height, e = this.e;
-    const bk = this.g.field && this.g.field.map && this.g.field.map.dungeon ? (this.g.field.map.theme === 'pass' ? 'grass' : 'fort') : this.g.field && /^field/.test(this.g.field.mapId) ? 'grass' : 'town';
+    const F = this.g.field, bk = F && F.indoor ? F.indoor : this.g.story && F && (/^yume|^company/.test(F.mapId)) ? 'campus' : F && F.map && F.map.dungeon ? (this.g.field.map.theme === 'pass' ? 'grass' : 'fort') : this.g.field && /^field/.test(this.g.field.mapId) ? 'grass' : 'town';
     if (STYLE.dot) { if (!this._bg || this.t % 30 === 0) { this._bg = document.createElement('canvas'); this._bg.width = W; this._bg.height = H; drawBattleBgDot(this._bg.getContext('2d'), W, H, bk, this.t); } c.drawImage(this._bg, 0, 0); }
     else drawBattleBg(c, W, H, bk, this.t);
     if (e.hp > 0) {

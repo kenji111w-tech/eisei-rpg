@@ -9,12 +9,13 @@ def tiles(k): return copy.deepcopy(BASE[k]['tiles'])
 
 MAPS = {}
 # ---- ハタラク商事 本社（はじまりの場所。本社の建物が並ぶ敷地） ----
-MAPS['company'] = dict(name='ハタラク商事 本社', tiles=tiles('village'), encounter=False, bgm='village', events=[
+COMPANY_TILES = [r.replace('X', '.') for r in tiles('village')]
+MAPS['company'] = dict(name='ハタラク商事 本社', tiles=COMPANY_TILES, encounter=False, bgm='village', events=[
     dict(x=3, y=4, type='building', id='mentor', label='医務室'),
     dict(x=12, y=4, type='building', id='office', label='総務部'),
     dict(x=3, y=10, type='building', id='inn', label='休憩室', price=0),
     dict(x=12, y=10, type='building', id='shop', label='売店'),
-    dict(x=7, y=0, type='exit', to='yume1', tx=9, ty=16), dict(x=8, y=0, type='exit', to='yume1', tx=10, ty=16),
+    dict(x=7, y=0, type='exit', to='yume1', tx=9, ty=15), dict(x=8, y=0, type='exit', to='yume1', tx=10, ty=15),
     dict(x=6, y=1, type='sign', label='↑北 中庭', text='看板：「↑ 本社の中庭　この先、営業部フロアなどの各職場」'),
 ], npcs=[
     dict(x=5, y=7, look='villager', talk=['最近、なんだか疲れが取れなくて……。', '会社に来ると、肩がずしっと重くなる気がするんだ。'], aiko='V0'),
@@ -73,7 +74,10 @@ def field(mid, base, name, back, back_xy, fwd, wild, back_label, fwd_label):
             elif e['label'].startswith('→'): continue
             else: e['text'] = '看板：「' + back_label + '」'; e['label'] = '←' + SHORT.get(back, '')
         ev.append(e)
-    MAPS[mid] = dict(name=name, tiles=tiles(base), encounter=True, bgm='field', wild=wild, wildPre=wild[:1], events=ev, npcs=[])
+    tl = tiles(base); exits = {(e['x'], e['y']) for e in ev if e['type'] == 'exit'}
+    for y, row in enumerate(tl):  # 乙4の地図にあったダンジョンの入口（石の壁と扉）は、会社の敷地では木にする
+        tl[y] = ''.join('T' if c in '#DX' and (x, y) not in exits else c for x, c in enumerate(row))
+    MAPS[mid] = dict(name=name, tiles=tl, encounter=True, bgm='field', wild=wild, wildPre=wild[:1], events=ev, npcs=[])
 
 # ---- 第1部 本社編：からだの章（労働生理） ----
 town('tS1', 'town1', 'S1', '営業部フロア', 'yume1', 'yume2', back_label='中庭をぬけて、本社の医務室・総務部へ', fwd_label='遊歩道をぬけて、社員食堂へ', npcs=[

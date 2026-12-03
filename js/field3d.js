@@ -159,7 +159,7 @@ export class Field3D {
     const mkChar = look => this.mkChar(look);
     this.npcs = (this.map.npcs || []).map(n => { const g = mkChar(n.look); g.position.set(n.x, 0, n.y); return g; });
     this.heroObj = mkChar('hero'); this.mateObj = this.party[1] ? mkChar(this.party[1]) : null;
-    const nm = document.getElementById('mapname'); if (nm) { const hc = this.hooks.headcount ? this.hooks.headcount() : ''; nm.textContent = this.map.name + (hc ? `　社員${hc}人` : ''); }
+    const nm = document.getElementById('mapname'); if (nm) { const hc = this.hooks.headcount ? this.hooks.headcount() : ''; nm.innerHTML = ''; nm.append(this.map.name); if (hc) nm.append(Object.assign(document.createElement('small'), { textContent: '社員' + hc })); }
     this.placeParty(this.x, this.y, this.x, this.y + 1);
     this.px = x; this.py = y; this.vec = null; this.trail = [{ x, y: y + 1 }, { x, y }];
     // 💬：まだ話していない人・話が変わった人・用事のある建物の上に出す
@@ -328,6 +328,12 @@ export class Field3D {
         const mul = new THREE.Mesh(new THREE.BoxGeometry(.03, .55, .02), new THREE.MeshLambertMaterial({ color: 0x8a929a })); mul.position.set(i + a + .4, .62, fz + .01); sc.add(mul); } }
     if (sv) { const cross = new THREE.Group(); [[.34, .1], [.1, .34]].forEach(([a, b]) => { const m = new THREE.Mesh(new THREE.BoxGeometry(a, b, .04), new THREE.MeshBasicMaterial({ color: 0x2fae5a })); cross.add(m); }); cross.position.set(cx, wallH + .45, cz); const pole = new THREE.Mesh(new THREE.BoxGeometry(.5, .5, .03), new THREE.MeshLambertMaterial({ color: 0xffffff })); pole.position.set(cx, wallH + .45, cz - .03); sc.add(pole); sc.add(cross); }
   }
+  buildBenches(i, j, w, h) { // 会社の敷地：ベンチと花壇
+    const sc = this.scene, L = c => new THREE.MeshLambertMaterial({ color: c }); const add = (g, m, x, y, z) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; sc.add(o); };
+    for (let b = 0; b < h; b++) for (let a = 0; a < w; a++) { const x = i + a, z = j + b;
+      if ((a + b) % 2) { add(new THREE.BoxGeometry(.9, .3, .9), L(0x9a8a7a), x, .15, z); for (let k = 0; k < 5; k++) add(new THREE.SphereGeometry(.12, 8, 6), L([0xe8485a, 0xf2c230, 0xffffff, 0xe880b0, 0xf08a3a][k]), x - .3 + k * .15, .38, z + ((k % 2) - .5) * .3); add(new THREE.BoxGeometry(.8, .12, .8), L(0x4a8a3a), x, .32, z); }
+      else { add(new THREE.BoxGeometry(.9, .06, .35), L(0xa8743a), x, .42, z); add(new THREE.BoxGeometry(.9, .3, .05), L(0xa8743a), x, .62, z - .16); [-.38, .38].forEach(p => add(new THREE.BoxGeometry(.06, .42, .35), L(0x4a4a52), x + p, .21, z)); } }
+  }
   buildDesks(i, j, w, h, cx, cz) { // 屋台の代わり：オフィス＝机とパソコン、工場＝作業台と機械
     const sc = this.scene, off = this.indoor === 'office', L = c => new THREE.MeshLambertMaterial({ color: c });
     const add = (g, m, x, y, z) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; sc.add(o); return o; };
@@ -439,6 +445,7 @@ export class Field3D {
       const fire = bev && (bev.id === 'office' || bev.id === 'firehouse');
       if (house && this.hd && (this.indoor || this.map.modern || this.mapId === 'company')) { this.buildRoomHD(i, j, w, h, cx, cz, bev); continue; }
       if (!house && this.hd && this.indoor) { this.buildDesks(i, j, w, h, cx, cz); continue; }
+      if (!house && this.hd && /^yume|^company/.test(this.mapId)) { this.buildBenches(i, j, w, h); continue; }
       if (house && this.hd) { this.buildHouseHD(i, j, w, h, cx, cz, bev, fire); continue; }
       const body = new THREE.Mesh(new THREE.BoxGeometry(w - .1, house ? 1.3 : 1.1, h - .1), new THREE.MeshLambertMaterial({ color: fire ? 0xc8322a : house ? 0xf0e2c4 : 0x9a7048 }));
       body.position.set(cx, house ? .65 : .55, cz); body.castShadow = body.receiveShadow = true; this.scene.add(body);

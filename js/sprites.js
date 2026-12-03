@@ -16,7 +16,7 @@ export const LOOKS = {
   houki: { hair: '#a8a8b0', skin: '#eac09a', cloth: '#8a6a4a', cloth2: '#3a3a48', accent: '#8a6a4a', style: 'neat', glasses: true, suit: true, tie: '#2a5a3a', badge: true, scroll: true },
   kanki: { hair: '#2b1b10', skin: '#d99a6c', cloth: '#4a6a8a', cloth2: '#2e445a', accent: '#f0c419', style: 'cap', hat: '#3a5a7a', badge: true, strap: '#f0c419' },
   sokutei: { hair: '#3a2a20', skin: '#f6d2b0', cloth: '#5a6a7a', cloth2: '#3a4250', accent: '#5a6a7a', style: 'helmet', hat: '#f4f4f0', vest: true, clip: true },
-  doctor: { hair: '#eeeeee', skin: '#e8b98f', cloth: '#f4f6fa', cloth2: '#7a8494', accent: '#f4f6fa', style: 'bald', beard: '#f4f4f4', glasses: true, coat: true, steth: true },
+  doctor: { hair: '#c8c8d0', skin: '#e8b98f', cloth: '#f4f6fa', cloth2: '#7a8494', accent: '#f4f6fa', style: 'neat', glasses: true, coat: true, steth: true, badge: true },
   captain:  { hair: '#222', skin: '#e3b088', cloth: '#c0392b', cloth2: '#333', accent: '#f0c419', style: 'helmet' },
 };
 

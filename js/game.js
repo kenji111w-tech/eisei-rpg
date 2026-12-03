@@ -137,8 +137,8 @@ class Game {
   }
   migrate() { const s = this.state; if (s.flags.tutorial) s.flags.menu = true; s.combo = s.combo || { n: 0, topics: [] }; s.zukan = s.zukan || {}; }
   // 会社の人数：章が進むと社員が増え、法令の義務も増える（10人→50人→200人超→1000人超）
-  headcount() { const c = (this.state && this.state.cleared) || {}; return c['E4-boss'] ? '1,000+' : c['K4-boss'] ? '200+' : c['S4-boss'] ? 50 : 10; }
-  async growthNotice(boss) { const T = { 'S4-boss': ['ハタラク商事の社員が《50人》になった！', '常時50人以上 → 《衛生管理者》《産業医》の選任と《衛生委員会》が必要になる。'], 'K4-boss': ['ハタラク商事の社員が《200人》をこえた！', '常時200人をこえると → 衛生管理者は《2人》以上が必要になる。'], 'E4-boss': ['新しい工場ができて、社員が《1,000人》をこえた！', '常時1,000人をこえると → 衛生管理者のうち《1人は専任》、産業医は《専属》が必要になる。'] }[boss]; if (T) { await say(T.map(x => hl(x))); const nm = document.getElementById('mapname'); if (nm && this.field && this.field.map) nm.textContent = this.field.map.name + `　社員${this.headcount()}人`; } }
+  headcount() { const c = (this.state && this.state.cleared) || {}; return c['E4-boss'] ? '1,000人超' : c['K4-boss'] ? '200人超' : c['S4-boss'] ? '50人' : '10人'; }
+  async growthNotice(boss) { const T = { 'S4-boss': ['ハタラク商事の社員が《50人》になった！', '常時50人以上 → 《衛生管理者》《産業医》の選任と《衛生委員会》が必要になる。'], 'K4-boss': ['ハタラク商事の社員が《200人》をこえた！', '常時200人をこえると → 衛生管理者は《2人》以上が必要になる。'], 'E4-boss': ['新しい工場ができて、社員が《1,000人》をこえた！', '常時1,000人をこえると → 衛生管理者のうち《1人は専任》、産業医は《専属》が必要になる。'] }[boss]; if (T) { await say(T.map(x => hl(x))); const nm = document.getElementById('mapname'); if (nm && this.field && this.field.map) nm.innerHTML = ''; nm.append(this.field.map.name, Object.assign(document.createElement('small'), { textContent: '社員' + this.headcount() })); } }
   applyHeroLook() { // 主人公の見た目（男女）を、絵の hero に写す
     LOOKS._heroBase = LOOKS._heroBase || { ...LOOKS.hero }; const src = this.state && this.state.heroLook === 'heroF' ? LOOKS.heroF : LOOKS._heroBase;
     Object.keys(LOOKS.hero).forEach(k => delete LOOKS.hero[k]); Object.assign(LOOKS.hero, src); if (this.field && this.field.texCache) this.field.texCache = {};
@@ -161,7 +161,7 @@ class Game {
     lines.push(`ロードマップ（目安${this.story ? this.story.roadmap.reduce((a, x) => a + x[1], 0) : 70}時間）：` + this.roadmapLines().slice(0, 2).join('、'));
     lines.push(st.due ? `復習の時期が来た知識が${st.due}こあります。会社の敷地に「復活した魔物」として現れます。` : '今日の復習はありません。');
     const lb = Learn.d.lastBackup; const days = lb ? Math.floor((Date.now() - new Date(lb)) / 86400e3) : null;
-    if (st.answers > 0 && (days == null || days >= 14)) lines.push('しばらくバックアップをしていません。消防署の窓口の「バックアップ」から書き出しておくと安心です。');
+    if (st.answers > 0 && (days == null || days >= 14)) lines.push('しばらくバックアップをしていません。総務部窓口の「バックアップ」から書き出しておくと安心です。');
     await say(lines);
   }
 
@@ -437,7 +437,7 @@ class Game {
   // 物語の分かれ道（データで決める）：続きへ進むか、ここでエンディングを見るか
   async storyChoice(C) {
     let v = null; while (!v) v = await choose(C.title, [{ label: C.go, value: 'go' }, { label: C.end, value: 'end' }]);
-    if (v === 'go') { await say(this.lines(C.goLines || [])); return; }
+    if (v === 'go') { await say(this.lines(C.goLines || [])); if (C.goTo) { const T = C.goTo; this.field.load(T.map, T.x, T.y); this.state.map = T.map; this.state.x = T.x; this.state.y = T.y; } return; }
     await this.storyRoll(C.roll);
     this.state.flags['ending_' + (C.key || 'main')] = true; this.state.flags.endingSeen = true;
     const W = C.back || this.world.start; this.field.load(W.map, W.x, W.y); this.state.map = W.map; this.state.lastInn = { map: W.map, x: W.x, y: W.y };
@@ -737,7 +737,7 @@ class Game {
     if (ev.id === 'firehouse' || ev.id === 'mentor') return this.roshi();
     if (ev.id === 'koshujo') return say([['講習所の係員', 'ここでは都道府県知事等が行う保安講習を開いています。'], ['講習所の係員', '製造所等で危険物の仕事をしている危険物取扱者は、決まった時期に受講してくださいね。受講しないと、免状の返納を命じられることがありますよ。']]);
     if (ev.id === 'inn') {
-      const v = await choose('宿屋「旅人のやすらぎ」', [{ label: '泊まる（無料）', value: 'stay' }]);
+      const v = await choose(this.story ? (ev.label || '休憩室') : '宿屋「旅人のやすらぎ」', [{ label: this.story ? '休む（無料）' : '泊まる（無料）', value: 'stay' }]);
       if (v) { this.healAll(); Sound.jingle('inn', this.mapBgm()); s.lastInn = { map: this.field.mapId, x: ev.x, y: ev.y + 1 }; await say('ぐっすり眠った。HPとMPが回復した！'); await this.letter(); }
       return;
     }
@@ -772,7 +772,7 @@ class Game {
   async stage(id) {
     const G = this.guide();
     const s = this.state, S = this.world.stages[id];
-    if (!s.flags.hoan) { await say('（まずは消防署の予防課で話を聞いてみよう）'); this.field.y -= 0; return; }
+    if (!s.flags.hoan) { await say(this.story ? '（まずは、この職場の総務部窓口で話を聞いてみよう）' : '（まずは消防署の予防課で話を聞いてみよう）'); this.field.y -= 0; return; }
     const tw = id.split('-')[0], gated = this.world.stages[tw + '-boss'] && tw !== 'F';
     if (s.cleared[id]) {
       if (!gated || s.cleared[tw + '-boss']) { await say(`${S.name}の事件は解決した。`); return; }
@@ -810,7 +810,8 @@ class Game {
     }
     if (id === 'F-4') Sound.bgm('sad'); // 老師の告白
     Learn.subject = this.subjectOf(id);
-    const lines = L => L.map(l => Array.isArray(l) ? [l[0], hl(l[1])] : hl(l)); // 授業：数字や大事な言葉を光らせる
+    const nm = (this.state && this.state.name) || '', nn = x => String(x).replace(/\{n\}/g, nm);
+    const lines = L => L.map(l => Array.isArray(l) ? [nn(l[0]), hl(nn(l[1]))] : hl(nn(l))); // 授業：数字や大事な言葉を光らせる（{n}は主人公の名前）
     if (S.core) { // 短い授業（3行まで）。くわしい話は「もっと聞く」で
       await say(lines(S.core));
       let more = await choose(`${G}の話`, [{ label: '現場へ向かう', value: 'go' }, { label: 'もっと聞く（くわしい説明）', value: 'more' }], { cancel: false });
@@ -829,10 +830,10 @@ class Game {
     if (BL) await say([`${this.world.enemies[S.enemy].name}「${BL.lie}」……そのうそは、もう通じない。`, [BL.who, hl(BL.fix)]]); // 仲間が正しく言い直す
     if (S.doc && !(s.docs || (s.docs = [])).includes(S.doc)) { s.docs.push(S.doc); await say([`大事なもの「${S.doc}」を手に入れた！`, [G, S.doc === '許可書' ? '設置の許可を受けた証です。次は工事、そして完成検査。手続きには順番があります。' : '完成検査で基準に適合していると認められた証です。これでようやく使い始められます。']]); }
     if (S.clue) { const c = (s.clues = s.clues || {})[id.split('-')[0]] = (s.clues[id.split('-')[0]] || []); if (!c.includes(S.clue.name)) { c.push(S.clue.name); await say([`手がかり「${S.clue.name}」を手に入れた！`, [G, hl(S.clue.text)]]); } }
-    if (S.boss && M && M.after) { s.flags['solved_' + town0] = true; await say(M.after.map(l => Array.isArray(l) ? [l[0], hl(l[1])] : l)); }
+    if (S.boss && M && M.after) { s.flags['solved_' + town0] = true; await say(this.lines(M.after)); }
     if (S.boss && id[0] === 'R') return this.fireClear(id);
+    if (S.boss && this.story) await this.growthNotice(id);
     if (S.boss && this.story) { const B = this.story.bossAfter[id]; if (B) { await say(this.lines(B.lines)); (B.flags || []).forEach(f => s.flags[f] = true); if (B.party) { s.party = B.party.slice(); this.field.setParty ? this.field.setParty(s.party.slice(0, 2)) : (this.field.party = s.party.slice(0, 2)); } if (B.clearReport) await this.clearReport(); if (B.cleared) s.flags.cleared = true; if (B.choice) await this.storyChoice(B.choice); if (B.roll) await this.storyFinale(B); } Sound.bgm(this.mapBgm()); return; }
-    if (S.boss) await this.growthNotice(id);
     if (S.boss) { await ({ 'L1-boss': () => this.ending(), 'L2-boss': () => this.ending2(), 'L3-boss': () => this.ending3(), 'D1-boss': () => this.ending4(), 'D2-boss': () => this.ending5(), 'D3-boss': () => this.ending6(), 'P1-boss': () => this.ending7(), 'P2-boss': () => this.ending8(), 'P3-boss': () => this.ending9(), 'P4-boss': () => this.ending10(), 'H1-boss': () => this.ending11(), 'H2-boss': () => this.ending12(), 'H3-boss': () => this.ending13(), 'H4-boss': () => this.ending14(), 'H5-boss': () => this.ending15(), 'H6-boss': () => this.ending16(), 'H7-boss': () => this.ending17(), 'H8-boss': () => this.ending18(), 'F-boss': () => this.finalBoss() })[id](); Sound.bgm(this.mapBgm()); return; } // しんみりした曲などのあとは、その場所の曲にもどす
     // ホアンの確認：そのステージの五肢択一から2問（未出題を優先）
     const done = new Set(Learn.d.answers.map(a => a.qid));
@@ -844,13 +845,13 @@ class Game {
     const hero = s.members.hero, again = [];
     for (const q of qs) { const a = await ask(q, { title: `${G}の確認`, mode: 'stage', hint: { cost: 1, use: () => { if (hero.mp < 1) return false; hero.mp -= 1; return true; } } }); if (!a.correct || a.unsure || a.hint) again.push(q); }
     if (again.length) { await say([[G, 'まちがえた・迷ったところを、もう一度確かめましょう。']]); for (const q of again) await ask(q, { title: 'ふりかえり', mode: 'furikaeri' }); }
-    await say([[G, sn === '4' ? (town === 'Q1' ? 'タンク職人の依頼は、これで全部片づきました！ ゲンさんに知らせましょう。' : town === 'Q2' ? '倉庫番の依頼は、これで全部片づきました！ クラさんに知らせましょう。' : town[0] === 'D' ? '道をふさぐ魔物は片づきました。……奥の広間から、重い足音が聞こえます！' : 'これで町の4つの事件はすべて解決……いや、町はずれに、大きな影が！') : 'つぎの現場へ行きましょう。宿屋で休むのも忘れずに。']]);
+    await say([[G, sn === '4' ? (town === 'Q1' ? 'タンク職人の依頼は、これで全部片づきました！ ゲンさんに知らせましょう。' : town === 'Q2' ? '倉庫番の依頼は、これで全部片づきました！ クラさんに知らせましょう。' : town[0] === 'D' ? '道をふさぐ魔物は片づきました。……奥の広間から、重い足音が聞こえます！' : (this.story ? 'この職場の4つの事件は、すべて解決しました。いよいよ立入調査の日です。準備ができたら、最後の現場へ！' : 'これで町の4つの事件はすべて解決……いや、町はずれに、大きな影が！')) : (this.story ? 'つぎの現場へ行きましょう。休憩室で休むのも忘れずに。' : 'つぎの現場へ行きましょう。宿屋で休むのも忘れずに。')]]);
     if (id === 'Q2-4' && !s.flags.q2reward) { s.flags.q2reward = true; s.gold += 400; s.items.mizu = Math.min(9, (s.items.mizu || 0) + 3); await say(['（クラさんから、お礼が届いた）', `${this.world.items.mizu.name}3個と400ゴールドを手に入れた！`]); }
     if (id === 'Q1-4' && !s.flags.q1reward) { s.flags.q1reward = true; s.items.yakusou = Math.min(9, (s.items.yakusou || 0) + 5); s.items.mizu = Math.min(9, (s.items.mizu || 0) + 3); s.gold += 300; const I = this.world.items; await say(['（ゲンさんから、お礼が届いた）', `${I.yakusou.name}5個、${I.mizu.name}3個、300ゴールドを手に入れた！`]); }
   }
   async retreat() {
     this.healAll(); const L = this.state.lastInn; this.field.load(L.map, L.x, L.y);
-    await say(['目の前が真っ暗になった……。', '気がつくと、宿屋で寝かされていた。（失ったものはない）', [this.guide(), '予告が出たら「たいさく」です。正体を見抜けば、再生も止まります。']]);
+    await say(['目の前が真っ暗になった……。', this.story ? '気がつくと、休憩室で横になっていた。（失ったものはない）' : '気がつくと、宿屋で寝かされていた。（失ったものはない）', [this.guide(), '予告が出たら「たいさく」です。正体を見抜けば、再生も止まります。']]);
   }
   async battle(enemyId, opt) {
     { const S = opt && opt.stageId && this.world.stages[opt.stageId]; Sound.bgm(/^enjou/.test(enemyId) ? 'final' : S && S.boss ? 'boss' : 'battle'); }
@@ -898,7 +899,7 @@ class Game {
   async monsterQuiz() {
     const E = this.world.enemies, z = this.state.zukan || {}, met = Object.keys(z).filter(k => z[k].defeated && E[k]);
     if (met.length < 4) { await say(`まものあては、魔物を4種類以上倒すと遊べる。（いま${met.length}種類）`); return; }
-    const AREA = { L: '法令の国', D: '危険物施設の国', Q: '工事の現場', P: '物理・化学の国', H: '危険物の性質の国', F: '忘却の塔', R: '火の国', t: 'はじまりの野原' };
+    const AREA = this.story ? { S: 'からだの章', K: '法令の章', E: '労働衛生の章', Y: '新工場（有害業務）', Z: '工場の法令', t: '医務室' } : { L: '法令の国', D: '危険物施設の国', Q: '工事の現場', P: '物理・化学の国', H: '危険物の性質の国', F: '忘却の塔', R: '火の国', t: 'はじまりの野原' };
     const order = met.slice().sort(() => Math.random() - .5).slice(0, 10); let score = 0, right = 0;
     for (let i = 0; i < order.length; i++) {
       const id = order[i], ans = E[id].name;
@@ -912,7 +913,7 @@ class Game {
       if (r.ok) { right++; score += r.used ? 1 : 2; }
     }
     const full = order.length * 2, best = this.state.mgBest || 0, rec = order.length === 10 && score > best; if (rec) { this.state.mgBest = score; this.dirty = true; }
-    await say([`まものあて　${right}／${order.length}問正解　${score}点（満点${full}点）` + (rec ? '　★新記録！' : order.length === 10 ? `　（最高 ${best}点）` : ''), 'ヒントを見ずに当てると2点、ヒントを見て当てると1点。' + (order.length < 10 ? `\n倒した魔物が10種類になると10問になり、最高点が記録される（いま${met.length}種類）。` : '') + (rec ? '\n最高点は、消防署で届出をすると保存される。' : '')]);
+    await say([`まものあて　${right}／${order.length}問正解　${score}点（満点${full}点）` + (rec ? '　★新記録！' : order.length === 10 ? `　（最高 ${best}点）` : ''), 'ヒントを見ずに当てると2点、ヒントを見て当てると1点。' + (order.length < 10 ? `\n倒した魔物が10種類になると10問になり、最高点が記録される（いま${met.length}種類）。` : '') + (rec ? '\n最高点は、届出をすると保存される。' : '')]);
   }
   // 知恵の釜（仕様書 第6章）：材料を入れ、問題に正解すると道具ができる。失敗しても材料は減らない
   async kama() {
@@ -937,7 +938,8 @@ class Game {
   news(kind, d, mapId) {
     const s = this.state; if (!s) return false;
     if (kind === 'npc') { const k = `${mapId}:${d.x}:${d.y}`; return ((s.talked || {})[k]) !== this.npcSig(d); }
-    if (d.id === 'firehouse') return !s.flags.tutorial;
+    if (d.id === 'firehouse' || (this.story && d.id === 'mentor')) return !s.flags.tutorial;
+    if (this.story && d.id === 'office') { const J = this.story.joins[mapId], key = J && (J.key || J.member); return (!!J && !s.flags['join_' + key]) || !!this.dirty; }
     if (d.id === 'office') return (mapId === 'town1' && !s.flags.hoan) || !!this.dirty;
     return false;
   }
@@ -947,14 +949,15 @@ class Game {
     this.state.talked[this._talkKey] = this.npcSig(n);
   }
   async talkBody(n) {
-    await say(n.talk.map(t => ['村人', /とか言|って言う/.test(t) ? t : hl(t)])); // 魔物のうそを伝えるうわさ話は光らせない
+    const who = this.story ? (n.who || '社員') : '村人';
+    await say(n.talk.map(t => [who, /とか言|って言う/.test(t) ? t : hl(t)])); // 魔物のうそを伝えるうわさ話は光らせない
     if (!n.aiko) return;
     const s = this.state; s.aiko = s.aiko || [];
     const tips = this.aiko.filter(t => t.town === n.aiko), fresh = tips.filter(t => !s.aiko.includes(t.id));
-    if (!fresh.length) { await say([['村人', 'わしの合言葉は、もうぜんぶ教えたぞ。ふくろの「合言葉帳」で読み返しておきなされ。']]); return; }
-    await say([['村人', n.aiko === 'V0' ? 'そうそう、試験の問題には「ひっかけ」があるんじゃ。読み方の合言葉を教えておこう。' : 'それから、この町の合言葉を教えておこう。試験で「この言葉」が出たら、「この答え」じゃ。']]
+    if (!fresh.length) { await say([[who, this.story ? '合言葉は、もうぜんぶ伝えましたよ。ふくろの「合言葉帳」で読み返してくださいね。' : 'わしの合言葉は、もうぜんぶ教えたぞ。ふくろの「合言葉帳」で読み返しておきなされ。']]); return; }
+    await say([[who, this.story ? (n.aiko === 'V0' ? 'そうそう、試験の問題には「ひっかけ」があるんです。読み方の合言葉を教えますね。' : 'それから、この職場の合言葉を教えますね。試験で「この言葉」が出たら、「この答え」です。') : n.aiko === 'V0' ? 'そうそう、試験の問題には「ひっかけ」があるんじゃ。読み方の合言葉を教えておこう。' : 'それから、この町の合言葉を教えておこう。試験で「この言葉」が出たら、「この答え」じゃ。']]
       .concat(fresh.map(t => ['合言葉', `《${t.word}》\n→ ${hl(t.ans)}`]))
-      .concat([['村人', '合言葉は、ふくろの「合言葉帳」にしまっておいた。戦いでヒントを使ったときにも、思い出させてくれるぞ。']]));
+      .concat([[who, this.story ? '合言葉は、ふくろの「合言葉帳」に入れておきました。戦いでヒントを使ったときにも、思い出させてくれますよ。' : '合言葉は、ふくろの「合言葉帳」にしまっておいた。戦いでヒントを使ったときにも、思い出させてくれるぞ。']]));
     fresh.forEach(t => s.aiko.push(t.id));
   }
   aikoFor(q) { // その問題に関係する、もう聞いた合言葉
@@ -972,14 +975,14 @@ class Game {
     const qs = due.map(k => this.questions.find(q => q.knowledge_id === k && q.kind === 'mcq5') || this.questions.find(q => q.knowledge_id === k)).filter(Boolean);
     const topics = [...new Set(qs.map(q => q.topic))].slice(0, 4);
     const from = this.guide(); // いまの案内役の仲間から（章によってホアン・ケミ・セキユ）
-    await say([`宿屋の主人「${from}さんから、お手紙が届いていますよ」`, [`${from}の手紙`, `${s.name}さんへ。そろそろ忘れかけているころかもしれない知識を書いておきます。`]]
+    await say([this.story ? `休憩室の掲示板に、${from}さんからのメモが貼ってある。` : `宿屋の主人「${from}さんから、お手紙が届いていますよ」`, [`${from}の手紙`, `${s.name}さんへ。そろそろ忘れかけているころかもしれない知識を書いておきます。`]]
       .concat([[`${from}の手紙`, topics.map(t => `・「${t}」`).join('\n')]])
       .concat([[`${from}の手紙`, `答えは書きません。目を閉じて、どんな決まりだったか思い出してみてください。今日あたり、戦いの中で問われるかもしれませんよ。`]]));
   }
   async bag() {
     const v = await choose('ふくろ', [{ label: 'どうぐ', value: 'i' }, { label: '装備（見た目だけ）', value: 'e' }, { label: '知識', value: 'k' }, { label: '合言葉帳', value: 'a' }, { label: '事件の手帳', value: 'm' }, { label: '大事なもの', value: 'd' }]);
     if (v === 'i') await say(Object.entries(this.state.items).filter(([, n]) => n > 0).map(([k, n]) => `${this.world.items[k].name} ×${n}：${this.world.items[k].desc}`).concat(['（どうぐは戦闘中に使える）']));
-    if (v === 'e') await say('たびびとの服（見た目だけ。強さには影響しない）');
+    if (v === 'e') await say(this.story ? 'スーツと社員証（見た目だけ。強さには影響しない）' : 'たびびとの服（見た目だけ。強さには影響しない）');
     if (v === 'k') {
       const got = Object.keys(Learn.d.review); if (!got.length) return say('まだ知識カードがない。');
       const groups = this.story ? {} : { '法令': [], '試験制度': [] };
@@ -1006,7 +1009,7 @@ class Game {
       if (!t) return;
       await say(tips.filter(y => y.town === t).map(y => ['合言葉', `《${y.word}》\n→ ${hl(y.ans)}`]));
     }
-    if (v === 'd') { const d = this.state.docs || []; await say(d.length ? ['大事なもの（手続きの順に並んでいる）：' + d.join(' → '), '書類は手続きの順番どおりにしか手に入らない。'] : '大事なもの：まだない。（許可の町で、手続きの書類が手に入る）'); }
+    if (v === 'd') { const d = this.state.docs || []; await say(d.length ? ['大事なもの（手続きの順に並んでいる）：' + d.join(' → '), '書類は手続きの順番どおりにしか手に入らない。'] : this.story ? '大事なもの：まだない。' : '大事なもの：まだない。（許可の町で、手続きの書類が手に入る）'); }
   }
   async examCenter(saved) {
     if (!this._syl) { try { this._syl = (await (await fetch('data/syllabus.json')).json()).items; } catch (e) { this._syl = []; } }
@@ -1108,7 +1111,7 @@ class Game {
     await say([[this.story ? this.story.mentor.name : 'ショウボウ老師', this.story ? `「${it.item}」の練習ですね。${set.length}問いきます。まちがえたら解説をよく読みましょう。` : `「${it.item}」の練習じゃな。${set.length}問いくぞ。まちがえたら解説をよく読むのじゃ。`]]);
     let ok = 0;
     for (const q of set) { const r = await ask(q, { title: `にがての練習：${it.item}`, mode: 'battle' }); if (r.correct) ok++; }
-    await say([[this.story ? this.story.mentor.name : 'ショウボウ老師', this.story ? `${set.length}問中${ok}問正解です。` + (ok === set.length ? 'よく覚えていますね！' : 'まちがえた問題は、また戦いや宿屋の手紙で出てきますよ。') : `${set.length}問中${ok}問正解じゃ。` + (ok === set.length ? 'よく覚えておる！' : 'まちがえた問題は、また戦いや宿屋の手紙で出てくるぞ。')]]);
+    await say([[this.story ? this.story.mentor.name : 'ショウボウ老師', this.story ? `${set.length}問中${ok}問正解です。` + (ok === set.length ? 'よく覚えていますね！' : 'まちがえた問題は、また戦いや休憩室のメモで出てきますよ。') : `${set.length}問中${ok}問正解じゃ。` + (ok === set.length ? 'よく覚えておる！' : 'まちがえた問題は、また戦いや宿屋の手紙で出てくるぞ。')]]);
   }
   async recordScreen() {
     const st = Learn.stats(); const hero = this.state.members.hero;

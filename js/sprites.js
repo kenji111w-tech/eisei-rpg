@@ -3,19 +3,20 @@ const OUT = '#1b1b24';
 
 // ---- 人物（16×16の格子に描く） ----
 export const LOOKS = {
-  hero:     { hair: '#7a4a24', skin: '#f3c99f', cloth: '#2f6fd6', cloth2: '#1d3f8a', accent: '#f0c419', style: 'spiky' },
+  heroF: { hair: '#4a2a1a', skin: '#f6d2b0', cloth: '#2c3a5a', cloth2: '#232a3e', accent: '#2c3a5a', style: 'long', suit: true, ribbon: '#e8486a', skirt: true, badge: true, clip: true, eye: '#6a4a8a' },
+  hero: { hair: '#5a3a24', skin: '#f3c99f', cloth: '#2c3a5a', cloth2: '#232a3e', accent: '#2c3a5a', style: 'neat', suit: true, tie: '#c8463a', badge: true, clip: true },
   roshi:    { hair: '#eeeeee', skin: '#e8b98f', cloth: '#b8322a', cloth2: '#7a1d18', accent: '#f0c419', style: 'bald', beard: '#f4f4f4' },
   hoan:     { hair: '#22252e', skin: '#f3c99f', cloth: '#2b3550', cloth2: '#1a2033', accent: '#ffffff', style: 'neat', glasses: true, scroll: true },
   kemi:     { hair: '#d86f2a', skin: '#f6d2b0', cloth: '#7b48b8', cloth2: '#4b2a78', accent: '#7fe0d0', style: 'hood', flask: true },
   sekiyu:   { hair: '#2b1b10', skin: '#d99a6c', cloth: '#e07a1f', cloth2: '#8a4a12', accent: '#3a3a3a', style: 'band', big: true },
-  villager: { hair: '#5a3a20', skin: '#f0c49a', cloth: '#4a9a4a', cloth2: '#2e6a2e', accent: '#d8c8a0', style: 'neat' },
-  villager2:{ hair: '#3a2a20', skin: '#e3b088', cloth: '#a0704a', cloth2: '#6a4a2e', accent: '#d8c8a0', style: 'band' },
-  child:    { hair: '#c08030', skin: '#f6d2b0', cloth: '#e05a7a', cloth2: '#a03a55', accent: '#fff', style: 'spiky', small: true },
-  seiri:    { hair: '#4a2a1a', skin: '#f6d2b0', cloth: '#f4f4f8', cloth2: '#e88aa8', accent: '#e8486a', style: 'hood', flask: true },
-  houki:    { hair: '#9a9aa2', skin: '#eac09a', cloth: '#2b3550', cloth2: '#1a2033', accent: '#ffffff', style: 'neat', glasses: true, scroll: true },
-  kanki:    { hair: '#2b1b10', skin: '#d99a6c', cloth: '#5a7a9a', cloth2: '#36506a', accent: '#f0c419', style: 'band', big: true },
-  sokutei:  { hair: '#3a2a20', skin: '#f6d2b0', cloth: '#e08a2a', cloth2: '#8a4a12', accent: '#ffe040', style: 'helmet', flask: true },
-  doctor:   { hair: '#eeeeee', skin: '#e8b98f', cloth: '#f4f4f8', cloth2: '#9ab0c8', accent: '#3ed27a', style: 'bald', beard: '#f4f4f4', glasses: true },
+  villager: { hair: '#3a2a20', skin: '#f0c49a', cloth: '#a8c8e8', cloth2: '#3a4250', accent: '#a8c8e8', style: 'neat', suit: true, tie: '#3a5a9a', blouse: '#ffffff', badge: true },
+  villager2: { hair: '#5a3a20', skin: '#e3b088', cloth: '#c8a070', cloth2: '#4a4a52', accent: '#c8a070', style: 'neat', badge: true },
+  child: { hair: '#7a4a2a', skin: '#f6d2b0', cloth: '#f2e6ea', cloth2: '#5a6a8a', accent: '#f2e6ea', style: 'long', skirt: true, badge: true, strap: '#e8486a' },
+  seiri: { hair: '#4a2a1a', skin: '#f6d2b0', cloth: '#f4f6fa', cloth2: '#e88aa8', accent: '#f4f6fa', style: 'bun', steth: true, badge: true, strap: '#e8486a' },
+  houki: { hair: '#a8a8b0', skin: '#eac09a', cloth: '#8a6a4a', cloth2: '#3a3a48', accent: '#8a6a4a', style: 'neat', glasses: true, suit: true, tie: '#2a5a3a', badge: true, scroll: true },
+  kanki: { hair: '#2b1b10', skin: '#d99a6c', cloth: '#4a6a8a', cloth2: '#2e445a', accent: '#f0c419', style: 'cap', hat: '#3a5a7a', badge: true, strap: '#f0c419' },
+  sokutei: { hair: '#3a2a20', skin: '#f6d2b0', cloth: '#5a6a7a', cloth2: '#3a4250', accent: '#5a6a7a', style: 'helmet', hat: '#f4f4f0', vest: true, clip: true },
+  doctor: { hair: '#eeeeee', skin: '#e8b98f', cloth: '#f4f6fa', cloth2: '#7a8494', accent: '#f4f6fa', style: 'bald', beard: '#f4f4f4', glasses: true, coat: true, steth: true },
   captain:  { hair: '#222', skin: '#e3b088', cloth: '#c0392b', cloth2: '#333', accent: '#f0c419', style: 'helmet' },
 };
 

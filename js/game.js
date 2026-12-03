@@ -6,6 +6,7 @@ import { Learn } from './learn.js';
 import { Sound } from './sound.js';
 import { makeTitle, TITLE_STYLES } from './titlescreen.js';
 import { Field } from './field.js';
+import { LOOKS } from './sprites.js';
 import { Field3D, dir8, Gfx } from './field3d.js';
 import { loadAssets, ART_ALIAS, drawEnemySoft, drawEnemySilhouette, enemyKeywords } from './art.js';
 import { Battle } from './battle.js';
@@ -116,7 +117,8 @@ class Game {
     if (v === 'new') {
       if (saved) { const ok = await choose('前の冒険の記録（届出）は消えます。学習記録は残ります。', [{ label: 'はじめる', value: 1 }]); if (!ok) return this.title(); }
       const name = ((await prompt('主人公の名前は？', { value: 'ユウ' })) || 'ユウ').slice(0, 8);
-      this.state = this.newState(name);
+      const look = await choose('主人公の見た目は？（あとから変えられません）', [{ label: 'パンツスーツ・短い髪', value: 'hero' }, { label: 'スカートのスーツ・長い髪', value: 'heroF' }]) || 'hero';
+      this.state = this.newState(name); this.state.heroLook = look;
       this.enterWorld();
       await this.opening();
     } else { this.state = saved; this.migrate(); this.enterWorld(); await this.homeReport(); }
@@ -133,7 +135,12 @@ class Game {
     } catch (e) { return false; }
   }
   migrate() { const s = this.state; if (s.flags.tutorial) s.flags.menu = true; s.combo = s.combo || { n: 0, topics: [] }; s.zukan = s.zukan || {}; }
+  applyHeroLook() { // 主人公の見た目（男女）を、絵の hero に写す
+    LOOKS._heroBase = LOOKS._heroBase || { ...LOOKS.hero }; const src = this.state && this.state.heroLook === 'heroF' ? LOOKS.heroF : LOOKS._heroBase;
+    Object.keys(LOOKS.hero).forEach(k => delete LOOKS.hero[k]); Object.assign(LOOKS.hero, src); if (this.field && this.field.texCache) this.field.texCache = {};
+  }
   enterWorld() {
+    this.applyHeroLook();
     $('#field-wrap').classList.remove('hide'); $('#pad').classList.remove('hide');
     this.field.party = this.state.party.slice(0, 2);
     this.field.load(this.state.map, this.state.x, this.state.y); this.field.resize();

@@ -1,5 +1,5 @@
-# 衛生管理者RPGの世界データ（data/world.json）を作る
-# 地図の形は乙4 RPGの地図（tools/base_maps.json）を借りて、名前・出来事・人を入れ替える
+# 衛生管理者RPG「ハタラク商事 衛生管理者 事件簿」の世界データ（data/world.json）を作る
+# 地図の形は乙4 RPGの地図（tools/base_maps.json）を借りて、名前・出来事・人を入れ替える（会社の敷地＝屋外、職場＝屋内）
 import json, os, copy
 H = os.path.dirname(os.path.abspath(__file__))
 BASE = json.load(open(os.path.join(H, 'base_maps.json')))
@@ -8,28 +8,32 @@ from eisei_story import STORY, STAGES, ENEMIES, SKILLS, MYSTERIES, MAPS_EXTRA
 def tiles(k): return copy.deepcopy(BASE[k]['tiles'])
 
 MAPS = {}
-# ---- 会社（はじまりの場所） ----
-MAPS['company'] = dict(name='ハタラク商事', tiles=tiles('village'), encounter=False, bgm='village', events=[
+# ---- ハタラク商事 本社（はじまりの場所。本社の建物が並ぶ敷地） ----
+MAPS['company'] = dict(name='ハタラク商事 本社', tiles=tiles('village'), encounter=False, bgm='village', events=[
     dict(x=3, y=4, type='building', id='mentor', label='医務室'),
     dict(x=12, y=4, type='building', id='office', label='総務部'),
     dict(x=3, y=10, type='building', id='inn', label='休憩室', price=0),
     dict(x=12, y=10, type='building', id='shop', label='売店'),
     dict(x=7, y=0, type='exit', to='yume1', tx=9, ty=16), dict(x=8, y=0, type='exit', to='yume1', tx=10, ty=16),
-    dict(x=6, y=1, type='sign', label='↑北 ふしぎな扉', text='看板：「↑ 北の扉　この先、関係者以外立入禁止（？）」'),
+    dict(x=6, y=1, type='sign', label='↑北 中庭', text='看板：「↑ 本社の中庭　この先、営業部フロアなどの各職場」'),
 ], npcs=[
-    dict(x=5, y=7, look='villager', talk=['最近、なんだか疲れが取れなくて……。', '夢の中で、魔物に追いかけられるんだ。'], aiko='V0'),
-    dict(x=10, y=12, look='child', talk=['ミマモリ先生は医務室にいるよ！', '昔は大きな工場の産業医だったんだって！']),
-    dict(x=13, y=7, look='villager2', talk=['うちの会社、もうすぐ社員が50人を超えるらしい。', '人が増えると、決まりごとも増えるんだってさ。']),
+    dict(x=5, y=7, look='villager', talk=['最近、なんだか疲れが取れなくて……。', '会社に来ると、肩がずしっと重くなる気がするんだ。'], aiko='V0'),
+    dict(x=10, y=12, look='child', talk=['今日は、家族の職場見学の日なんだ！ ミマモリ先生は医務室にいるよ。', '昔は大きな工場の産業医だったんだって！']),
+    dict(x=13, y=7, look='villager2', talk=['社長は、これから人をどんどん増やすつもりらしい。', '人が増えると、決まりごとも増えるんだってさ。']),
 ])
-# ---- 働く人の国：草原 ----
-MAPS['yume1'] = dict(name='働く人の国 はじまりの草原', tiles=tiles('field'), encounter=True, bgm='field', wild=['tsukare', 'hemato', 'shinzou', 'mumeneki', 'katamarazu'], wildPre=['tsukare'], events=[
+# 職場（町）の短い呼び名（看板用）
+SHORT = dict(tS1='営業部', tS2='社員食堂', tS3='設計部', tS4='コールセンター', tK1='総務部', tK2='健康管理室', tK3='新事務所', tK4='人事部',
+             tE1='物流倉庫', tE2='開発部', tE3='休憩室・屋上', tE4='厨房・救護室', tY1='塗装ライン', tY2='研磨ライン', tY3='プレス棟', tY4='保全課',
+             tZ1='安全衛生管理室', tZ2='化学物質倉庫', tZ3='健康管理センター')
+# ---- 本社の中庭（屋外。不調の原因の魔物が出る） ----
+MAPS['yume1'] = dict(name='本社の中庭', tiles=tiles('field'), encounter=True, bgm='field', wild=['tsukare', 'hemato', 'shinzou', 'mumeneki', 'katamarazu'], wildPre=['tsukare'], events=[
     dict(x=9, y=1, type='exit', to='tS1', tx=8, ty=14), dict(x=10, y=1, type='exit', to='tS1', tx=9, ty=14),
     dict(x=9, y=16, type='exit', to='company', tx=7, ty=1), dict(x=10, y=16, type='exit', to='company', tx=8, ty=1),
-    dict(x=11, y=15, type='sign', label='↓会社', text='看板：「↓ ハタラク商事（医務室の扉）」'),
-    dict(x=11, y=2, type='sign', label='↑町', text='看板：「↑ ミャクの町（からだの国）」'),
+    dict(x=11, y=15, type='sign', label='↓本社', text='看板：「↓ 本社（医務室・総務部・休憩室・売店）」'),
+    dict(x=11, y=2, type='sign', label='↑営業部', text='看板：「↑ 本館　営業部フロア」'),
 ], npcs=[])
-def town(mid, base, tid, name, back, fwd, office='保健センター', bgm='town_law', npcs=(), back_label='', fwd_label='', fwd_need=True):
-    """乙4の町の地図を借りて、町をつくる。back＝南の出口の行き先、fwd＝東の出口の行き先"""
+def town(mid, base, tid, name, back, fwd, office='総務部窓口', bgm='town_law', npcs=(), back_label='', fwd_label='', fwd_need=True):
+    """乙4の町の地図を借りて、職場をつくる。back＝南の出口の行き先、fwd＝東の出口の行き先"""
     B = BASE[base]; ev = []; old = None
     for e in B['events']:
         e = dict(e)
@@ -39,19 +43,21 @@ def town(mid, base, tid, name, back, fwd, office='保健センター', bgm='town
         elif e['type'] == 'exit':
             if not fwd: continue
             e['to'] = fwd; e['tx'], e['ty'] = 1, 8
-            if fwd_need: e.update(need=tid + '-boss', needmsg='（東の道は、町の事件が片づくまで通れないようだ）')
+            if fwd_need: e.update(need=tid + '-boss', needmsg='（この先は、この職場の事件が片づくまで通れないようだ）')
             else: e.pop('need', None); e.pop('needmsg', None)
         elif e['type'] == 'building' and e['id'] == 'office': e['label'] = office
-        elif e['type'] == 'building' and e['id'] not in ('inn', 'shop', 'office'): continue
+        elif e['type'] == 'building' and e['id'] == 'inn': e['label'] = '休憩室'
+        elif e['type'] == 'building' and e['id'] == 'shop': e['label'] = '売店'
+        elif e['type'] == 'building': continue
         elif e['type'] == 'sign':
-            if '南' in e['label']: e.update(label='↓南 草原', text='看板：「↓ 南の出口　' + back_label + '」')
-            elif fwd: e.update(label='→東', text='看板：「→ 東の出口　' + fwd_label + '（町の事件を解決すると通れる）」')
+            if '南' in e['label']: e.update(label='↓出口', text='看板：「↓ 南の出口　' + back_label + '」')
+            elif fwd: e.update(label='→東', text='看板：「→ 東の出口　' + fwd_label + '（この職場の事件を解決すると通れる）」')
             else: continue
         ev.append(e)
     MAPS[mid] = dict(name=name, tiles=tiles(base), encounter=False, bgm=bgm, events=ev, npcs=list(npcs))
 
 def field(mid, base, name, back, back_xy, fwd, wild, back_label, fwd_label):
-    """乙4の草原の地図を借りる。西（または南）の出口＝back、北の出口＝fwd"""
+    """乙4の草原の地図を借りて、会社の敷地（屋外）をつくる。西（または南）の出口＝back、北の出口＝fwd"""
     B = BASE[base]; ev = []
     for e in B['events']:
         e = dict(e)
@@ -59,132 +65,137 @@ def field(mid, base, name, back, back_xy, fwd, wild, back_label, fwd_label):
         if e['type'] == 'exit':
             if e['y'] <= 1: e['to'] = fwd; e['tx'], e['ty'] = (8 if e['x'] == 9 else 9), 14
             else: e['to'] = back; e['tx'], e['ty'] = back_xy
-            if 'need' in e: continue
+            if 'need' in e:
+                if mid != 'yume13': continue
+                e.pop('need', None); e.pop('needmsg', None)  # 新工場の正門前：北の出口（工場へ）が消えていたのを残す
         if e['type'] == 'sign':
-            if e['y'] <= 2: e['text'] = '看板：「↑ ' + fwd_label + '」'; e['label'] = '↑' + fwd_label[:5]
+            if e['y'] <= 2 or e['label'].startswith('↑'): e['text'] = '看板：「↑ ' + fwd_label + '」'; e['label'] = '↑' + SHORT.get(fwd, fwd_label[:5])
             elif e['label'].startswith('→'): continue
-            else: e['text'] = '看板：「' + back_label + '」'
+            else: e['text'] = '看板：「' + back_label + '」'; e['label'] = '←' + SHORT.get(back, '')
         ev.append(e)
     MAPS[mid] = dict(name=name, tiles=tiles(base), encounter=True, bgm='field', wild=wild, wildPre=wild[:1], events=ev, npcs=[])
 
-# ---- 第1部 からだの国（労働生理） ----
-town('tS1', 'town1', 'S1', 'ミャクの町', 'yume1', 'yume2', back_label='草原をぬけて、会社へもどる', fwd_label='イキの町へ', npcs=[
-    dict(x=5, y=5, look='villager', talk=['朝から、めまいと息切れがひどくて……。', '顔色が悪いって、みんなに言われるんだ。'], aiko='S1'),
-    dict(x=11, y=9, look='villager2', talk=['町の赤い川が、どんどん細くなっている。', '川の水が減ると、町じゅうに物が届かなくなるんだ。']),
-    dict(x=6, y=12, look='child', talk=['夜になると、黒いマントの人が屋根の上を飛んでるよ！']),
+# ---- 第1部 本社編：からだの章（労働生理） ----
+town('tS1', 'town1', 'S1', '営業部フロア', 'yume1', 'yume2', back_label='中庭をぬけて、本社の医務室・総務部へ', fwd_label='遊歩道をぬけて、社員食堂へ', npcs=[
+    dict(x=5, y=5, look='villager', talk=['朝から、めまいと息切れがひどくて……。', '顔色が悪いって、お客さんにまで言われるんだ。'], aiko='S1'),
+    dict(x=11, y=9, look='villager2', talk=['昼休みも外回り、帰りは毎晩おそい。', '朝ごはん？ そんなひま、ないよ。']),
+    dict(x=6, y=12, look='child', talk=['新人です！ 夜おそく、部長の席のあたりで、黒いマントみたいな影を見ました……。']),
 ])
-field('yume2', 'field2', '働く人の国 東の街道', 'tS1', (16, 7), 'tS2', ['hemato', 'shinzou', 'mumeneki', 'katamarazu', 'ikitome', 'kamado', 'shoukaf', 'kanzou'], '← ミャクの町', 'イキの町')
-town('tS2', 'town2', 'S2', 'イキの町', 'yume2', 'yume3', back_label='草原をぬけて、ミャクの町へ', fwd_label='シンケイの町へ', npcs=[
-    dict(x=5, y=5, look='villager', talk=['丘の風車が止まってから、町の空気がよどんでる。', '階段をのぼるだけで、息が切れちまうよ。'], aiko='S2'),
-    dict(x=11, y=10, look='villager2', talk=['市場の食べ物が、毎晩ごっそり消えるんだ。', '倉庫の砂糖の袋まで、からっぽさ。']),
-    dict(x=6, y=13, look='child', talk=['夜、北の洞くつから、ごうごうって大きな寝息が聞こえるの！']),
+field('yume2', 'field2', '本社の遊歩道', 'tS1', (16, 7), 'tS2', ['hemato', 'shinzou', 'mumeneki', 'katamarazu', 'ikitome', 'kamado', 'shoukaf', 'kanzou'], '← 営業部フロア', '社員食堂')
+town('tS2', 'town2', 'S2', '社員食堂', 'yume2', 'yume3', back_label='遊歩道をぬけて、営業部フロアへ', fwd_label='駐車場わきの通りをぬけて、設計部・デザイン室へ', npcs=[
+    dict(x=5, y=5, look='villager', talk=['換気扇が止まってから、食堂の空気がよどんでる。', '階段をのぼるだけで、息が切れちまうよ。'], aiko='S2'),
+    dict(x=11, y=10, look='villager2', talk=['昼休みは15分。大盛りをかきこんで、すぐ仕事さ。', '午後は、おなかが重くて動けないんだ。']),
+    dict(x=6, y=13, look='child', talk=['食堂のパートです。倉庫のおくから、ごうごうって大きな寝息が聞こえるの……。']),
 ])
-field('yume3', 'field3', '働く人の国 北の街道', 'tS2', (16, 8), 'tS3', ['ikitome', 'kamado', 'shoukaf', 'kanzou', 'nyuron', 'jiritsu', 'pinboke', 'kinniku'], '← イキの町', 'シンケイの町')
-town('tS3', 'town4', 'S3', 'シンケイの町', 'yume3', 'yume4', back_label='草原をぬけて、イキの町へ', fwd_label='リズムの町へ', npcs=[
-    dict(x=5, y=5, look='villager', talk=['手足がしびれて、思うように動かないんだ。', '夕方になると、暗くて何も見えなくなる。'], aiko='S3'),
-    dict(x=12, y=10, look='villager2', talk=['町じゅうに、細い白い糸が張りめぐらされている。', 'さわると、ぴりっとしびれるんだ。']),
-    dict(x=6, y=13, look='child', talk=['時計台の上に、大きな8本足の影がいたよ！']),
+field('yume3', 'field3', '駐車場わきの通り', 'tS2', (16, 8), 'tS3', ['ikitome', 'kamado', 'shoukaf', 'kanzou', 'nyuron', 'jiritsu', 'pinboke', 'kinniku'], '← 社員食堂', '設計部・デザイン室')
+town('tS3', 'town4', 'S3', '設計部・デザイン室', 'yume3', 'yume4', back_label='駐車場わきの通りをぬけて、社員食堂へ', fwd_label='小道をぬけて、夜間コールセンターへ', npcs=[
+    dict(x=5, y=5, look='villager', talk=['手首がしびれて、マウスがうまく動かせないんだ。', '夕方になると、図面の細かい線が見えなくなる。'], aiko='S3'),
+    dict(x=12, y=10, look='villager2', talk=['床にも机にも、ケーブルが張りめぐらされている。', 'さわると、ぴりっとしびれるんだ。']),
+    dict(x=6, y=13, look='child', talk=['アルバイトです。天井裏で、何かがカサカサ動く音がするんです……。']),
 ])
-field('yume4', 'field2', '働く人の国 西の高原', 'tS3', (16, 8), 'tS4', ['nyuron', 'jiritsu', 'pinboke', 'kinniku', 'jinzou', 'hormon', 'taion', 'yofukashi'], '← シンケイの町', 'リズムの町')
-town('tS4', 'town5', 'S4', 'リズムの町', 'yume4', 'yume5', back_label='草原をぬけて、シンケイの町へ', fwd_label='ルールの城へ', npcs=[
+field('yume4', 'field2', '別館への小道', 'tS3', (16, 8), 'tS4', ['nyuron', 'jiritsu', 'pinboke', 'kinniku', 'jinzou', 'hormon', 'taion', 'yofukashi'], '← 設計部・デザイン室', '夜間コールセンター')
+town('tS4', 'town5', 'S4', '夜間コールセンター', 'yume4', 'yume5', back_label='小道をぬけて、設計部・デザイン室へ', fwd_label='本館前の広場をぬけて、総務部と役員会議室へ', npcs=[
     dict(x=5, y=5, look='villager', talk=['もう何日も、夜に眠れないんだ。', '昼間は頭がぼんやりして、仕事にならないよ。'], aiko='S4'),
-    dict(x=12, y=10, look='villager2', talk=['町の大時計が、昼と夜をでたらめに鳴らすようになった。', 'あれじゃ、体のリズムがくるっちまう。']),
-    dict(x=6, y=13, look='child', talk=['夜中に、黒い馬が町を走っていくのを見たよ！ ひづめの音がしなかったの。']),
+    dict(x=12, y=10, look='villager2', talk=['昼番と夜番が、毎日でたらめに入れかわる。', 'あれじゃ、体のリズムがくるっちまう。']),
+    dict(x=6, y=13, look='child', talk=['夜勤の新人です。真夜中、サーバー室から、ひづめの音みたいなのが聞こえました……。']),
 ])
-field('yume5', 'field3', '働く人の国 ルールの国ざかい', 'tS4', (16, 7), 'tK1', ['jinzou', 'hormon', 'taion', 'yofukashi', 'kuseki', 'mujunkai', 'hatarakanai', 'iinkai'], '← リズムの町', 'センニンの城下町')
-town('tK1', 'town6', 'K1', 'センニンの城下町', 'yume5', 'yume6', office='城の役所', bgm='town_law', back_label='国ざかいをぬけて、リズムの町へ', fwd_label='ケンシンの城下町へ', npcs=[
-    dict(x=5, y=5, look='villager', talk=['この城には、もう何年も、だれも役人がいないんだ。', '席は空っぽのまま。だれが何をするのか、だれも知らない。'], aiko='K1'),
-    dict(x=12, y=10, look='villager2', talk=['城の会議室には、ほこりがつもっている。', '「話し合いなんて時間のむだだ」って、王さまが言ったそうだ。']),
-    dict(x=6, y=13, look='child', talk=['王さまのイスに、王冠をかぶった、だらしない大男がすわってたよ！']),
+field('yume5', 'field3', '本館前の広場', 'tS4', (16, 7), 'tK1', ['jinzou', 'hormon', 'taion', 'yofukashi', 'kuseki', 'mujunkai', 'hatarakanai', 'iinkai'], '← 夜間コールセンター', '総務部と役員会議室')
+# ---- 法令の章（関係法令）：社員が50人に ----
+town('tK1', 'town6', 'K1', '総務部と役員会議室', 'yume5', 'yume6', back_label='本館前の広場をぬけて、夜間コールセンターへ', fwd_label='本館うらの庭をぬけて、健康管理室へ', npcs=[
+    dict(x=5, y=5, look='villager', talk=['社員が50人になったのに、衛生の担当者の席は空っぽなんだ。', 'だれが何をするのか、だれも知らない。'], aiko='K1'),
+    dict(x=12, y=10, look='villager2', talk=['役員会議室には、ほこりがつもっている。', '「話し合いなんて時間のむだだ」って、だれかが言ったそうだ。']),
+    dict(x=6, y=13, look='child', talk=['新人です。役員会議室の黒いいすに、王冠をかぶった大男がすわってたんです！']),
 ])
-field('yume6', 'field2', '働く人の国 ルールの街道', 'tK1', (16, 8), 'tK2', ['kuseki', 'mujunkai', 'hatarakanai', 'iinkai', 'kenwasure', 'shinyagyo', 'karuteyabu', 'choujikan'], '← センニンの城下町', 'ケンシンの城下町')
-town('tK2', 'town7', 'K2', 'ケンシンの城下町', 'yume6', 'yume7', office='城の役所', back_label='街道をぬけて、センニンの城下町へ', fwd_label='ジムショの城下町へ', npcs=[
-    dict(x=5, y=5, look='villager', talk=['この町じゃ、もう何年も健康診断をしていないんだ。', '自分の体がどうなってるのか、だれもわからない。'], aiko='K2'),
-    dict(x=12, y=10, look='villager2', talk=['毎晩おそくまで働かされて、へとへとだよ。', '相談しようにも、だれに言えばいいのか……。']),
-    dict(x=6, y=13, look='child', talk=['夜中に、ガイコツの魔法使いが、病院の書類を燃やしてたよ！']),
+field('yume6', 'field2', '本館うらの庭', 'tK1', (16, 8), 'tK2', ['kuseki', 'mujunkai', 'hatarakanai', 'iinkai', 'kenwasure', 'shinyagyo', 'karuteyabu', 'choujikan'], '← 総務部と役員会議室', '健康管理室')
+town('tK2', 'town7', 'K2', '健康管理室', 'yume6', 'yume7', back_label='本館うらの庭をぬけて、総務部と役員会議室へ', fwd_label='通りをぬけて、新しい事務所フロアへ', npcs=[
+    dict(x=5, y=5, look='villager', talk=['入社してから、一度も健康診断を受けていないんだ。', '自分の体がどうなってるのか、わからない。'], aiko='K2'),
+    dict(x=12, y=10, look='villager2', talk=['毎晩おそくまで働いて、へとへとだよ。', '相談しようにも、だれに言えばいいのか……。']),
+    dict(x=6, y=13, look='child', talk=['新人です。地下の書庫で、ガイコツみたいな人が書類を燃やしてたんです！']),
 ])
-field('yume7', 'field3', '働く人の国 ルールの丘', 'tK2', (16, 7), 'tK3', ['kenwasure', 'shinyagyo', 'karuteyabu', 'choujikan', 'gyuugyuu', 'kuchou', 'kurayami', 'benjo'], '← ケンシンの城下町', 'ジムショの城下町')
-town('tK3', 'town8', 'K3', 'ジムショの城下町', 'yume7', 'yume8', office='城の役所', back_label='丘をぬけて、ケンシンの城下町へ', fwd_label='ロウキの城下町へ', npcs=[
-    dict(x=5, y=5, look='villager', talk=['事務所が、ぎゅうぎゅうづめで息苦しいんだ。', '窓も開かないし、頭が痛くなってくる。'], aiko='K3'),
+field('yume7', 'field3', '新しい事務所ビルへの通り', 'tK2', (16, 7), 'tK3', ['kenwasure', 'shinyagyo', 'karuteyabu', 'choujikan', 'gyuugyuu', 'kuchou', 'kurayami', 'benjo'], '← 健康管理室', '新しい事務所フロア')
+town('tK3', 'town8', 'K3', '新しい事務所フロア', 'yume7', 'yume8', back_label='通りをぬけて、健康管理室へ', fwd_label='社員寮への道をぬけて、人事部・勤怠管理室へ', npcs=[
+    dict(x=5, y=5, look='villager', talk=['新しい事務所が、ぎゅうぎゅうづめで息苦しいんだ。', '窓も開かないし、頭が痛くなってくる。'], aiko='K3'),
     dict(x=12, y=10, look='villager2', talk=['照明は切れたまま、そうじもしない。', 'トイレの前には、いつも長い行列さ。']),
-    dict(x=6, y=13, look='child', talk=['地下室から、カビくさいにおいがするよ！ 何か大きいのが動いてた！']),
+    dict(x=6, y=13, look='child', talk=['新人です。地下室から、カビくさいにおいがするんです。何か大きいのが動いてました！']),
 ])
-field('yume8', 'field2', '働く人の国 ルールの谷', 'tK3', (16, 8), 'tK4', ['gyuugyuu', 'kuchou', 'kurayami', 'benjo', 'yasumasen', 'zangyou', 'yuukyuu', 'kisoku'], '← ジムショの城下町', 'ロウキの城下町')
-town('tK4', 'town9', 'K4', 'ロウキの城下町', 'yume8', 'yume9', office='城の役所', back_label='谷をぬけて、ジムショの城下町へ', fwd_label='カンキョウの森へ', npcs=[
-    dict(x=5, y=5, look='villager', talk=['朝から晩まで、休みなしで働かされてるんだ。', '昼ごはんを食べるひまもない。'], aiko='K4'),
-    dict(x=12, y=10, look='villager2', talk=['有給休暇？ そんなもの、とったことがないね。', '妻は妊娠中なのに、夜中まで働かされている……。']),
-    dict(x=6, y=13, look='child', talk=['お城の時計台に、マントを着た伯爵がいて、時計の針を止めてたよ！']),
+field('yume8', 'field2', '社員寮への道', 'tK3', (16, 8), 'tK4', ['gyuugyuu', 'kuchou', 'kurayami', 'benjo', 'yasumasen', 'zangyou', 'yuukyuu', 'kisoku'], '← 新しい事務所フロア', '人事部・勤怠管理室')
+town('tK4', 'town9', 'K4', '人事部・勤怠管理室', 'yume8', 'yume9', back_label='社員寮への道をぬけて、新しい事務所フロアへ', fwd_label='構内道路をぬけて、物流倉庫へ', npcs=[
+    dict(x=5, y=5, look='villager', talk=['朝から晩まで、休みなしで働いてるんだ。', '昼ごはんを食べるひまもない。'], aiko='K4'),
+    dict(x=12, y=10, look='villager2', talk=['有給休暇？ そんなもの、とったことがないね。', '妻は妊娠中なのに、夜中まで働いている……。']),
+    dict(x=6, y=13, look='child', talk=['新人です。ロビーの大時計の上に、マントの男がいて、針を止めてたんです！']),
 ])
-field('yume9', 'field3', '働く人の国 森の入口', 'tK4', (16, 7), 'tE1', ['yasumasen', 'zangyou', 'yuukyuu', 'kisoku', 'mushiatsu', 'atsusa', 'mabushi', 'yodomi'], '← ロウキの城下町', 'カンキョウの森の里')
-town('tE1', 'town10', 'E1', 'カンキョウの森の里', 'yume9', 'yume10', office='森の管理小屋', bgm='town_chem', back_label='森の入口をぬけて、ロウキの城下町へ', fwd_label='デスクの森の里へ', npcs=[
-    dict(x=5, y=5, look='villager', talk=['里の作業小屋が、むしむしして息苦しいんだ。', 'まぶしいのに、手もとは暗い。目がしょぼしょぼするよ。'], aiko='E1'),
+field('yume9', 'field3', '物流倉庫への構内道路', 'tK4', (16, 7), 'tE1', ['yasumasen', 'zangyou', 'yuukyuu', 'kisoku', 'mushiatsu', 'atsusa', 'mabushi', 'yodomi'], '← 人事部・勤怠管理室', '物流倉庫')
+# ---- 労働衛生の章：社員は200人をこえた ----
+town('tE1', 'town10', 'E1', '物流倉庫', 'yume9', 'yume10', bgm='town_chem', back_label='構内道路をぬけて、人事部・勤怠管理室へ', fwd_label='トラック置き場わきの通りをぬけて、システム開発部へ', npcs=[
+    dict(x=5, y=5, look='villager', talk=['倉庫の中が、むしむしして息苦しいんだ。', 'まぶしいのに、手もとは暗い。目がしょぼしょぼするよ。'], aiko='E1'),
     dict(x=12, y=10, look='villager2', talk=['夏になると、仕事中にたおれる人が出るんだ。', '水を飲むひまも、休むひまもないってさ。']),
-    dict(x=6, y=13, look='child', talk=['森のおくの沼から、白いゆげがもくもく出てるの。何か大きいのがいるよ！']),
+    dict(x=6, y=13, look='child', talk=['新人です。地下のボイラー室から、白いゆげがもくもく出てるんです。何か大きいのがいます！']),
 ])
-field('yume10', 'field2', '働く人の国 森の小道', 'tE1', (16, 8), 'tE2', ['mushiatsu', 'atsusa', 'mabushi', 'yodomi', 'gansei', 'katakori', 'youtsuu', 'fukai'], '← カンキョウの森の里', 'デスクの森の里')
-town('tE2', 'town11', 'E2', 'デスクの森の里', 'yume10', 'yume11', office='森の管理小屋', bgm='town_chem', back_label='小道をぬけて、カンキョウの森の里へ', fwd_label='ゲンキの森の里へ', npcs=[
+field('yume10', 'field2', 'トラック置き場わきの通り', 'tE1', (16, 8), 'tE2', ['mushiatsu', 'atsusa', 'mabushi', 'yodomi', 'gansei', 'katakori', 'youtsuu', 'fukai'], '← 物流倉庫', 'システム開発部')
+town('tE2', 'town11', 'E2', 'システム開発部', 'yume10', 'yume11', bgm='town_chem', back_label='トラック置き場わきの通りをぬけて、物流倉庫へ', fwd_label='渡りろうかの下の庭をぬけて、休憩室と屋上へ', npcs=[
     dict(x=5, y=5, look='villager', talk=['一日中、画面を見ていて目がしょぼしょぼする。', '肩も首もがちがちだよ。'], aiko='E2'),
-    dict(x=12, y=10, look='villager2', talk=['重い木箱を、ひとりで持ち上げさせられて、腰を痛めたんだ。', '休む場所も、着がえる場所もない。']),
-    dict(x=6, y=13, look='child', talk=['大きなヘビが、背中をまるめて森の大木にまきついてたよ！']),
+    dict(x=12, y=10, look='villager2', talk=['重いサーバーを、ひとりで持ち上げさせられて、腰を痛めたんだ。', '休む場所も、着がえる場所もない。']),
+    dict(x=6, y=13, look='child', talk=['新人です。サーバー室の床下に、背中をまるめた大きなヘビがいたんです！']),
 ])
-field('yume11', 'field3', '働く人の国 森の奥の道', 'tE2', (16, 7), 'tE3', ['gansei', 'katakori', 'youtsuu', 'fukai'], '← デスクの森の里', 'ゲンキの森の里')
-town('tE3', 'town12', 'E3', 'ゲンキの森の里', 'yume11', 'yume12', office='森の管理小屋', bgm='town_chem', back_label='森の奥の道をぬけて、デスクの森の里へ', fwd_label='キュウキュウの森の里へ', npcs=[
+field('yume11', 'field3', '渡りろうかの下の庭', 'tE2', (16, 7), 'tE3', ['gansei', 'katakori', 'youtsuu', 'fukai'], '← システム開発部', '休憩室と屋上')
+town('tE3', 'town12', 'E3', '休憩室と屋上', 'yume11', 'yume12', bgm='town_chem', back_label='渡りろうかの下の庭をぬけて、システム開発部へ', fwd_label='中庭の噴水広場をぬけて、食堂の厨房と救護室へ', npcs=[
     dict(x=5, y=5, look='villager', talk=['なんだか、毎日気持ちが重くてね……。', 'だれに相談したらいいのか、わからないんだ。'], aiko='E3'),
-    dict(x=12, y=10, look='villager2', talk=['休け所が、たばこの煙でもうもうなんだ。', '吸わない人も、せきが止まらないよ。']),
-    dict(x=6, y=13, look='child', talk=['黒いずきんの人が、大きな袋をかついで、古い蔵に入っていったよ！']),
+    dict(x=12, y=10, look='villager2', talk=['喫煙所の煙が、休憩室までもれてくるんだ。', '吸わない人も、せきが止まらないよ。']),
+    dict(x=6, y=13, look='child', talk=['新人です。黒いずきんの人が、大きな袋をかついで、屋上の物置に入っていきました！']),
 ])
-field('yume12', 'field2', '働く人の国 森の沢', 'tE3', (16, 8), 'tE4', ['utsuutsu', 'gorone', 'kemuri', 'gomakashi'], '← ゲンキの森の里', 'キュウキュウの森の里')
+field('yume12', 'field2', '中庭の噴水広場', 'tE3', (16, 8), 'tE4', ['utsuutsu', 'gorone', 'kemuri', 'gomakashi'], '← 休憩室と屋上', '食堂の厨房と救護室')
 # town3 には東の出口がないので、11行目に東への道と出口・看板を足す
 _t3 = BASE['town3']
 _r = _t3['tiles'][11]
 _t3['tiles'][11] = (_r[:8] + '=' * 10) if isinstance(_r, str) else (_r[:8] + ['='] * 10)
 _t3['events'] = [e for e in _t3['events'] if not (e['type'] == 'building' and e['id'] == 'koshujo')] + [dict(x=17, y=11, type='exit', to='x'), dict(x=16, y=10, type='sign', label='→東', text='')]
-town('tE4', 'town3', 'E4', 'キュウキュウの森の里', 'yume12', 'yume13', office='森の管理小屋', bgm='town_chem', back_label='沢ぞいに、ゲンキの森の里へ', fwd_label='工場の国へ', npcs=[
+town('tE4', 'town3', 'E4', '食堂の厨房と救護室', 'yume12', 'yume13', bgm='town_chem', back_label='中庭の噴水広場をぬけて、休憩室と屋上へ', fwd_label='新工場の正門へ', npcs=[
     dict(x=5, y=5, look='villager', talk=['食堂で食べたら、みんなおなかをこわしたんだ。', '卵料理と、作り置きの煮物があやしい……。'], aiko='E4'),
-    dict(x=12, y=10, look='villager2', talk=['広場で人がたおれたのに、だれも何をしたらいいかわからなかった。', 'AEDって、どう使うんだい？']),
-    dict(x=6, y=13, look='child', talk=['とんがり帽子のおばあさんが、森の奥で大きなお鍋をかきまぜてたよ！']),
+    dict(x=12, y=10, look='villager2', talk=['食堂で人がたおれたのに、だれも何をしたらいいかわからなかった。', 'AEDって、どう使うんだい？']),
+    dict(x=6, y=13, look='child', talk=['調理の新人です。厨房の裏口で、とんがり帽子のおばあさんが、大きなお鍋をかきまぜてたんです！']),
 ])
-field('yume13', 'field4', '働く人の国 工場の国ざかい', 'tE4', (16, 11), 'tY1', ['dokutamago', 'noronoro', 'battari', 'houtai'], '← キュウキュウの森の里', 'カガクの鉱山')
-town('tY1', 'town2', 'Y1', 'カガクの鉱山', 'yume13', 'yume14', office='鉱山の事務所', bgm='town_chem', back_label='国ざかいをぬけて、キュウキュウの森の里へ', fwd_label='フンジンの鉱山へ', npcs=[
-    dict(x=5, y=5, look='villager', talk=['坑道に入ると、頭がくらくらするんだ。', '手足もしびれてきた……。'], aiko='Y1'),
-    dict(x=12, y=10, look='villager2', talk=['精錬所の仲間が、おなかが痛いと言ってたおれた。', '顔色も、ずっと悪いんだ。']),
-    dict(x=6, y=13, look='child', talk=['鉱山の奥に、首がいっぱいある大きなヘビがいるんだって！']),
+# ---- 第2部 新工場編（第一種の範囲）：工場で働く人は1,000人をこえる ----
+field('yume13', 'field4', '新工場の正門前', 'tE4', (16, 11), 'tY1', ['dokutamago', 'noronoro', 'battari', 'houtai'], '← 本社 食堂の厨房と救護室', '新工場 塗装・化学ライン')
+town('tY1', 'town2', 'Y1', '新工場 塗装・化学ライン', 'yume13', 'yume14', office='総務部工場窓口', bgm='town_chem', back_label='正門をぬけて、本社の食堂の厨房と救護室へ', fwd_label='資材置き場の通りをぬけて、研磨・粉体ラインへ', npcs=[
+    dict(x=5, y=5, look='villager', talk=['塗装ブースに入ると、頭がくらくらするんだ。', '手足もしびれてきた……。'], aiko='Y1'),
+    dict(x=12, y=10, look='villager2', talk=['溶接場の仲間が、おなかが痛いと言ってたおれた。', '顔色も、ずっと悪いんだ。']),
+    dict(x=6, y=13, look='child', talk=['見習いです。タンク室のおくに、首がいっぱいある大きなヘビがいるって、うわさです！']),
 ])
-field('yume14', 'field3', '働く人の国 坑道ぞいの道', 'tY1', (16, 8), 'tY2', ['yuuki', 'namari', 'gasumore', 'joutai'], '← カガクの鉱山', 'フンジンの鉱山')
-town('tY2', 'town4', 'Y2', 'フンジンの鉱山', 'yume14', 'yume15', office='鉱山の事務所', bgm='town_chem', back_label='坑道ぞいに、カガクの鉱山へ', fwd_label='ブツリの鉱山へ', npcs=[
-    dict(x=5, y=5, look='villager', talk=['何十年も石を切ってきたら、息が苦しくなってな……。', '今はもう、少し歩くだけで息切れだ。'], aiko='Y2'),
-    dict(x=12, y=10, look='villager2', talk=['たて穴に落ちた仲間を助けに入ったやつまで、たおれちまった。', '穴の中には、何もないように見えたのに……。']),
-    dict(x=6, y=13, look='child', talk=['山のてっぺんに、砂でできた大きな人がいるんだよ！']),
+field('yume14', 'field3', '資材置き場の通り', 'tY1', (16, 8), 'tY2', ['yuuki', 'namari', 'gasumore', 'joutai'], '← 塗装・化学ライン', '研磨・粉体ライン')
+town('tY2', 'town4', 'Y2', '新工場 研磨・粉体ライン', 'yume14', 'yume15', office='総務部工場窓口', bgm='town_chem', back_label='資材置き場の通りをぬけて、塗装・化学ラインへ', fwd_label='構内道路をぬけて、プレス・検査棟へ', npcs=[
+    dict(x=5, y=5, look='villager', talk=['前の職場で何十年も石をけずってきたら、息が苦しくなってな……。', '今はもう、少し歩くだけで息切れだ。'], aiko='Y2'),
+    dict(x=12, y=10, look='villager2', talk=['ピットに落ちた仲間を助けに入ったやつまで、たおれちまった。', '中には、何もないように見えたのに……。']),
+    dict(x=6, y=13, look='child', talk=['見習いです。集じん室に、砂でできた大きな人がいるんです！']),
 ])
-field('yume15', 'field2', '働く人の国 谷ぞいの道', 'tY2', (16, 8), 'tY3', ['jinpai', 'keisand', 'sanketsu', 'chissoboss'], '← フンジンの鉱山', 'ブツリの鉱山')
-town('tY3', 'town5', 'Y3', 'ブツリの鉱山', 'yume15', 'yume16', office='鉱山の事務所', bgm='town_chem', back_label='谷ぞいに、フンジンの鉱山へ', fwd_label='タイサクの鉱山へ', npcs=[
+field('yume15', 'field2', '工場の構内道路', 'tY2', (16, 8), 'tY3', ['jinpai', 'keisand', 'sanketsu', 'chissoboss'], '← 研磨・粉体ライン', 'プレス・検査棟')
+town('tY3', 'town5', 'Y3', '新工場 プレス・検査棟', 'yume15', 'yume16', office='総務部工場窓口', bgm='town_chem', back_label='構内道路をぬけて、研磨・粉体ラインへ', fwd_label='工場の緑地をぬけて、設備保全課と測定室へ', npcs=[
     dict(x=5, y=5, look='villager', talk=['え？ なんだって？ ……最近、高い音が聞こえにくくてな。', '機械の音には、もうなれたと思ってたんだが。'], aiko='Y3'),
-    dict(x=12, y=10, look='villager2', talk=['寒い朝になると、指が真っ白になるんだ。', 'ドリルを毎日にぎってるせいかな……。']),
-    dict(x=6, y=13, look='child', talk=['谷底に、角のはえた大きなけものがいるんだって！ 機械をバリバリ食べてるの！']),
+    dict(x=12, y=10, look='villager2', talk=['寒い朝になると、指が真っ白になるんだ。', '振動工具を毎日にぎってるせいかな……。']),
+    dict(x=6, y=13, look='child', talk=['見習いです。地下の機械室に、角のはえた大きなけものがいるんです！ 機械をバリバリ食べてました！']),
 ])
-field('yume16', 'field3', '働く人の国 峠道', 'tY3', (16, 7), 'tY4', ['souon', 'shindou', 'housha', 'genatsu'], '← ブツリの鉱山', 'タイサクの鉱山')
-town('tY4', 'town6', 'Y4', 'タイサクの鉱山', 'yume16', 'yume17', office='測定事務所', bgm='town_chem', back_label='峠道をぬけて、ブツリの鉱山へ', fwd_label='キセイの砦へ', npcs=[
+field('yume16', 'field3', '工場の緑地', 'tY3', (16, 7), 'tY4', ['souon', 'shindou', 'housha', 'genatsu'], '← プレス・検査棟', '設備保全課と測定室')
+town('tY4', 'town6', 'Y4', '新工場 設備保全課と測定室', 'yume16', 'yume17', office='総務部工場窓口', bgm='town_chem', back_label='工場の緑地をぬけて、プレス・検査棟へ', fwd_label='中央広場をぬけて、安全衛生管理室へ', npcs=[
     dict(x=5, y=5, look='villager', talk=['局所排気装置が止まってから、工場の中がけむたくてな。', 'マスクも、どれを使えばいいのかわからないんだ。'], aiko='Y4'),
-    dict(x=12, y=10, look='villager2', talk=['特殊健康診断？ ここ何年も受けてないよ。', '記録も、どこにあるのやら。']),
-    dict(x=6, y=13, look='child', talk=['大きな煙突のてっぺんに、黒いドラゴンがいるよ！']),
+    dict(x=12, y=10, look='villager2', talk=['特殊健康診断？ 一度も受けてないよ。', '記録も、どこにあるのやら。']),
+    dict(x=6, y=13, look='child', talk=['見習いです。大煙突のてっぺんに、黒いドラゴンがいるんです！']),
 ])
-field('yume17', 'field2', '働く人の国 法令の川', 'tY4', (16, 8), 'tZ1', ['hakarazu', 'gyakufuu', 'nomask', 'mimic'], '← タイサクの鉱山', 'キセイの砦')
-town('tZ1', 'town7', 'Z1', 'キセイの砦', 'yume17', 'yume18', office='砦の詰所', back_label='法令の川をこえて、タイサクの鉱山へ', fwd_label='ソクの砦へ', npcs=[
-    dict(x=5, y=5, look='villager', talk=['作業主任者？ そんな人、もう何年も見てないな。', '危ない作業も、みんな勝手にやってるよ。'], aiko='Z1'),
+field('yume17', 'field2', '工場の中央広場', 'tY4', (16, 8), 'tZ1', ['hakarazu', 'gyakufuu', 'nomask', 'mimic'], '← 設備保全課と測定室', '安全衛生管理室')
+town('tZ1', 'town7', 'Z1', '工場 安全衛生管理室', 'yume17', 'yume18', office='総務部工場窓口', back_label='中央広場をぬけて、設備保全課と測定室へ', fwd_label='倉庫への通りをぬけて、化学物質倉庫へ', npcs=[
+    dict(x=5, y=5, look='villager', talk=['作業主任者？ そんな人、見たことないな。', '危ない作業も、みんな勝手にやってるよ。'], aiko='Z1'),
     dict(x=12, y=10, look='villager2', talk=['このびん、ラベルがはがれてて、中身がわからないんだ。', 'SDS？ なんだい、それは。']),
-    dict(x=6, y=13, look='child', talk=['夜になると、よろいの将軍が天守に上っていくんだよ！']),
+    dict(x=6, y=13, look='child', talk=['見習いです。夜になると、よろいの将軍が最上階の監視室に上っていくんです！']),
 ])
-field('yume18', 'field3', '働く人の国 砦の堀', 'tZ1', (16, 7), 'tZ2', ['fuzai', 'mukyouiku', 'yamiseizou', 'nolabel'], '← キセイの砦', 'ソクの砦')
-town('tZ2', 'town8', 'Z2', 'ソクの砦', 'yume18', 'yume19', office='砦の詰所', back_label='堀ぞいに、キセイの砦へ', fwd_label='ケンコウの砦へ', npcs=[
-    dict(x=5, y=5, look='villager', talk=['塗装場の換気扇が止まってて、頭がくらくらするんだ。', '有機溶剤の掲示も、だれかにはがされてた。'], aiko='Z2'),
-    dict(x=12, y=10, look='villager2', talk=['穴ぐらの作業、測定もしないで入らされるんだ。', '見張りもいないし、こわくてしかたない。']),
-    dict(x=6, y=13, look='child', talk=['中庭に、首が4つあるおっきな獣がいるよ！ 本をむしゃむしゃ食べてた！']),
+field('yume18', 'field3', '化学物質倉庫への通り', 'tZ1', (16, 7), 'tZ2', ['fuzai', 'mukyouiku', 'yamiseizou', 'nolabel'], '← 安全衛生管理室', '化学物質倉庫')
+town('tZ2', 'town8', 'Z2', '工場 化学物質倉庫', 'yume18', 'yume19', office='総務部工場窓口', back_label='倉庫への通りをぬけて、安全衛生管理室へ', fwd_label='並木道をぬけて、健康管理センターへ', npcs=[
+    dict(x=5, y=5, look='villager', talk=['塗料倉庫の換気扇が止まってて、頭がくらくらするんだ。', '有機溶剤の掲示も、だれかにはがされてた。'], aiko='Z2'),
+    dict(x=12, y=10, look='villager2', talk=['マンホールの中の作業、測定もしないで入らされるんだ。', '見張りもいないし、こわくてしかたない。']),
+    dict(x=6, y=13, look='child', talk=['見習いです。荷置き場に、首が4つあるおっきな獣がいるんです！ 規則集をむしゃむしゃ食べてました！']),
 ])
-field('yume19', 'field2', '働く人の国 城壁の道', 'tZ2', (16, 8), 'tZ3', ['penkiya', 'tokkasasori', 'anagura', 'hibaku'], '← ソクの砦', 'ケンコウの砦')
-town('tZ3', 'town9', 'Z3', 'ケンコウの砦', 'yume19', None, office='砦の詰所', back_label='城壁ぞいに、ソクの砦へ', npcs=[
-    dict(x=5, y=5, look='villager', talk=['特殊健康診断の報告書が、どこかに消えちまったんだ。', '測定器も、何年も動いてない。'], aiko='Z3'),
-    dict(x=12, y=10, look='villager2', talk=['坑道の仕事で、毎日4時間も5時間も残業だ。', '体じゅうが粉まみれで、息が苦しい……。']),
-    dict(x=6, y=13, look='child', talk=['砦のいちばん上に、黒いスーツの社長がいるんだって！ 夜中もずっと明かりがついてるよ！']),
+field('yume19', 'field2', '健康管理センターへの並木道', 'tZ2', (16, 8), 'tZ3', ['penkiya', 'tokkasasori', 'anagura', 'hibaku'], '← 化学物質倉庫', '健康管理センター')
+town('tZ3', 'town9', 'Z3', '工場 健康管理センター', 'yume19', None, office='総務部工場窓口', back_label='並木道をぬけて、化学物質倉庫へ', npcs=[
+    dict(x=5, y=5, look='villager', talk=['特殊健康診断の報告書が、どこかに消えちまったんだ。', '測定器も、ずっと動いてない。'], aiko='Z3'),
+    dict(x=12, y=10, look='villager2', talk=['炉の前の仕事で、毎日4時間も5時間も残業だ。', '体じゅうが粉まみれで、息が苦しい……。']),
+    dict(x=6, y=13, look='child', talk=['見習いです。最上階に、黒いスーツの人がいるんです！ 真夜中もずっと明かりがついてます！']),
 ])
 for k, v in MAPS_EXTRA.items():
     if k in MAPS: MAPS[k].update(v)

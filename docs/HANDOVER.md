@@ -41,6 +41,14 @@
 - 仲間・合言葉・出題範囲表：`cd tools && python3 eisei_chars.py`
 - テスト：ポート8766でサーバーを立てて `python3 tools/slice.py`
 
+
+## 作り直し「ハタラク商事 衛生管理者 事件簿」（2026-12-04 再開・進行中）
+- 0.2.0：乙4（0.9.89）の最新エンジンを3方向マージで取り込み（スティック・💬・HD・画質・dispose・ENEMY_V2の描き方）。職場（tS*/tK*/tE*＝office、tY*/tZ*＝factory）は屋内の見た目（field3d の paintIndoor・buildPlants・buildRoomHD・buildDesks。map.indoor で上書き可）。本社（company）は平屋根のビル。
+- 人物：LOOKS に suit/tie/ribbon/skirt/badge/clip/coat/steth/vest/hat と髪型 long/bun/cap。主人公は始めるときに hero（パンツスーツ）か heroF（スカート）を選ぶ（state.heroLook、game.applyHeroLook）。
+- 魔物96体を art.js の EISEI_V2 で描き直し（札はキーワード・数字だけ）。drawEnemyHQ は EISEI_V2 を ART_ALIAS より優先。
+- 0.2.1：会社の人数（game.headcount：10→50（S4-boss後）→200+（K4-boss後）→1,000+（E4-boss後））を地図名の横に表示、growthNotice で増えた義務を知らせる。
+- 0.2.2：物語をエージェントが書き直し（夢の国→会社の職場、ボスは「立入調査の日」、黒い名刺＝株式会社ムリサセのコンサルタント カロウ、結末は健康経営優良法人の表彰式）。yume13 の北の出口（新工場へ）が消えていたのを直した。窓口名は「総務部窓口」「総務部工場窓口」（slice.py が「総務部」で始まる名前を前提にしている）。
+
 ## 次にやること（11/22 ユーザーが方向を了承・作業は一時停止中）
 物語と見た目を乙4と別物にする作り直し「ハタラク商事 衛生管理者 事件簿」。問題・出題範囲・試験センターはそのまま使う。
 - 舞台は夢の国ではなく会社そのもの。章ごとに別の職場（オフィス・社員食堂・倉庫・営業所など）を巡視する事件解決もの。

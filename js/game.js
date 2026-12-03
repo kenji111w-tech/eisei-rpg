@@ -159,7 +159,7 @@ class Game {
     const st = Learn.stats(); const lines = [];
     lines.push(`今日の学習時間：${fmtMin(Learn.d.time.byDay[studyDay()] || 0)}／今週：${fmtMin(Learn.weekSeconds())}／累計：${fmtMin(Learn.d.time.total)}`);
     lines.push(`ロードマップ（目安${this.story ? this.story.roadmap.reduce((a, x) => a + x[1], 0) : 70}時間）：` + this.roadmapLines().slice(0, 2).join('、'));
-    lines.push(st.due ? `復習の時期が来た知識が${st.due}こあります。草原に「復活した魔物」として現れます。` : '今日の復習はありません。');
+    lines.push(st.due ? `復習の時期が来た知識が${st.due}こあります。会社の敷地に「復活した魔物」として現れます。` : '今日の復習はありません。');
     const lb = Learn.d.lastBackup; const days = lb ? Math.floor((Date.now() - new Date(lb)) / 86400e3) : null;
     if (st.answers > 0 && (days == null || days >= 14)) lines.push('しばらくバックアップをしていません。消防署の窓口の「バックアップ」から書き出しておくと安心です。');
     await say(lines);
@@ -200,7 +200,7 @@ class Game {
       if (!v) return;
     }
     const st = Learn.stats();
-    await say(this.lines([[M.name, st.due ? `復習の時期が来た知識が${st.due}こあります。草原の魔物が復活していますよ。` : M.idle[0]], [M.name, M.idle[1]]]));
+    await say(this.lines([[M.name, st.due ? `復習の時期が来た知識が${st.due}こあります。敷地の魔物が復活していますよ。` : M.idle[0]], [M.name, M.idle[1]]]));
   }
   async roshi() {
     if (this.story) return this.mentor();
@@ -268,7 +268,7 @@ class Game {
   async meterHelp() {
     const t = this.mapTown(), m = t ? this.meter(t) : null;
     await say([[this.guide(), hl(`出題メーターは、この場所の問題のうち、もう出会った問題が何%あるかを示します。いまは${m ? `${m.seen}問／${m.total}問で${m.pct}%` : '―'}です。`)],
-      [this.guide(), hl('ボスに挑めるのは80%を超えてから（メーターの白い線）。足りないときは、解決した現場で「特訓」をすると、まだ出会っていない問題が中心に出ます。')]]);
+      [this.guide(), hl('立入調査（ボス）に挑めるのは80%を超えてから（メーターの白い線）。足りないときは、解決した現場で「特訓」をすると、まだ出会っていない問題が中心に出ます。')]]);
   }
   // 特訓：まだ出会っていない問題を中心に戦う（その場所の現場の魔物と）
   async train(town) {
@@ -754,11 +754,11 @@ class Game {
       if (this.story) await this.joinAt(this.field.mapId); else if (this.field.mapId === 'town1' && !s.flags.hoan) await this.hoanJoin();
       while (true) {
         const v = await choose(ev.label || '役場', [
-          { label: '届出（旅の記録をつける）', value: 'save' },
+          { label: '届出（記録をつける）', value: 'save' },
           { label: 'バックアップ（書き出し・読み込み）', value: 'backup' },
         ]);
         if (!v) return;
-        if (v === 'save') { this.save(); await say(['届出を受け付けました。受付印を押した控えを受け取った。（旅の記録をつけました）', '（学習の記録は、解くたびに自動で保存されています）']); }
+        if (v === 'save') { this.save(); await say(['届出を受け付けました。受付印を押した控えを受け取った。（記録をつけました）', '（学習の記録は、解くたびに自動で保存されています）']); }
         if (v === 'backup') { const r = await this.backupMenu(); if (r === 'reset') { this.field.busy = false; return this.title(); } }
       }
     }
@@ -787,7 +787,7 @@ class Game {
       if (m.pct < 80) {
         await say([[this.world.enemies[S.enemy].name, 'ふん……まだ未熟だな。そんな知識で、わしに勝てると思うのか。出直してこい！'],
           [G, hl(`この場所の問題に、まだ${m.pct}%しか出会っていません（${m.seen}問／${m.total}問）。80%を超えるまで、特訓して勉強し直しましょう。`)]]);
-        const v = await choose(`出題メーター ${m.pct}%（80%でボスに挑める）`, [{ label: '特訓する', note: 'まだ出会っていない問題が中心', value: 't' }, { label: '出題メーターの説明', value: 'h' }]);
+        const v = await choose(`出題メーター ${m.pct}%（80%で立入調査に挑める）`, [{ label: '特訓する', note: 'まだ出会っていない問題が中心', value: 't' }, { label: '出題メーターの説明', value: 'h' }]);
         if (v === 't') await this.train(tw); if (v === 'h') await this.meterHelp();
         return;
       }
@@ -806,7 +806,7 @@ class Game {
       const pts = Object.entries(this.world.stages).filter(([k, X]) => k.startsWith(town + '-') && !X.boss).map(([, X]) => X.core ? X.core[0][1] : X.lesson[X.lesson.length - 1][1]);
       const E = this.world.enemies[S.enemy];
       const c = await choose(`${G}「ボスに挑む前に、作戦会議をしますか？」`, [{ label: '作戦会議をする', value: 1 }, { label: 'すぐに挑む', value: 2 }], { cancel: false });
-      if (c === 1) await say([[G, 'この町で学んだことを振り返りましょう。']].concat(pts.map(p => [G, hl(p)])).concat([[G, `${E.name}の弱点は「${E.weak}」に関わる知識のはずです。予告が出たら、落ち着いて思い出しましょう。`]]));
+      if (c === 1) await say([[G, 'この職場で学んだことを振り返りましょう。']].concat(pts.map(p => [G, hl(p)])).concat([[G, `${E.name}の弱点は「${E.weak}」に関わる知識のはずです。予告が出たら、落ち着いて思い出しましょう。`]]));
     }
     if (id === 'F-4') Sound.bgm('sad'); // 老師の告白
     Learn.subject = this.subjectOf(id);

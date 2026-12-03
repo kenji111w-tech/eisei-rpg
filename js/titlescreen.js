@@ -47,19 +47,19 @@ function particles(cv, kind) {
 function party(cv) {
   const ctx = cv.getContext('2d'); const r = cv.getBoundingClientRect(); cv.width = r.width * devicePixelRatio; cv.height = r.height * devicePixelRatio;
   ctx.imageSmoothingEnabled = false; const size = Math.floor(cv.height * .9), gap = size * 1.05, x0 = (cv.width - gap * 3 - size) / 2;
-  ['hoan', 'hero', 'kemi', 'sekiyu'].forEach((k, i) => drawPerson(ctx, x0 + i * gap, (i === 1 ? 0 : size * .08), size, k, 'down', 0));
+  ['houki', 'hero', 'seiri', 'kanki'].forEach((k, i) => drawPerson(ctx, x0 + i * gap, (i === 1 ? 0 : size * .08), size, k, 'down', 0));
 }
 
 export function makeTitle(style, verText) {
   const t = el('div', 'titlescr t' + style);
   if (style === 'A') {
-    t.innerHTML = `<canvas class="fx"></canvas><div class="glow"></div>${FLAME}<div class="logo">衛生管理者<small>RPG</small></div><div class="ribbon">～働く人の国～</div><div class="ver">${verText}</div>`;
+    t.innerHTML = `<canvas class="fx"></canvas><div class="glow"></div>${FLAME}<div class="logo">衛生管理者<small>RPG</small></div><div class="ribbon">～ハタラク商事 事件簿～</div><div class="ver">${verText}</div>`;
     requestAnimationFrame(() => particles(t.querySelector('.fx'), 'ember'));
   } else if (style === 'B') {
-    t.innerHTML = `<canvas class="fx"></canvas>${LAND}<div class="logo">衛生管理者RPG</div><div class="sub">～働く人の国～</div>${crests()}<div class="ver">${verText}</div>`;
+    t.innerHTML = `<canvas class="fx"></canvas>${LAND}<div class="logo">衛生管理者RPG</div><div class="sub">～ハタラク商事 事件簿～</div>${crests()}<div class="ver">${verText}</div>`;
     requestAnimationFrame(() => particles(t.querySelector('.fx'), 'star'));
   } else {
-    t.innerHTML = `<canvas class="fx"></canvas><div class="banner"><div class="logo">衛生管理者RPG</div><div class="sub">～働く人の国～</div></div><canvas class="party"></canvas><div class="ground"></div><div class="ver">${verText}</div>`;
+    t.innerHTML = `<canvas class="fx"></canvas><div class="banner"><div class="logo">衛生管理者RPG</div><div class="sub">～ハタラク商事 事件簿～</div></div><canvas class="party"></canvas><div class="ground"></div><div class="ver">${verText}</div>`;
     requestAnimationFrame(() => { particles(t.querySelector('.fx'), 'ember'); party(t.querySelector('.party')); });
   }
   return t;

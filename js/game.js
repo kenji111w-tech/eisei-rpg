@@ -38,6 +38,7 @@ class Game {
       onEvent: ev => this.onEvent(ev), onEncounter: () => this.encounter(), onTalk: n => this.talk(n), news: (k, d, m) => this.news(k, d, m),
       stageVisible: id => this.stageVisible(id), stageCleared: id => !!(this.state && this.state.cleared[id]),
       isNight: () => this.state && this.state.flags.night,
+      headcount: () => this.headcount(),
       chestOpen: id => !!(this.state && (this.state.chests || {})[id]),
     });
     this.bindControls();
@@ -135,6 +136,9 @@ class Game {
     } catch (e) { return false; }
   }
   migrate() { const s = this.state; if (s.flags.tutorial) s.flags.menu = true; s.combo = s.combo || { n: 0, topics: [] }; s.zukan = s.zukan || {}; }
+  // 会社の人数：章が進むと社員が増え、法令の義務も増える（10人→50人→200人超→1000人超）
+  headcount() { const c = (this.state && this.state.cleared) || {}; return c['E4-boss'] ? '1,000+' : c['K4-boss'] ? '200+' : c['S4-boss'] ? 50 : 10; }
+  async growthNotice(boss) { const T = { 'S4-boss': ['ハタラク商事の社員が《50人》になった！', '常時50人以上 → 《衛生管理者》《産業医》の選任と《衛生委員会》が必要になる。'], 'K4-boss': ['ハタラク商事の社員が《200人》をこえた！', '常時200人をこえると → 衛生管理者は《2人》以上が必要になる。'], 'E4-boss': ['新しい工場ができて、社員が《1,000人》をこえた！', '常時1,000人をこえると → 衛生管理者のうち《1人は専任》、産業医は《専属》が必要になる。'] }[boss]; if (T) { await say(T.map(x => hl(x))); const nm = document.getElementById('mapname'); if (nm && this.field && this.field.map) nm.textContent = this.field.map.name + `　社員${this.headcount()}人`; } }
   applyHeroLook() { // 主人公の見た目（男女）を、絵の hero に写す
     LOOKS._heroBase = LOOKS._heroBase || { ...LOOKS.hero }; const src = this.state && this.state.heroLook === 'heroF' ? LOOKS.heroF : LOOKS._heroBase;
     Object.keys(LOOKS.hero).forEach(k => delete LOOKS.hero[k]); Object.assign(LOOKS.hero, src); if (this.field && this.field.texCache) this.field.texCache = {};
@@ -828,6 +832,7 @@ class Game {
     if (S.boss && M && M.after) { s.flags['solved_' + town0] = true; await say(M.after.map(l => Array.isArray(l) ? [l[0], hl(l[1])] : l)); }
     if (S.boss && id[0] === 'R') return this.fireClear(id);
     if (S.boss && this.story) { const B = this.story.bossAfter[id]; if (B) { await say(this.lines(B.lines)); (B.flags || []).forEach(f => s.flags[f] = true); if (B.party) { s.party = B.party.slice(); this.field.setParty ? this.field.setParty(s.party.slice(0, 2)) : (this.field.party = s.party.slice(0, 2)); } if (B.clearReport) await this.clearReport(); if (B.cleared) s.flags.cleared = true; if (B.choice) await this.storyChoice(B.choice); if (B.roll) await this.storyFinale(B); } Sound.bgm(this.mapBgm()); return; }
+    if (S.boss) await this.growthNotice(id);
     if (S.boss) { await ({ 'L1-boss': () => this.ending(), 'L2-boss': () => this.ending2(), 'L3-boss': () => this.ending3(), 'D1-boss': () => this.ending4(), 'D2-boss': () => this.ending5(), 'D3-boss': () => this.ending6(), 'P1-boss': () => this.ending7(), 'P2-boss': () => this.ending8(), 'P3-boss': () => this.ending9(), 'P4-boss': () => this.ending10(), 'H1-boss': () => this.ending11(), 'H2-boss': () => this.ending12(), 'H3-boss': () => this.ending13(), 'H4-boss': () => this.ending14(), 'H5-boss': () => this.ending15(), 'H6-boss': () => this.ending16(), 'H7-boss': () => this.ending17(), 'H8-boss': () => this.ending18(), 'F-boss': () => this.finalBoss() })[id](); Sound.bgm(this.mapBgm()); return; } // しんみりした曲などのあとは、その場所の曲にもどす
     // ホアンの確認：そのステージの五肢択一から2問（未出題を優先）
     const done = new Set(Learn.d.answers.map(a => a.qid));

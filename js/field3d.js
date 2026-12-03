@@ -159,7 +159,7 @@ export class Field3D {
     const mkChar = look => this.mkChar(look);
     this.npcs = (this.map.npcs || []).map(n => { const g = mkChar(n.look); g.position.set(n.x, 0, n.y); return g; });
     this.heroObj = mkChar('hero'); this.mateObj = this.party[1] ? mkChar(this.party[1]) : null;
-    const nm = document.getElementById('mapname'); if (nm) nm.textContent = this.map.name;
+    const nm = document.getElementById('mapname'); if (nm) { const hc = this.hooks.headcount ? this.hooks.headcount() : ''; nm.textContent = this.map.name + (hc ? `　社員${hc}人` : ''); }
     this.placeParty(this.x, this.y, this.x, this.y + 1);
     this.px = x; this.py = y; this.vec = null; this.trail = [{ x, y: y + 1 }, { x, y }];
     // 💬：まだ話していない人・話が変わった人・用事のある建物の上に出す

@@ -66,6 +66,30 @@ export function silhouetteRound({ title, area, hints, options, answer, drawSil, 
     });
   });
 }
+// 職場巡視：絵の中の問題点をタップで探す。正しい所（ひっかけ）をタップするとミス。ミス3回で終わり
+export function patrolRound({ title, draw, items, W, H, maxMiss = 3 }) {
+  return new Promise(res => {
+    const p = panel('menu top mg');
+    const h = el('div', 'mhead'); h.appendChild(el('div', 'title', title)); const x = el('button', 'xclose', '✕ やめる'); x.onclick = () => { close(p); res(null); }; h.appendChild(x); p.appendChild(h);
+    const cv = el('canvas', 'mgcv'); const dpr = devicePixelRatio || 1, S = 300 / W * dpr; cv.width = W * S; cv.height = H * S; cv.style.width = '100%'; cv.style.maxWidth = '340px'; cv.style.alignSelf = 'center'; cv.style.borderRadius = '12px'; cv.style.touchAction = 'manipulation'; p.appendChild(cv);
+    const g = cv.getContext('2d'); const bad = items.filter(i => i.bad).length; const found = new Set(), tapped = new Set(); let miss = 0, over = false;
+    const info = el('div', 'title', ''); const stat = el('div', 'title', ''); p.appendChild(stat); p.appendChild(info);
+    const upd = () => { stat.textContent = `見つけた ${found.size}／${bad}　ミス ${'×'.repeat(miss)}${'・'.repeat(maxMiss - miss)}`; };
+    const paint = () => { g.setTransform(1, 0, 0, 1, 0, 0); draw(g, S); g.save(); g.scale(S, S); g.lineWidth = 3;
+      items.forEach((it, i) => { if (found.has(i) || (over && it.bad)) { g.strokeStyle = found.has(i) ? '#e02020' : 'rgba(224,32,32,.55)'; g.beginPath(); g.arc(it.x, it.y, it.r || 22, 0, 7); g.stroke(); } else if (tapped.has(i)) { g.strokeStyle = '#1a9a3a'; g.beginPath(); g.arc(it.x, it.y, it.r || 22, 0, 7); g.stroke(); } }); g.restore(); };
+    info.textContent = 'おかしい所をタップしよう。正しくできている所をタップするとミス。'; upd(); paint();
+    const end = () => { over = true; paint(); const n = el('button', 'item cancel', '結果を見る'); n.onclick = () => { close(p); res({ found: [...found].map(i => items[i]), missed: items.filter((it, i) => it.bad && !found.has(i)), bad, miss }); }; p.appendChild(n); n.scrollIntoView({ block: 'nearest' }); };
+    cv.addEventListener('click', e => {
+      if (over) return; const r = cv.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * W, py = (e.clientY - r.top) / r.height * H;
+      let bi = -1, bd = 1e9; items.forEach((it, i) => { const d = Math.hypot(it.x - px, it.y - py); if (d < (it.r || 22) + 8 && d < bd) { bd = d; bi = i; } });
+      if (bi < 0) { info.textContent = 'そこには、問題は見つからない。'; return; }
+      const it = items[bi];
+      if (it.bad) { if (!found.has(bi)) { found.add(bi); Sound.se && Sound.se('ok'); } markText(info, ''); info.textContent = ''; markText(info, `○ ${it.name}\n${hl(it.why)}`); }
+      else { if (!tapped.has(bi)) { tapped.add(bi); miss++; Sound.se && Sound.se('ng'); } info.textContent = ''; markText(info, `◎ ここは大丈夫：${it.name}\n${hl(it.why)}`); }
+      upd(); paint(); if (found.size >= bad || miss >= maxMiss) end();
+    });
+  });
+}
 export function choose(title, items, { cancel = true, cls = '' } = {}) {
   return new Promise(res => {
     // 町やフィールドでは、選ぶ枠も会話と同じく上に出す（下のスティックやボタンを隠さない）

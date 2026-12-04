@@ -1,7 +1,8 @@
 // 本体：データ読込、タイトル、物語、施設、メニュー、セーブ（届出）
 import { $, el, store, studyDay, isStandalone, isNative, restoreNativeStore, fmtMin, pick, APP_VERSION } from './util.js';
 import { setupNative, hideSplash, shareBackupFile } from './native.js';
-import { initUI, say, choose, prompt, toast, ask, hl, silhouetteRound } from './ui.js';
+import { initUI, say, choose, prompt, toast, ask, hl, silhouetteRound, patrolRound } from './ui.js';
+import { PATROL, drawPatrol, PW, PH } from './patrol.js';
 import { Learn } from './learn.js';
 import { Sound } from './sound.js';
 import { makeTitle, TITLE_STYLES } from './titlescreen.js';
@@ -894,7 +895,7 @@ class Game {
       while (true) {
         const v = await choose('メニュー', [
           { label: 'つよさ', value: 'st' }, { label: 'なかま', value: 'nk', note: '口ぐせと覚え方' }, { label: 'とくぎ', value: 'sk' }, { label: 'ふくろ', value: 'bag' },
-          { label: 'きろく（学習）', value: 'rec' }, { label: 'にがて', value: 'weak' }, { label: 'ずかん', value: 'zk' }, { label: 'まものあて', value: 'mg', note: 'シルエットで名前当て' }, { label: 'せってい', value: 'set' }]);
+          { label: 'きろく（学習）', value: 'rec' }, { label: 'にがて', value: 'weak' }, { label: 'ずかん', value: 'zk' }, { label: 'まものあて', value: 'mg', note: 'シルエットで名前当て' }, ...(this.story ? [{ label: 'じゅんし', value: 'pt', note: '職場の間違い探し' }] : []), { label: 'せってい', value: 'set' }]);
         if (!v) break;
         if (v === 'st') await say(this.state.party.map(id => { const m = this.state.members[id]; return `${m.name}　Lv${m.lv}　HP ${m.hp}/${m.mhp}　MP ${m.mp}/${m.mmp}　こうげき ${m.atk}　まもり ${m.def}`; }).concat([`所持金 ${this.state.gold}G`]));
         if (v === 'nk') await this.mates();
@@ -904,9 +905,28 @@ class Game {
         if (v === 'weak') await this.weakReport(false);
         if (v === 'zk') { const z = this.state.zukan; const ks = Object.keys(z).filter(k => z[k].defeated); await say(ks.length ? ks.map(k => `${this.world.enemies[k].name}（倒した数 ${z[k].defeated}）弱点：${z[k].weak || '？（物質識別で見抜くと記録される）'}`) : 'まだ魔物を倒していない。'); }
         if (v === 'mg') await this.monsterQuiz();
+        if (v === 'pt') await this.patrol();
         if (v === 'set') { const r = await this.settings(); if (r) { this.field.busy = false; return this.title(); } }
       }
     } finally { this.field.busy = false; }
+  }
+  // 職場巡視（間違い探し）：解決した職場の絵から、法令に合わない所を探す
+  async patrol() {
+    const s = this.state, P = s.patrol || (s.patrol = {});
+    if (!s.flags.patrolIntro) { s.flags.patrolIntro = true; this.dirty = true; await say(this.lines([['ドクター・ミマモリ', '衛生管理者は、少なくとも《毎週1回》、作業場を巡視します。産業医の巡視は、原則《毎月1回》です。'], ['ドクター・ミマモリ', '設備や作業のしかたに、衛生上の問題がないかを見て回るのです。{n}さん、職場の絵から、おかしい所を探してみましょう。'], '（正しくできている所をタップするとミス。ミス3回で終わり。全部見つけると「満点」）'])); }
+    while (true) {
+      const opts = PATROL.map(sc => { const ok = !sc.need || s.cleared[sc.need], r = P[sc.id]; return { label: sc.name, value: sc.id, disabled: !ok, note: !ok ? 'その職場を解決すると' : r ? (r.perfect ? '★満点' : `最高 ${r.best}／${sc.items.filter(i => i.bad).length}`) : '未巡視' }; });
+      const v = await choose('職場巡視（どこを見る？）', opts); if (!v) return;
+      const sc = PATROL.find(x => x.id === v); await say(sc.intro);
+      const r = await patrolRound({ title: `巡視：${sc.name}`, draw: (g, S) => drawPatrol(g, sc, S), items: sc.items, W: PW, H: PH });
+      if (!r) continue;
+      const perfect = r.found.length === r.bad && r.miss === 0, old = P[sc.id] || { best: 0 }, first = perfect && !old.perfect;
+      P[sc.id] = { best: Math.max(old.best, r.found.length), perfect: old.perfect || perfect }; this.dirty = true;
+      const L = [`巡視の結果：問題点 ${r.found.length}／${r.bad} を発見　ミス ${r.miss}` + (perfect ? '　★満点！' : '')];
+      if (r.missed.length) L.push('見落とした所：\n' + r.missed.map(i => `・${i.name}`).join('\n'), ...r.missed.map(i => `${i.name}\n${i.why}`));
+      if (first) { s.gold += 100; L.push('はじめての満点！ ごほうびに 100G をもらった。'); }
+      await say(L);
+    }
   }
   // まものあて：倒した魔物のシルエットとヒント（札の言葉）から名前を当てる。10問
   async monsterQuiz() {

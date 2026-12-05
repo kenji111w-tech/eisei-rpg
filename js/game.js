@@ -12,6 +12,8 @@ import { LOOKS } from './sprites.js';
 import { Field3D, dir8, Gfx } from './field3d.js';
 import { loadAssets, ART_ALIAS, drawEnemySoft, drawEnemySilhouette, enemyKeywords } from './art.js';
 import { Battle } from './battle.js';
+import { runMini } from './mini.js';
+import { MINIS } from './minidata.js';
 import { FORMS, examPool, buildExam, runExam, showResult, nextMockSet, buildRetry, applyConfig, mockQuestions } from './exam.js';
 
 const BASE = {
@@ -25,7 +27,7 @@ class Game {
     setupNative(); await restoreNativeStore(); // アプリ版：端末の保存領域から記録を戻す
     const [w, qd] = await Promise.all([fetch('data/world.json').then(r => r.json()), fetch('data/questions.json').then(r => r.json())]);
     this.world = w; this.questions = qd.questions; this.dataVersion = qd.data_version;
-    this.qById = {}; this.questions.forEach(q => this.qById[q.id] = q);
+    this.qById = {}; this.questions.forEach(q => this.qById[q.id] = q); this.qByKid = new Set(this.questions.map(q => q.knowledge_id));
     this.ui = $('#ui'); initUI(this.ui);
     Learn.init(this.questions, this.dataVersion); Learn.startClock();
     this.buildKidEnemy();
@@ -847,7 +849,7 @@ class Game {
     const lateM = id === 'Z3-boss' && this.story; // 最後の章は、ボスのあとの場面を先に見せてから謎の答え
     if (S.boss && M && M.after && !lateM) { s.flags['solved_' + town0] = true; await say(this.lines(M.after)); }
     if (S.boss && id[0] === 'R') return this.fireClear(id);
-    if (S.boss && this.story) { await this.growthNotice(id); const N = [[PATROL, 'じゅんし', '巡視できる職場'], [MEETINGS, 'いいんかい', '衛生委員会の会議'], [CHECKUPS, 'けんしん', '健診結果の判断']].filter(([L]) => L.some(x => x.need === id)).map(([L, m, t]) => `メニューの「${m}」に、新しい${t}が増えた！（${L.filter(x => x.need === id).map(x => x.name.replace(/^第\d回\s*/, '')).join('・')}）`); if (N.length) await say(N); }
+    if (S.boss && this.story) { await this.growthNotice(id); const N = [[PATROL, 'じゅんし', '巡視できる職場'], [MEETINGS, 'いいんかい', '衛生委員会の会議'], [CHECKUPS, 'けんしん', '健診結果の判断']].filter(([L]) => L.some(x => x.need === id)).map(([L, m, t]) => `「あそびば」の「${m}」に、新しい${t}が増えた！（${L.filter(x => x.need === id).map(x => x.name.replace(/^第\d回\s*/, '')).join('・')}）`); MINIS.filter(m => m.unlock === id).forEach(m => N.push(`メニューの「あそびば」に、ミニゲーム「${m.name}」が増えた！ ${m.desc}。いつでも遊べる。`)); if (N.length) await say(N); }
     if (S.boss && this.story) { const B = this.story.bossAfter[id]; if (B) { await say(this.lines(B.lines)); if (lateM && M && M.after) { s.flags['solved_' + town0] = true; await say(this.lines(M.after)); } (B.flags || []).forEach(f => s.flags[f] = true); if (B.party) { s.party = B.party.slice(); this.field.setParty ? this.field.setParty(s.party.slice(0, 2)) : (this.field.party = s.party.slice(0, 2)); } if (B.clearReport) await this.clearReport(); if (B.cleared) s.flags.cleared = true; if (B.choice) await this.storyChoice(B.choice); if (B.roll) await this.storyFinale(B); } Sound.bgm(this.mapBgm()); return; }
     if (S.boss) { await ({ 'L1-boss': () => this.ending(), 'L2-boss': () => this.ending2(), 'L3-boss': () => this.ending3(), 'D1-boss': () => this.ending4(), 'D2-boss': () => this.ending5(), 'D3-boss': () => this.ending6(), 'P1-boss': () => this.ending7(), 'P2-boss': () => this.ending8(), 'P3-boss': () => this.ending9(), 'P4-boss': () => this.ending10(), 'H1-boss': () => this.ending11(), 'H2-boss': () => this.ending12(), 'H3-boss': () => this.ending13(), 'H4-boss': () => this.ending14(), 'H5-boss': () => this.ending15(), 'H6-boss': () => this.ending16(), 'H7-boss': () => this.ending17(), 'H8-boss': () => this.ending18(), 'F-boss': () => this.finalBoss() })[id](); Sound.bgm(this.mapBgm()); return; } // しんみりした曲などのあとは、その場所の曲にもどす
     // ホアンの確認：そのステージの五肢択一から2問（未出題を優先）
@@ -896,7 +898,7 @@ class Game {
       while (true) {
         const v = await choose('メニュー', [
           { label: 'つよさ', value: 'st' }, { label: 'なかま', value: 'nk', note: '口ぐせと覚え方' }, { label: 'とくぎ', value: 'sk' }, { label: 'ふくろ', value: 'bag' },
-          { label: 'きろく（学習）', value: 'rec' }, { label: 'にがて', value: 'weak' }, { label: 'ずかん', value: 'zk' }, { label: 'まものあて', value: 'mg', note: 'シルエットで名前当て' }, ...(this.story ? [{ label: 'じゅんし', value: 'pt', note: '職場の間違い探し' }, { label: 'いいんかい', value: 'mt', note: '衛生委員会の会議' }, { label: 'けんしん', value: 'hc', note: '健診結果の判断' }] : []), { label: 'せってい', value: 'set' }]);
+          { label: 'きろく（学習）', value: 'rec' }, { label: 'にがて', value: 'weak' }, { label: 'ずかん', value: 'zk' }, { label: 'あそびば', value: 'ab', note: 'ミニゲーム・巡視・委員会・健診' }, { label: 'せってい', value: 'set' }]);
         if (!v) break;
         if (v === 'st') await say(this.state.party.map(id => { const m = this.state.members[id]; return `${m.name}　Lv${m.lv}　HP ${m.hp}/${m.mhp}　MP ${m.mp}/${m.mmp}　こうげき ${m.atk}　まもり ${m.def}`; }).concat([`所持金 ${this.state.gold}G`]));
         if (v === 'nk') await this.mates();
@@ -905,7 +907,7 @@ class Game {
         if (v === 'rec') await this.recordScreen(); // メニューからは成長指標だけ
         if (v === 'weak') await this.weakReport(false);
         if (v === 'zk') { const z = this.state.zukan; const ks = Object.keys(z).filter(k => z[k].defeated); await say(ks.length ? ks.map(k => `${this.world.enemies[k].name}（倒した数 ${z[k].defeated}）弱点：${z[k].weak || '？（物質識別で見抜くと記録される）'}`) : 'まだ魔物を倒していない。'); }
-        if (v === 'mg') await this.monsterQuiz();
+        if (v === 'ab') await this.playground();
         if (v === 'pt') await this.patrol();
         if (v === 'mt') await this.meeting();
         if (v === 'hc') await this.meeting(CHECKUPS, 'checkup', '健康診断の結果（どれを見る？）', '未判断');
@@ -937,6 +939,27 @@ class Game {
     }
   }
   // 職場巡視（間違い探し）：解決した職場の絵から、法令に合わない所を探す
+  // あそびば：ボスを倒すと開くミニゲーム。開いたものはいつでも遊べる。巡視・委員会・健診もここにまとめる
+  miniOpen(M) { return !M.unlock || !!(this.state && this.state.cleared[M.unlock]); }
+  async playground() {
+    const s = this.state; s.miniBest = s.miniBest || {};
+    while (true) {
+      const items = [{ label: 'まものあて', value: 'mg', note: `シルエットで名前当て${s.mgBest ? `（最高 ${s.mgBest}点）` : ''}` }];
+      if (this.story) items.push({ label: 'じゅんし', value: 'pt', note: '職場の間違い探し' }, { label: 'いいんかい', value: 'mt', note: '衛生委員会の会議' }, { label: 'けんしん', value: 'hc', note: '健診結果の判断' });
+      MINIS.forEach(M => { const open = this.miniOpen(M), b = s.miniBest[M.id], st = this.world.stages[M.unlock];
+        items.push({ label: open ? M.name : '？？？', value: M.id, disabled: !open, note: open ? `${M.desc}${b ? `（最高 ${b.rank}・${b.score}点）` : ''}` : `「${st ? st.name.replace(/^立入調査の日：/, '') : M.unlock}」のボスを倒すと遊べる` }); });
+      const v = await choose('あそびば', items); if (!v) return;
+      if (v === 'mg') { await this.monsterQuiz(); continue; }
+      if (v === 'pt') { await this.patrol(); continue; }
+      if (v === 'mt') { await this.meeting(); continue; }
+      if (v === 'hc') { await this.meeting(CHECKUPS, 'checkup', '健康診断の結果（どれを見る？）', '未判断'); continue; }
+      const M = MINIS.find(m => m.id === v);
+      const r = await runMini(M, { se: n => Sound.se(n), onMiss: kid => { if (this.qByKid.has(kid)) { Learn.updateReview(kid, { correct: false }); Learn.save(); } } });
+      if (!r) { toast('途中でやめた（記録はしない）'); continue; }
+      const b = s.miniBest[v];
+      if (!b || r.score > b.score) { s.miniBest[v] = { rank: r.rank, score: r.score }; this.dirty = true; toast(`★新記録 ${r.rank}・${r.score}点`, 2200); }
+    }
+  }
   async patrol() {
     const s = this.state, P = s.patrol || (s.patrol = {});
     if (!s.flags.patrolIntro) { s.flags.patrolIntro = true; this.dirty = true; await say(this.lines([['ドクター・ミマモリ', '衛生管理者は、少なくとも《毎週1回》、作業場を巡視します。産業医の巡視は、原則《毎月1回》です。'], ['ドクター・ミマモリ', '設備や作業のしかたに、衛生上の問題がないかを見て回るのです。{n}さん、職場の絵から、おかしい所を探してみましょう。'], '（正しくできている所をタップするとミス。ミス3回で終わり。全部見つけると「満点」）'])); }

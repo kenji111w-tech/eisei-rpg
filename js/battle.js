@@ -286,7 +286,7 @@ export class Battle {
       this.e.identified = true; await this.msg(`${this.e.name}の正体を見抜いた！ 再生が止まった！`, 900); return;
     }
     await this.msg('正体を見抜け！', 400);
-    const r = await this.askQ(q, 'identify', `${skName || '物質識別'}：${this.e.name}の正体は？`);
+    const r = await this.askQ(q, 'identify', `${skName || '見抜く'}：${this.e.name}の正体は？`);
     if (r.correct) { this.e.identified = true; z.identified = true; z.weak = this.e.weak; await this.msg(`見抜いた！ 弱点は「${this.e.weak}」。再生が止まった！`, 1100); }
     else await this.msg('見抜けなかった……。', 700);
   }

@@ -16,7 +16,10 @@
 - 個人的な事情は、公開リポジトリに書かない。
 
 ## 3. 今の状態
-- 2026-12-06 ストア提出の準備：版はまだ 0.3.x（問題の照合が終わったら 1.0.0）。「試作品」の表示をやめ、タイトルに「非公式の学習アプリ」、版の情報に免責とプライバシーの説明。スマホアプリ版 native/（Capacitor 8、アプリIDは仮）と GitHub Actions（apps.yml：iOSシミュレータ・Android debug APK）。アプリ版は縦向き固定（Info.plist・AndroidManifest）。privacy.html（運営者名・連絡先・制定日は空欄）、docs/STORE.md（ストア掲載文の下書き）。共通の修正：呪文の択数表示、名前は8文字まで、《》が続くときは「、」で区切る（ui.js）、試験のしくみの問題は模試に出さない（exam.js）。ストア画像は tools/store_shots_raw.py → store_shots_frame.py。
+- 2026-12-06 夜：4本の最終テスト（テスト係）を終えて指摘を直した。ストアに出す準備は、運営者の情報と申請の操作以外そろった。
+  - 共通：戦闘の状況問題は、いま戦っている魔物の台詞だけ。ボスの予告で手下の台詞を使うときは見出しに「（〇〇の手口）」。振り返りは元の話し手のまま。アプリ版で「書き出してから上書き」は共有シートで保存。iOS は iPhone 専用（TARGETED_DEVICE_FAMILY=1）、MARKETING_VERSION／versionName は 1.0.0、Info.plist に ITSAppUsesNonExemptEncryption=false。《》の区切りは元データ側で「》、《」（ui.js の自動置き換えはやめた）。ストアのキーワードから「過去問」を外した。
+  - 残り（ユーザーが決めること）：privacy.html の運営者名・連絡先・制定日、価格、アプリID（今は仮）、Apple Developer／Google Play の登録と申請。PrivacyInfo.xcprivacy はプラグイン側の分で足りるか、提出時に Xcode で確かめる。
+- 2026-12-06 ストア提出の準備：版 1.0.0（全1094問を公式資料などと照合して verified）。「試作品」の表示をやめ、タイトルに「非公式の学習アプリ」、版の情報に免責とプライバシーの説明。スマホアプリ版 native/（Capacitor 8、アプリIDは仮）と GitHub Actions（apps.yml：iOSシミュレータ・Android debug APK）。アプリ版は縦向き固定（Info.plist・AndroidManifest）。privacy.html（運営者名・連絡先・制定日は空欄）、docs/STORE.md（ストア掲載文の下書き）。共通の修正：呪文の択数表示、名前は8文字まで、《》が続くときは「、」で区切る（ui.js）、試験のしくみの問題は模試に出さない（exam.js）。ストア画像は tools/store_shots_raw.py → store_shots_frame.py。
 - 問題の照合：tools/eisei_q.py の REVIEWED に、docs/FACTS.md と照合を終えた eq ファイル名を入れると verified になる。
 - 2026-12-05 バグ洗い出し：模試の確認（採点・中断・やめる）が模試画面の裏に隠れていたのを修正（css .exam ~ .menu）。練習模試に「やめる」（記録しない）。名前入力・見た目選びの「もどる」はタイトルへ。メニューがスクロールできるときは「▼ 下にもあります」を出す。
 - 0.3.9：メニューに「あそびば」を追加し、まものあて・じゅんし・いいんかい・けんしんをここにまとめた。ミニゲーム3種（選任の人数しわけ K1-boss／有害物質の神経衰弱 Y1-boss／事務所の基準チェック K3-boss）。共通エンジン js/mini.js は乙4・運管と同じもの（直すときは全リポジトリにコピーする）。中身は js/minidata.js。衛生管理者の人数は安衛則第7条（e-Govで確認）。

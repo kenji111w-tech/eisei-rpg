@@ -1,0 +1,12 @@
+{
+  "appId": "jp.eiseirpg.app",
+  "appName": "衛生管理者RPG",
+  "webDir": "www",
+  "backgroundColor": "#0a1712",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never", "backgroundColor": "#0a1712" },
+  "plugins": {
+    "SplashScreen": { "launchAutoHide": false, "backgroundColor": "#0a1712", "showSpinner": false },
+    "StatusBar": { "style": "DARK", "backgroundColor": "#0a1712", "overlaysWebView": false }
+  }
+}

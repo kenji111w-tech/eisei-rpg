@@ -2,7 +2,7 @@
 # 問題文はすべて自作。過去の公表問題は傾向の参考にとどめ、文章は使わない
 import json, sys, os, glob
 H = os.path.dirname(os.path.abspath(__file__))
-DV = '2026.11.22-proto'
+DV = '2026.12.06'
 SRC = {
     'SEIRI': ('労働生理（試験科目。内容は一般的な生理学の知識）', 'https://www.exam.or.jp/', '試験科目：労働生理'),
     'ANEI12': ('労働安全衛生法（e-Gov法令検索）', 'https://laws.e-gov.go.jp/law/347AC0000000057', '労働安全衛生法 第12条、労働安全衛生法施行令 第4条'),
@@ -37,7 +37,7 @@ for p in sorted(glob.glob(os.path.join(H, 'eq_*.py'))):
     n0 = len(Q); exec(open(p).read())
     for x in Q[n0:]: x['_src'] = os.path.basename(p)[3:-3]
 # 公式資料（docs/FACTS.md）と照合をすませたファイル（eq_〇〇.py の〇〇）。新しく足した問題は、照合してから入れる
-REVIEWED = {'00_tutorial', 'K1', 'K2', 'K3', 'K4', 'Z1', 'Z2', 'Z3', 'S1', 'S2', 'S3', 'S4', 'E1', 'E2', 'E3', 'E4'}
+REVIEWED = {'00_tutorial', 'K1', 'K2', 'K3', 'K4', 'Z1', 'Z2', 'Z3', 'S1', 'S2', 'S3', 'S4', 'E1', 'E2', 'E3', 'E4', 'Y1', 'Y2', 'Y3', 'Y4', 'ZZ_bossid', 'ZZ_0mock', 'ZZ_mock1', 'ZZ_mock2', 'ZZ_mock3', 'ZZ_mock4', 'ZZ_mock5', 'ZZ_mock6'}
 for x in Q:
     if x.pop('_src') in REVIEWED: x.update(review_status='verified', checked_by='Claude（docs/FACTS.md の公式資料と照合）', checked_date='2026-12-06')
 # 模試専用問題の分野名（topic）は、同じ知識の冒険の問題からもらう

@@ -820,10 +820,10 @@ class Game {
     }
     if (S.boss) { // ボス戦の前の作戦会議：この町で学んだ要点とボスの弱点の手がかり
       const town = id.split('-')[0];
-      const pts = Object.entries(this.world.stages).filter(([k, X]) => k.startsWith(town + '-') && !X.boss).map(([, X]) => X.core ? X.core[0][1] : X.lesson[X.lesson.length - 1][1]);
+      const pts = Object.entries(this.world.stages).filter(([k, X]) => k.startsWith(town + '-') && !X.boss).map(([, X]) => X.core ? X.core[0] : X.lesson[X.lesson.length - 1]); // [話す人, 台詞] のまま
       const E = this.world.enemies[S.enemy];
       const c = await choose(`${G}「ボスに挑む前に、作戦会議をしますか？」`, [{ label: '作戦会議をする', value: 1 }, { label: 'すぐに挑む', value: 2 }], { cancel: false });
-      if (c === 1) await say([[G, 'この職場で学んだことを振り返りましょう。']].concat(pts.map(p => [G, hl(p)])).concat([[G, `${E.name}の弱点は「${E.weak}」に関わる知識のはずです。予告が出たら、落ち着いて思い出しましょう。`]]));
+      if (c === 1) await say([[G, 'この職場で学んだことを振り返りましょう。']].concat(pts.map(p => [p[0] || G, hl(p[1])])).concat([[G, `${E.name}の弱点は「${E.weak}」に関わる知識のはずです。予告が出たら、落ち着いて思い出しましょう。`]]));
     }
     if (id === 'F-4') Sound.bgm('sad'); // 老師の告白
     Learn.subject = this.subjectOf(id);
@@ -1264,7 +1264,7 @@ class Game {
     if (p.error) return say(p.error);
     const ok = await choose('この内容で上書きしますか？\n' + p.summary, [{ label: '先に今のデータを書き出してから上書き', value: 'bk' }, { label: '上書きする', value: 'ow' }]);
     if (!ok) return;
-    if (ok === 'bk') { const a = el('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = `eiseirpg-before-import-${studyDay()}.json`; document.body.appendChild(a); a.click(); a.remove(); }
+    if (ok === 'bk') { const fn = `eiseirpg-before-import-${studyDay()}.json`; if (isNative()) await shareBackupFile(fn, text); else { const a = el('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = fn; document.body.appendChild(a); a.click(); a.remove(); } }
     const held = Learn.applyImport(p.ok);
     await say([`読み込みました。${held ? `問題データにない記録 ${held}件は「保留」にしました。` : ''}`, 'タイトルにもどります。']);
     return 'reset';

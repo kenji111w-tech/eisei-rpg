@@ -34,7 +34,12 @@ def ident(enemy, town, stage, kid, text, ch, ans, expl, ce, src='SEIRI', ref=Non
     if ref: Q[-1]['legal_reference'] = ref
 
 for p in sorted(glob.glob(os.path.join(H, 'eq_*.py'))):
-    exec(open(p).read())
+    n0 = len(Q); exec(open(p).read())
+    for x in Q[n0:]: x['_src'] = os.path.basename(p)[3:-3]
+# 公式資料（docs/FACTS.md）と照合をすませたファイル（eq_〇〇.py の〇〇）。新しく足した問題は、照合してから入れる
+REVIEWED = set()
+for x in Q:
+    if x.pop('_src') in REVIEWED: x.update(review_status='verified', checked_by='Claude（docs/FACTS.md の公式資料と照合）', checked_date='2026-12-06')
 # 模試専用問題の分野名（topic）は、同じ知識の冒険の問題からもらう
 TOPIC = {}
 for x in Q:

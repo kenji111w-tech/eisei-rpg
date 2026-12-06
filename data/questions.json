@@ -32,12 +32,12 @@
    "source_title": "労働安全衛生法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347AC0000000057",
    "legal_reference": "労働安全衛生法 第12条、労働安全衛生法施行令 第4条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -71,12 +71,12 @@
    "source_title": "衛生管理者試験の案内（安全衛生技術試験協会）",
    "source_url": "https://www.exam.or.jp/",
    "legal_reference": "試験の合格基準（科目ごと40%以上・合計60%以上）",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -6670,12 +6670,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生法 第12条、施行令 第4条、労働安全衛生規則 第2条・第7条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -6709,12 +6709,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生法 第12条、施行令 第4条、労働安全衛生規則 第2条・第7条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -6732,7 +6732,7 @@
    "question": "クウセキ・マネキンが数える。「常時600人の事業場なら、衛生管理者は1人で十分さ……」",
    "choices": [
     "500人をこえ1,000人までは3人以上",
-    "常時600人なら、1人選べば十分",
+    "常時600人の事業場なら、1人選べば十分",
     "常時600人なら、6人以上が必要"
    ],
    "answer": 0,
@@ -6748,12 +6748,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生法 第12条、施行令 第4条、労働安全衛生規則 第2条・第7条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -6787,12 +6787,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生法 第12条、施行令 第4条、労働安全衛生規則 第2条・第7条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -6830,12 +6830,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生法 第12条、施行令 第4条、労働安全衛生規則 第2条・第7条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -6873,12 +6873,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生法 第12条、施行令 第4条、労働安全衛生規則 第2条・第7条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -6916,12 +6916,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生法 第12条、施行令 第4条、労働安全衛生規則 第2条・第7条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -6959,12 +6959,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生法 第12条、施行令 第4条、労働安全衛生規則 第2条・第7条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -7002,12 +7002,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生法 第12条、施行令 第4条、労働安全衛生規則 第2条・第7条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -7025,8 +7025,8 @@
    "question": "クウセキ・マネキンは、空っぽの役人席にすわり、だれも選ばせない……。この魔物がじゃまするルールは？",
    "choices": [
     "衛生管理者の選任",
-    "血液の凝固",
-    "体温調節"
+    "血液が固まるしくみ",
+    "体温を一定に保つしくみ"
    ],
    "answer": 0,
    "shuffle": "all",
@@ -7041,12 +7041,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生法 第12条、施行令 第4条、労働安全衛生規則 第2条・第7条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -7080,12 +7080,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第7条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -7119,12 +7119,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第11条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -7158,12 +7158,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第7条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -7197,12 +7197,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第7条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -7240,12 +7240,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第11条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -7283,12 +7283,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第7条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -7326,12 +7326,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第7条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -7369,12 +7369,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第7条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -7412,12 +7412,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第7条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -7451,12 +7451,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第7条・第11条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -7490,12 +7490,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生法 第13条、施行令 第5条、労働安全衛生規則 第13条・第15条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -7513,7 +7513,7 @@
    "question": "ハタラカナイ・ドクターがあくびする。「産業医の巡視は、毎週1回なのさ……面倒だなあ」",
    "choices": [
     "少なくとも毎月1回（条件つきで2か月）",
-    "産業医の巡視は、毎週1回",
+    "産業医の巡視は、少なくとも毎週1回が必要",
     "産業医の巡視は、年に1回でよい"
    ],
    "answer": 0,
@@ -7529,12 +7529,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生法 第13条、施行令 第5条、労働安全衛生規則 第13条・第15条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -7568,12 +7568,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生法 第13条、施行令 第5条、労働安全衛生規則 第13条・第15条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -7607,12 +7607,12 @@
    "source_title": "労働安全衛生法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347AC0000000057",
    "legal_reference": "労働安全衛生法 第13条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -7650,12 +7650,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生法 第13条、施行令 第5条、労働安全衛生規則 第13条・第15条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -7693,12 +7693,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第15条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -7736,12 +7736,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生法 第13条、施行令 第5条、労働安全衛生規則 第13条・第15条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -7779,12 +7779,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生法 第13条、施行令 第5条、労働安全衛生規則 第13条・第15条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -7822,12 +7822,12 @@
    "source_title": "労働安全衛生法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347AC0000000057",
    "legal_reference": "労働安全衛生法 第13条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -7845,8 +7845,8 @@
    "question": "ハタラカナイ・ドクターは、白衣を着ているのに巡視も勧告もしない……。この魔物がじゃまするルールは？",
    "choices": [
     "産業医の選任と職務",
-    "衛生推進者",
-    "血液型"
+    "衛生推進者の氏名の周知",
+    "血液型と輸血のしくみ"
    ],
    "answer": 0,
    "shuffle": "all",
@@ -7861,12 +7861,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生法 第13条、施行令 第5条、労働安全衛生規則 第13条・第15条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -7900,12 +7900,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生法 第12条の2、労働安全衛生規則 第12条の2〜第12条の4",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -7939,12 +7939,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第23条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -7962,7 +7962,7 @@
    "question": "ヒラカズ・イインカイが言う。「総括安全衛生管理者は、どの業種でも常時50人以上で選ぶのさ……」",
    "choices": [
     "業種により100・300・1,000人以上",
-    "どの業種でも、常時50人以上で選ぶ",
+    "どの業種でも、常時50人以上になったら選ぶ",
     "どの業種でも、常時10人以上で選ぶ"
    ],
    "answer": 0,
@@ -7978,12 +7978,12 @@
    "source_title": "労働安全衛生法施行令（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347CO0000000318",
    "legal_reference": "労働安全衛生法施行令 第2条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -8017,12 +8017,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第23条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -8060,12 +8060,12 @@
    "source_title": "労働安全衛生法施行令（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347CO0000000318",
    "legal_reference": "労働安全衛生法 第18条、施行令 第9条、労働安全衛生規則 第23条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -8103,12 +8103,12 @@
    "source_title": "労働安全衛生法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347AC0000000057",
    "legal_reference": "労働安全衛生法 第17条第4項・第18条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -8146,12 +8146,12 @@
    "source_title": "労働安全衛生法施行令（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347CO0000000318",
    "legal_reference": "労働安全衛生法施行令 第2条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -8189,12 +8189,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第12条の2〜第12条の4",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -8232,12 +8232,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第23条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -8271,12 +8271,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生法 第18条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -8310,12 +8310,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第43条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -8349,12 +8349,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第43条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -8388,12 +8388,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第44条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -8427,12 +8427,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第43条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -8470,12 +8470,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第43条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -8513,12 +8513,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第44条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -8556,12 +8556,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第44条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -8599,12 +8599,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第43条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -8642,12 +8642,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第44条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -8665,8 +8665,8 @@
    "question": "ケンシンワスレ・ネズミは、健康診断の予定表をかじって、日にちを消してしまう……。この魔物がじゃまするルールは？",
    "choices": [
     "雇入時と定期の健康診断",
-    "衛生委員会の開催",
-    "産業医の選任"
+    "衛生委員会の毎月の開催",
+    "産業医の選任と報告"
    ],
    "answer": 0,
    "shuffle": "all",
@@ -8681,12 +8681,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第44条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -8720,12 +8720,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第45条・第45条の2・第47条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -8759,12 +8759,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第45条・第45条の2・第47条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -8798,12 +8798,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第45条・第45条の2・第47条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -8837,12 +8837,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第45条・第45条の2・第47条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -8880,12 +8880,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第45条・第45条の2・第47条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -8906,7 +8906,7 @@
     "雇い入れのあと、6か月以内ごとに1回",
     "雇い入れのあと、1年以内ごとに1回",
     "雇い入れのあと、3か月以内ごとに1回",
-    "食堂で食中毒が発生したときだけ"
+    "食堂で食中毒が発生したときに、そのつど行う"
    ],
    "answer": 0,
    "shuffle": "all",
@@ -8923,12 +8923,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第45条・第45条の2・第47条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -8966,12 +8966,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第45条・第45条の2・第47条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -9009,12 +9009,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第45条・第45条の2・第47条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -9052,12 +9052,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第13条第1項第3号・第45条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -9075,7 +9075,7 @@
    "question": "シンヤギョウ・コウモリは、夜にだけ現れ、夜勤の者の健診の日をくるわせる……。この魔物がじゃまするルールは？",
    "choices": [
     "特定業務従事者の健康診断",
-    "衛生推進者の選任",
+    "小規模事業場の衛生推進者の選任",
     "総括安全衛生管理者"
    ],
    "answer": 0,
@@ -9091,12 +9091,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第45条・第45条の2・第47条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -9130,12 +9130,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第51条・第51条の2・第51条の4・第52条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -9169,12 +9169,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第51条・第51条の2・第51条の4・第52条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -9193,7 +9193,7 @@
    "choices": [
     "異常の所見があれば、3か月以内に意見を聴く",
     "異常が見つかっても、医師の意見は聴かない",
-    "異常の所見があれば、1年以内に意見を聴く"
+    "異常の所見があれば、1年以内に医師の意見を聴く"
    ],
    "answer": 0,
    "shuffle": "all",
@@ -9208,12 +9208,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第51条・第51条の2・第51条の4・第52条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -9247,12 +9247,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第51条・第51条の2・第51条の4・第52条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -9290,12 +9290,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第51条・第51条の2・第51条の4・第52条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -9333,12 +9333,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第51条・第51条の2・第51条の4・第52条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -9358,8 +9358,8 @@
     "健康診断が行われた日から3か月以内",
     "健康診断が行われた日から1年以内",
     "健康診断が行われた日から5年以内",
-    "次の定期健康診断のとき",
-    "期限はない"
+    "次の年の定期健康診断を行うときまで",
+    "期限はとくに定められていない"
    ],
    "answer": 0,
    "shuffle": "all",
@@ -9376,12 +9376,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第51条・第51条の2・第51条の4・第52条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -9419,12 +9419,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第51条・第51条の2・第51条の4・第52条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -9462,12 +9462,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第51条・第51条の2・第51条の4・第52条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -9501,12 +9501,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第51条・第51条の2・第51条の4・第52条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -9540,12 +9540,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生法 第66条の8、労働安全衛生規則 第52条の2〜第52条の7",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -9579,12 +9579,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生法 第66条の10、労働安全衛生規則 第52条の9〜第52条の21",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -9618,12 +9618,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生法 第66条の10、労働安全衛生規則 第52条の9〜第52条の21",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -9641,7 +9641,7 @@
    "question": "チョウジカン・ゾンビが言う。「ストレスチェックは、5年に1回で十分さ……」",
    "choices": [
     "ストレスチェックは、1年以内ごとに1回",
-    "ストレスチェックは、5年に1回で十分",
+    "ストレスチェックは、5年以内ごとに1回で十分",
     "ストレスチェックは、毎月1回行う"
    ],
    "answer": 0,
@@ -9657,12 +9657,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生法 第66条の10、労働安全衛生規則 第52条の9〜第52条の21",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -9700,12 +9700,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生法 第66条の8、労働安全衛生規則 第52条の2〜第52条の7",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -9732,7 +9732,7 @@
    "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
-   "explanation": "1年以内ごとに1回。実施者は医師・保健師など。結果は本人へ、同意なく事業者に提供しない。",
+   "explanation": "1年以内ごとに1回（常時50人未満の事業場は当分の間努力義務）。実施者は医師・保健師など。結果は本人へ、同意なく事業者に提供しない。",
    "choice_explanations": [
     "正しい。",
     "人事権のある者は実施事務に従事できない。",
@@ -9743,12 +9743,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生法 第66条の10、労働安全衛生規則 第52条の9〜第52条の21",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -9786,12 +9786,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生法 第66条の10、労働安全衛生規則 第52条の9〜第52条の21",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -9829,12 +9829,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生法 第66条の10、労働安全衛生規則 第52条の9〜第52条の21",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -9855,7 +9855,7 @@
     "医師（産業医でなくてもよい）",
     "保健師",
     "必要な研修を修了した看護師",
-    "必要な研修を修了した公認心理師"
+    "厚生労働大臣が定める研修を修了した公認心理師"
    ],
    "answer": 0,
    "shuffle": "all",
@@ -9872,12 +9872,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生法 第66条の10、労働安全衛生規則 第52条の9〜第52条の21",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -9911,12 +9911,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生法 第66条の8、労働安全衛生規則 第52条の2〜第52条の7",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -9950,12 +9950,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第2条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -9989,12 +9989,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第2条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -10011,7 +10011,7 @@
    "difficulty": 1,
    "question": "ギュウギュウ・スライムが窓をふさいだ。「開けられる窓は、床面積の100分の1あれば十分さ……」",
    "choices": [
-    "開けられる窓は、床面積の20分の1以上",
+    "直接外気に開放できる窓は、床面積の20分の1以上",
     "開けられる窓は、床面積の100分の1で十分",
     "換気設備がなくても、窓は要らない"
    ],
@@ -10028,12 +10028,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第3条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -10067,12 +10067,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第4条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -10110,12 +10110,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第2条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -10153,12 +10153,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第3条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -10196,12 +10196,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第3条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -10239,12 +10239,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第4条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -10282,12 +10282,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第2条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -10321,12 +10321,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第2条・第3条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -10360,12 +10360,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第5条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -10399,12 +10399,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第5条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -10438,12 +10438,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第7条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -10477,12 +10477,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第9条の2",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -10520,12 +10520,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第5条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -10563,12 +10563,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第5条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -10595,7 +10595,7 @@
    "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
-   "explanation": "2か月以内ごとに1回。記録は3年間保存。",
+   "explanation": "2か月以内ごとに1回（一定の条件では一部の項目を季節ごとにできる）。記録は3年間保存。",
    "choice_explanations": [
     "正しい。",
     "誤り。",
@@ -10606,12 +10606,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第7条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -10631,7 +10631,7 @@
     "使用開始後、最初の6月1日〜9月30日の間に1回",
     "使用を開始する前に、1回だけ測定する",
     "使用を開始してから、毎月1回測定する",
-    "使用開始後、最初の冬の期間に1回測定する",
+    "使用開始後、最初に来る12月〜2月の間に1回測定する",
     "建築や修繕のあとも、測定は必要ない"
    ],
    "answer": 0,
@@ -10649,12 +10649,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第7条の2",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -10673,7 +10673,7 @@
    "choices": [
     "冷却塔・冷却水の水管・加湿装置の清掃は、3年以内ごとに1回行えばよい",
     "冷却塔と加湿装置の汚れの点検は、使用開始時と使用後1か月以内ごとに行う",
-    "加湿装置の排水受けの汚れも、1か月以内ごとに点検する",
+    "空気調和設備内の排水受けの汚れも、1か月以内ごとに点検する",
     "機械換気設備は、2か月以内ごとに1回点検する",
     "機械換気設備の点検の結果は、3年間保存する"
    ],
@@ -10692,12 +10692,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第9条・第9条の2",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -10731,12 +10731,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第5条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -10770,12 +10770,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第10条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -10809,12 +10809,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第10条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -10848,12 +10848,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第15条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -10887,12 +10887,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第6条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -10910,7 +10910,7 @@
    "question": "事務所の作業面の照度の基準として、正しいものはどれか。",
    "choices": [
     "一般的な事務作業は300ルクス以上、付随的な事務作業は150ルクス以上",
-    "一般的な事務作業は150ルクス以上、付随的な事務作業は70ルクス以上",
+    "一般的な事務作業は150ルクス以上、付随的な事務作業は70ルクス以上とする",
     "一般的な事務作業は1,000ルクス以上",
     "すべての事務作業で50ルクス以上",
     "照度の基準はない"
@@ -10930,12 +10930,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第10条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -10973,12 +10973,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第15条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -11016,12 +11016,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第10条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -11040,7 +11040,7 @@
    "choices": [
     "換気設備を設け、燃焼器具は毎日、異常の有無を点検する",
     "燃焼器具を使う事務室にも、換気設備は必要ない",
-    "燃焼器具は、1年以内ごとに1回点検すればよい",
+    "燃焼器具の異常の有無は、1年以内ごとに1回点検すればよい",
     "燃焼器具は、事務室では一切使用してはならない",
     "燃焼器具の点検は、こわれたときだけ行えばよい"
    ],
@@ -11059,12 +11059,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第6条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -11102,12 +11102,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第15条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -11141,12 +11141,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第10条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -11180,12 +11180,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第17条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -11219,12 +11219,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第17条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -11258,12 +11258,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第21条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -11297,12 +11297,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第21条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -11340,12 +11340,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第17条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -11383,12 +11383,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第21条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -11426,12 +11426,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第17条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -11469,12 +11469,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第21条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -11512,12 +11512,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第17条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -11551,12 +11551,12 @@
    "source_title": "事務所衛生基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000043",
    "legal_reference": "事務所衛生基準規則 第17条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -11590,12 +11590,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第32条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -11629,12 +11629,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第34条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -11668,12 +11668,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第35条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -11707,12 +11707,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第41条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -11750,12 +11750,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第34条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -11793,12 +11793,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第32条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -11836,12 +11836,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第35条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -11879,12 +11879,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第41条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -11922,12 +11922,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第34条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -11961,12 +11961,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第32条・第34条・第35条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -12000,12 +12000,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第36条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -12039,12 +12039,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第36条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -12078,12 +12078,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第37条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -12117,12 +12117,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第32条の3",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -12160,12 +12160,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第36条・第37条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -12183,7 +12183,7 @@
    "question": "割増賃金について、正しいものはどれか。",
    "choices": [
     "月60時間をこえる時間外労働は、5割以上の割増賃金",
-    "時間外労働の割増賃金の率は、1割以上であればよい",
+    "時間外労働の割増賃金の率は、1割以上であればそれでよい",
     "深夜業とは、午後8時から午前8時までの労働をいう",
     "深夜業には、割増賃金を支払う必要はない",
     "何時間働いても、時間外の割増率は2割5分のまま"
@@ -12203,12 +12203,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第37条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -12246,12 +12246,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第32条の2・第32条の3",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -12289,12 +12289,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第37条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -12332,12 +12332,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第36条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -12355,7 +12355,7 @@
    "question": "ザンギョウ・ムカデは、何本もの足で、終わらない残業の地下道を作り続ける……。この魔物がじゃまするルールは？",
    "choices": [
     "時間外労働（36協定）と割増賃金",
-    "休養室・休養所の男女別の設置",
+    "常時50人以上の事業場の休養室の男女別の設置",
     "小規模の事業場の衛生推進者"
    ],
    "answer": 0,
@@ -12371,12 +12371,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第36条・第37条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -12410,12 +12410,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第39条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -12449,12 +12449,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第39条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -12488,12 +12488,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第39条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -12527,12 +12527,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第39条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -12550,7 +12550,7 @@
    "question": "年次有給休暇について、正しいものはどれか（週の所定労働日数が通常の労働者）。",
    "choices": [
     "6か月継続勤務し8割以上出勤した者には、10労働日を与える",
-    "雇入れの日から1年継続勤務しないと、年休は与えなくてよい",
+    "雇入れの日から1年間継続勤務しないと、年休は与えなくてもよい",
     "全労働日の5割以上出勤すれば、年次有給休暇を与える",
     "年休の日数は、勤続年数にかかわらず毎年10日である",
     "年次有給休暇の権利は、5年で時効により消滅する"
@@ -12570,12 +12570,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第39条・第115条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -12593,7 +12593,7 @@
    "question": "年次有給休暇の時季指定について、正しいものはどれか。",
    "choices": [
     "年10日以上の者には、5日を時季指定して1年以内に取らせる",
-    "すべての労働者に、毎年10日を使用者が指定して取得させる",
+    "すべての労働者に、毎年10日を使用者が時季指定して取得させる",
     "使用者は、年次有給休暇の時季を指定してはならない",
     "年5日の取得義務は、管理監督者には適用されない",
     "年5日の取得義務は、3年以内に果たせばよい"
@@ -12613,12 +12613,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第39条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -12656,12 +12656,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第39条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -12681,7 +12681,7 @@
     "労使協定を結べば、年5日以内に限り時間単位で与えられる",
     "労使協定がなくても、何日でも時間単位で与えてよい",
     "年次有給休暇を時間単位で与えることは、一切できない",
-    "労使協定を結べば、年20日まで時間単位で与えられる",
+    "労使協定を結べば、年20日までは時間単位で与えることができる",
     "時間単位の年休は、使用者が一方的に決めて与えてよい"
    ],
    "answer": 0,
@@ -12699,12 +12699,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第39条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -12742,12 +12742,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第39条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -12781,12 +12781,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第39条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -12820,12 +12820,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第65条〜第68条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -12859,12 +12859,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第65条〜第68条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -12898,12 +12898,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第65条〜第68条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -12937,12 +12937,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第89条・第90条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -12980,12 +12980,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第65条〜第68条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -13023,12 +13023,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第65条〜第68条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -13066,12 +13066,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第65条〜第68条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -13090,7 +13090,7 @@
    "choices": [
     "常時10人以上なら、作成して所轄労働基準監督署長に届け出る",
     "就業規則は、常時50人以上の事業場だけが作成すればよい",
-    "就業規則の作成には、労働者の過半数代表の同意が必要である",
+    "就業規則の作成・変更には、労働者の過半数代表の同意が必要である",
     "就業規則を変更したときは、届け出なくてもよい",
     "就業規則は、作成すれば労働者に知らせなくてもよい"
    ],
@@ -13109,12 +13109,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第89条・第90条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -13132,7 +13132,7 @@
    "question": "生理日の休暇について、正しいものはどれか。",
    "choices": [
     "生理日の就業が著しく困難な女性が請求したら、就業させない",
-    "生理日の休暇は、医師の診断書がなければ与えなくてよい",
+    "生理日の休暇は、医師の診断書の提出がなければ与えなくてよい",
     "生理日の休暇は、1年に1日だけ与えればよい",
     "生理日の休暇は、請求がなくても必ず全員に与える",
     "労働基準法には、生理日の休暇の規定はない"
@@ -13152,12 +13152,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第68条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -13191,12 +13191,12 @@
    "source_title": "労働基準法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労働基準法 第65条〜第68条・第89条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -26909,12 +26909,12 @@
    "source_title": "労働安全衛生法施行令（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347CO0000000318",
    "legal_reference": "安衛令第6条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -26939,7 +26939,7 @@
    "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
-   "explanation": "免許が必要なのは高圧室内・エックス線・ガンマ線透過写真撮影の作業主任者。有機溶剤は技能講習。",
+   "explanation": "有害業務の作業主任者で免許が必要なのは、高圧室内・エックス線・ガンマ線透過写真撮影の3つ。有機溶剤は技能講習。",
    "choice_explanations": [
     "正しい。",
     "技能講習。",
@@ -26948,12 +26948,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "安衛則別表第一",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -26987,12 +26987,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "安衛則別表第一",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -27026,12 +27026,12 @@
    "source_title": "労働安全衛生法施行令（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347CO0000000318",
    "legal_reference": "安衛令第6条第21号",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -27052,7 +27052,7 @@
     "粉じんを発散する場所での粉じん作業",
     "著しい騒音を発する場所での騒音作業",
     "空気を送りながら水中で行う潜水業務",
-    "パソコンなどを使って行う情報機器作業"
+    "事務所でパソコンなどを使って行う情報機器作業"
    ],
    "answer": 0,
    "shuffle": "all",
@@ -27069,12 +27069,12 @@
    "source_title": "労働安全衛生法施行令（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347CO0000000318",
    "legal_reference": "安衛令第6条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -27095,13 +27095,13 @@
     "有機溶剤作業主任者",
     "特定化学物質作業主任者",
     "鉛作業主任者",
-    "酸素欠乏危険作業主任者"
+    "酸素欠乏・硫化水素危険作業主任者"
    ],
    "answer": 0,
    "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
-   "explanation": "免許＝高圧室内作業主任者・エックス線作業主任者・ガンマ線透過写真撮影作業主任者。ほかは技能講習。",
+   "explanation": "有害業務の作業主任者で免許が必要なのは、高圧室内・エックス線・ガンマ線透過写真撮影の3つ。選択肢のほかの作業主任者は技能講習。",
    "choice_explanations": [
     "正しい。",
     "技能講習。",
@@ -27112,12 +27112,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "安衛則別表第一",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -27155,12 +27155,12 @@
    "source_title": "労働安全衛生法施行令（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347CO0000000318",
    "legal_reference": "安衛令第6条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -27181,7 +27181,7 @@
     "高圧室内作業主任者 ― 免許",
     "鉛作業主任者 ― 技能講習",
     "石綿作業主任者 ― 技能講習",
-    "有機溶剤作業主任者 ― 技能講習"
+    "特定化学物質作業主任者 ― 技能講習"
    ],
    "answer": 0,
    "shuffle": "all",
@@ -27198,12 +27198,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "安衛則別表第一",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -27220,7 +27220,7 @@
    "difficulty": 1,
    "question": "作業主任者の選任が必要な作業として、正しいものの組み合わせはどれか。",
    "choices": [
-    "酸素欠乏危険場所の作業・四アルキル鉛等業務",
+    "酸素欠乏危険場所の作業・屋内での一定の鉛業務",
     "粉じんを発散する作業・著しい騒音を発する作業",
     "パソコンを使う情報機器作業・重量物の取扱い",
     "水中で行う潜水業務・振動工具を使う取扱い",
@@ -27230,7 +27230,7 @@
    "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
-   "explanation": "酸欠・四アルキル鉛は作業主任者が必要。",
+   "explanation": "酸素欠乏危険作業主任者・鉛作業主任者の選任が必要。粉じん・騒音・情報機器・重量物・潜水・振動・暑熱寒冷には作業主任者の定めがない。",
    "choice_explanations": [
     "正しい。",
     "不要。",
@@ -27241,12 +27241,12 @@
    "source_title": "労働安全衛生法施行令（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347CO0000000318",
    "legal_reference": "安衛令第6条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -27280,12 +27280,12 @@
    "source_title": "労働安全衛生法施行令（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347CO0000000318",
    "legal_reference": "労働安全衛生法施行令 第6条・第16条・第17条・別表第三",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -27319,12 +27319,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "安衛則第36条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -27358,12 +27358,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "安衛則第36条第26号",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -27397,12 +27397,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "安衛則第38条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -27436,12 +27436,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "安衛則第36条第28号",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -27479,12 +27479,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "安衛則第36条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -27522,12 +27522,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "安衛則第36条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -27565,12 +27565,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "安衛則第38条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -27587,7 +27587,7 @@
    "difficulty": 1,
    "question": "特別教育が必要な業務の組み合わせとして、正しいものはどれか。",
    "choices": [
-    "潜水作業者への送気の調節のためのバルブ等の操作・四アルキル鉛等業務",
+    "潜水作業者への送気の調節のためのバルブ等の操作・酸素欠乏危険場所の作業",
     "屋内作業場で有機溶剤を取り扱う業務・特定化学物質を取り扱う業務",
     "著しい騒音を発する場所での作業・チェーンソーなど振動工具の取扱い",
     "パソコンなどを使う情報機器作業・腰に負担のかかる重量物の取扱い",
@@ -27597,7 +27597,7 @@
    "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
-   "explanation": "送気調節（第23号）・四アルキル鉛等業務（第25号）。",
+   "explanation": "潜水作業者への送気の調節（安衛則第36条第23号）・酸素欠乏危険作業（第26号）。",
    "choice_explanations": [
     "正しい。",
     "定めなし。",
@@ -27608,12 +27608,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "安衛則第36条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -27651,12 +27651,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "安衛令第6条・安衛則第36条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -27690,12 +27690,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "労働安全衛生規則 第36条（特別教育）・第38条（記録の保存）・別表第一",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -27729,12 +27729,12 @@
    "source_title": "労働安全衛生法施行令（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347CO0000000318",
    "legal_reference": "安衛令第16条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -27768,12 +27768,12 @@
    "source_title": "労働安全衛生法施行令（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347CO0000000318",
    "legal_reference": "安衛令第17条・別表第三",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -27807,12 +27807,12 @@
    "source_title": "労働安全衛生法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347AC0000000057",
    "legal_reference": "安衛法第56条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -27829,7 +27829,7 @@
    "difficulty": 1,
    "question": "ヤミセイゾウ・ゴーレムがうなる。「黄りんマッチは、子どものおもちゃにぴったりなのだ！」",
    "choices": [
-    "黄りんマッチは、製造・使用などが禁止",
+    "黄りんマッチは、製造・輸入・使用などが禁止",
     "黄りんマッチは、子どものおもちゃによい",
     "黄りんマッチは、許可があれば作れる"
    ],
@@ -27846,12 +27846,12 @@
    "source_title": "労働安全衛生法施行令（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347CO0000000318",
    "legal_reference": "安衛令第16条第1号",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -27889,12 +27889,12 @@
    "source_title": "労働安全衛生法施行令（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347CO0000000318",
    "legal_reference": "安衛令第16条・第17条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -27932,12 +27932,12 @@
    "source_title": "労働安全衛生法施行令（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347CO0000000318",
    "legal_reference": "安衛令第17条・別表第三",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -27957,7 +27957,7 @@
     "試験研究のためなら、都道府県労働局長の許可を受けて製造できる",
     "試験研究のためであっても、どんな場合も絶対に製造できない",
     "厚生労働大臣に届け出をすれば、だれでも自由に製造できる",
-    "国内での製造は禁止されているが、外国からの輸入は自由である",
+    "国内での製造は禁止されているが、外国からの輸入ならば自由である",
     "所轄の労働基準監督署長の許可を受ければ、製造できる"
    ],
    "answer": 0,
@@ -27975,12 +27975,12 @@
    "source_title": "労働安全衛生法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347AC0000000057",
    "legal_reference": "安衛法第55条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -28018,12 +28018,12 @@
    "source_title": "労働安全衛生法施行令（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347CO0000000318",
    "legal_reference": "安衛令別表第三",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -28061,12 +28061,12 @@
    "source_title": "労働安全衛生法施行令（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347CO0000000318",
    "legal_reference": "安衛令第16条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -28100,12 +28100,12 @@
    "source_title": "労働安全衛生法施行令（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347CO0000000318",
    "legal_reference": "労働安全衛生法施行令 第6条・第16条・第17条・別表第三",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -28139,12 +28139,12 @@
    "source_title": "労働安全衛生法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347AC0000000057",
    "legal_reference": "安衛法第57条・第57条の2",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -28178,12 +28178,12 @@
    "source_title": "労働安全衛生法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347AC0000000057",
    "legal_reference": "安衛法第57条の3",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -28217,12 +28217,12 @@
    "source_title": "有機溶剤中毒予防規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000036",
    "legal_reference": "有機溶剤中毒予防規則 第20条・第21条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -28239,8 +28239,8 @@
    "difficulty": 1,
    "question": "ラベルナシ・ボトルがにやり。「防毒マスクは、検定なんか受けていなくても売っていいのさ……」",
    "choices": [
-    "防毒マスクは、型式検定に合格したもの",
-    "検定を受けていない防毒マスクも売ってよい",
+    "有機ガス用などの防毒マスクは、型式検定に合格したもの",
+    "検定を受けていない防毒マスクも、自由に売ってよい",
     "防毒マスクは、手作りのものがよい"
    ],
    "answer": 0,
@@ -28256,12 +28256,12 @@
    "source_title": "労働安全衛生法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347AC0000000057",
    "legal_reference": "安衛法第44条の2",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -28292,19 +28292,19 @@
    "choice_explanations": [
     "正しい。",
     "文書（電子も可）で交付。",
-    "誤り。",
+    "事業場内で容器に入れて保管するときも、名称などの明示が必要。",
     "書く。",
     "誤り。"
    ],
    "source_title": "労働安全衛生法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347AC0000000057",
    "legal_reference": "安衛法第57条・第57条の2",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -28342,12 +28342,12 @@
    "source_title": "労働安全衛生法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347AC0000000057",
    "legal_reference": "安衛法第57条の3",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -28385,12 +28385,12 @@
    "source_title": "有機溶剤中毒予防規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000036",
    "legal_reference": "有機溶剤中毒予防規則 第20条・第21条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -28410,7 +28410,7 @@
     "防じんマスク",
     "保護めがね",
     "安全靴",
-    "耳栓",
+    "耳栓などの防音保護具",
     "作業用手袋"
    ],
    "answer": 0,
@@ -28428,12 +28428,12 @@
    "source_title": "労働安全衛生法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347AC0000000057",
    "legal_reference": "安衛法第44条の2",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -28471,12 +28471,12 @@
    "source_title": "労働安全衛生規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "安衛則第12条の5",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -28510,12 +28510,12 @@
    "source_title": "労働安全衛生法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347AC0000000057",
    "legal_reference": "労働安全衛生法 第44条の2・第55条・第56条・第57条・第57条の2・第57条の3",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -28549,12 +28549,12 @@
    "source_title": "有機溶剤中毒予防規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000036",
    "legal_reference": "有機則第25条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -28572,7 +28572,7 @@
    "question": "ペンキヌリ・ゴーストが言う。「有機溶剤の作業環境測定の記録は、1年で捨てていいのさ……」",
    "choices": [
     "測定は6か月ごと、記録は3年間保存",
-    "測定の記録は、1年で捨ててよい",
+    "測定の記録は、1年たったら捨ててよい",
     "測定の記録は、30年間保存する"
    ],
    "answer": 0,
@@ -28588,12 +28588,12 @@
    "source_title": "有機溶剤中毒予防規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000036",
    "legal_reference": "有機則第28条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -28627,12 +28627,12 @@
    "source_title": "有機溶剤中毒予防規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000036",
    "legal_reference": "有機則第30条の3",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -28666,12 +28666,12 @@
    "source_title": "有機溶剤中毒予防規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000036",
    "legal_reference": "有機則第24条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -28709,12 +28709,12 @@
    "source_title": "有機溶剤中毒予防規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000036",
    "legal_reference": "有機則第25条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -28735,7 +28735,7 @@
     "1年以内ごとに1回行い、記録を1年間保存する",
     "3か月以内ごとに1回行い、記録を5年間保存する",
     "作業環境測定は行わなくてよい",
-    "6か月以内ごとに1回行い、記録を30年間保存する"
+    "6か月以内ごとに1回、定期に行い、記録を30年間保存する"
    ],
    "answer": 0,
    "shuffle": "all",
@@ -28752,12 +28752,12 @@
    "source_title": "有機溶剤中毒予防規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000036",
    "legal_reference": "有機則第28条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -28795,12 +28795,12 @@
    "source_title": "有機溶剤中毒予防規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000036",
    "legal_reference": "有機則第5条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -28818,8 +28818,8 @@
    "question": "有機溶剤等健康診断について、正しいものはどれか。",
    "choices": [
     "常時従事者に6か月以内ごとに1回行い、結果を監督署長に報告する",
-    "常時従事者に1年以内ごとに1回行えば、それでよいとされている",
-    "常時50人以上の事業場だけが、結果を監督署長に報告する",
+    "常時従事者に3年以内ごとに1回行えば、それでよいとされている",
+    "常時50人以上の事業場だけが、結果を所轄労働基準監督署長に報告する",
     "行った健康診断の結果は、監督署長に報告しなくてよい",
     "雇入れのときに1回だけ行えば、その後は行わなくてよい"
    ],
@@ -28827,10 +28827,10 @@
    "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
-   "explanation": "有機則第29条・第30条の3。",
+   "explanation": "有機則第29条（原則6か月以内ごと。作業環境測定が3回続けて第一管理区分などの条件を満たせば1年以内ごとにできる）・第30条の3（人数にかかわらず報告）。",
    "choice_explanations": [
     "正しい。",
-    "6か月以内ごと。",
+    "原則6か月以内ごと（3年ごとはない）。",
     "人数にかかわらない。",
     "報告する。",
     "定期にも。"
@@ -28838,12 +28838,12 @@
    "source_title": "有機溶剤中毒予防規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000036",
    "legal_reference": "有機則第29条・第30条の3",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -28864,29 +28864,29 @@
     "有機溶剤により生ずるおそれのある疾病の種類と症状",
     "有機溶剤等の取扱い上の注意事項",
     "中毒が発生したときの応急処置",
-    "有機溶剤の区分（色分け等）"
+    "呼吸用保護具が必要な作業場では、その旨と使用すべき保護具"
    ],
    "answer": 0,
    "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
-   "explanation": "掲示は、影響・注意・応急処置など。価格は掲示事項ではない。",
+   "explanation": "掲示は、疾病の種類と症状・取扱い上の注意・応急処置・必要な呼吸用保護具など。価格は掲示事項ではない。",
    "choice_explanations": [
     "誤り（掲示事項でない）。",
     "掲示する。",
     "掲示する。",
     "掲示する。",
-    "表示する。"
+    "掲示する。"
    ],
    "source_title": "有機溶剤中毒予防規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000036",
    "legal_reference": "有機則第24条・第25条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -28920,12 +28920,12 @@
    "source_title": "有機溶剤中毒予防規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000036",
    "legal_reference": "有機溶剤中毒予防規則 第5条・第24条・第25条・第28条・第29条・第30条の3",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -28959,12 +28959,12 @@
    "source_title": "特定化学物質障害予防規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000039",
    "legal_reference": "特化則第36条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -28998,12 +28998,12 @@
    "source_title": "特定化学物質障害予防規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000039",
    "legal_reference": "特化則第36条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -29037,12 +29037,12 @@
    "source_title": "特定化学物質障害予防規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000039",
    "legal_reference": "石綿則第3条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -29076,12 +29076,12 @@
    "source_title": "特定化学物質障害予防規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000039",
    "legal_reference": "石綿則第35条・第41条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -29099,7 +29099,7 @@
    "question": "特定化学物質障害予防規則について、正しいものはどれか。",
    "choices": [
     "第1類・第2類物質の屋内作業場では、6か月以内ごとに測定する",
-    "特定化学物質の作業環境測定の記録は、すべて1年保存でよい",
+    "特定化学物質の作業環境測定の記録は、すべて1年間保存すればよい",
     "第3類物質を製造するには、厚生労働大臣の許可が必要である",
     "特別管理物質の作業環境測定の記録は、3年保存でよい",
     "特定化学物質の作業場では、作業環境測定は行わなくてよい"
@@ -29119,12 +29119,12 @@
    "source_title": "特定化学物質障害予防規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000039",
    "legal_reference": "特化則第36条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -29143,9 +29143,9 @@
    "choices": [
     "30年間",
     "3年間",
-    "5年間",
+    "50年間",
     "7年間",
-    "1年間"
+    "10年間"
    ],
    "answer": 0,
    "shuffle": "all",
@@ -29162,12 +29162,12 @@
    "source_title": "特定化学物質障害予防規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000039",
    "legal_reference": "特化則第36条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -29185,7 +29185,7 @@
    "question": "石綿障害予防規則について、正しいものはどれか。",
    "choices": [
     "建築物の解体等の前に、石綿等の使用の有無を調査する",
-    "石綿を取り扱う作業の記録は、3年間保存すればよい",
+    "石綿を取り扱う作業の記録は、3年間保存すればそれでよい",
     "石綿は、現在でも届け出なしで自由に製造できる",
     "石綿による健康障害は、吸ってすぐに症状が出る",
     "石綿の健康診断の結果の記録は、保存しなくてよい"
@@ -29205,12 +29205,12 @@
    "source_title": "特定化学物質障害予防規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000039",
    "legal_reference": "石綿則第3条・第35条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -29248,12 +29248,12 @@
    "source_title": "特定化学物質障害予防規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000039",
    "legal_reference": "石綿則第35条など",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -29271,7 +29271,7 @@
    "question": "特定化学物質の区分について、正しいものはどれか。",
    "choices": [
     "第1類物質は、製造に厚生労働大臣の許可が必要な物質",
-    "第3類物質は、区分の中で最も慢性毒性が強い物質",
+    "第3類物質は、特定化学物質の区分の中で最も慢性毒性が強い物質",
     "第2類物質は、法令で製造が禁止されている物質",
     "特定化学物質は、どの区分もすべて製造禁止である",
     "特定化学物質には、第1類などの区分はとくにない"
@@ -29291,12 +29291,12 @@
    "source_title": "特定化学物質障害予防規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000039",
    "legal_reference": "安衛令別表第三",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -29315,7 +29315,7 @@
    "choices": [
     "30年",
     "3年",
-    "7年"
+    "40年"
    ],
    "answer": 0,
    "shuffle": "all",
@@ -29325,17 +29325,17 @@
    "choice_explanations": [
     "正しい。",
     "通常。",
-    "粉じん。"
+    "石綿。"
    ],
    "source_title": "特定化学物質障害予防規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000039",
    "legal_reference": "特定化学物質障害予防規則 第36条・石綿障害予防規則 第3条・第35条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -29369,12 +29369,12 @@
    "source_title": "酸素欠乏症等防止規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000042",
    "legal_reference": "酸欠則第3条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -29392,7 +29392,7 @@
    "question": "アナグラ・トロルが言う。「酸欠の穴は、純酸素で換気すれば早いのだ！」",
    "choices": [
     "純酸素は使わず、換気で18%以上を保つ",
-    "酸欠の穴は、純酸素で換気すれば早い",
+    "酸欠の穴は、純酸素を送って換気すれば早い",
     "酸欠の穴は、換気をしなくてよい"
    ],
    "answer": 0,
@@ -29408,12 +29408,12 @@
    "source_title": "酸素欠乏症等防止規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000042",
    "legal_reference": "酸欠則第5条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -29447,12 +29447,12 @@
    "source_title": "酸素欠乏症等防止規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000042",
    "legal_reference": "粉じん則第26条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -29486,12 +29486,12 @@
    "source_title": "酸素欠乏症等防止規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000042",
    "legal_reference": "粉じん則第24条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -29509,7 +29509,7 @@
    "question": "酸素欠乏症等防止規則について、正しいものはどれか。",
    "choices": [
     "作業開始前に酸素濃度を測定し、記録を3年間保存する",
-    "作業場の酸素濃度の測定は、1か月に1回行えばよい",
+    "作業場の酸素濃度の測定は、1か月以内ごとに1回行えばよい",
     "酸素欠乏場所の換気には、純酸素を使うのがよい",
     "作業場の酸素濃度は、16%以上に保っておけばよい",
     "作業中は、外で見張る監視人を置かなくてよい"
@@ -29529,12 +29529,12 @@
    "source_title": "酸素欠乏症等防止規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000042",
    "legal_reference": "酸欠則第3条・第5条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -29572,12 +29572,12 @@
    "source_title": "酸素欠乏症等防止規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000042",
    "legal_reference": "酸欠則第5条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -29615,12 +29615,12 @@
    "source_title": "酸素欠乏症等防止規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000042",
    "legal_reference": "粉じん則第23条・第24条・第26条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -29658,12 +29658,12 @@
    "source_title": "酸素欠乏症等防止規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000042",
    "legal_reference": "安衛令第6条・安衛則第36条・酸欠則第13条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -29701,12 +29701,12 @@
    "source_title": "酸素欠乏症等防止規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000042",
    "legal_reference": "粉じん則第24条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -29725,7 +29725,7 @@
    "choices": [
     "その日の作業を開始する前",
     "作業が終わったあと",
-    "月に1回"
+    "1か月以内ごとに1回、定期に"
    ],
    "answer": 0,
    "shuffle": "all",
@@ -29735,17 +29735,17 @@
    "choice_explanations": [
     "正しい。",
     "遅い。",
-    "毎日。"
+    "毎回、作業開始前。"
    ],
    "source_title": "酸素欠乏症等防止規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000042",
    "legal_reference": "酸素欠乏症等防止規則 第3条・第5条・第13条・粉じん障害防止規則 第23条・第24条・第26条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -29779,12 +29779,12 @@
    "source_title": "電離放射線障害防止規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000041",
    "legal_reference": "電離則第4条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -29818,12 +29818,12 @@
    "source_title": "電離放射線障害防止規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000041",
    "legal_reference": "電離則第6条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -29841,7 +29841,7 @@
    "question": "ヒバク・ウィスプがささやく。「管理区域は、3か月で100ミリシーベルトをこえる所だけなのさ……」",
    "choices": [
     "3か月で1.3mSvをこえるおそれの区域",
-    "3か月で100mSvをこえる区域だけ",
+    "3か月で100mSvをこえる区域だけが管理区域",
     "放射線の業務に、管理区域はない"
    ],
    "answer": 0,
@@ -29857,12 +29857,12 @@
    "source_title": "電離放射線障害防止規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000041",
    "legal_reference": "電離則第3条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -29896,12 +29896,12 @@
    "source_title": "電離放射線障害防止規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000041",
    "legal_reference": "電離則第4条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -29939,12 +29939,12 @@
    "source_title": "電離放射線障害防止規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000041",
    "legal_reference": "電離則第4条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -29982,12 +29982,12 @@
    "source_title": "電離放射線障害防止規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000041",
    "legal_reference": "電離則第4条〜第6条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -30025,12 +30025,12 @@
    "source_title": "電離放射線障害防止規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000041",
    "legal_reference": "電離則第3条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -30068,12 +30068,12 @@
    "source_title": "電離放射線障害防止規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000041",
    "legal_reference": "電離則第56条・第57条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -30111,12 +30111,12 @@
    "source_title": "電離放射線障害防止規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000041",
    "legal_reference": "電離則第6条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -30150,12 +30150,12 @@
    "source_title": "電離放射線障害防止規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000041",
    "legal_reference": "電離放射線障害防止規則 第3条〜第6条・第56条・第57条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -30189,12 +30189,12 @@
    "source_title": "労働安全衛生規則 第48条・各特別規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "有機則第30条の3など",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -30228,12 +30228,12 @@
    "source_title": "労働安全衛生規則 第48条・各特別規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "安衛則第48条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -30267,12 +30267,12 @@
    "source_title": "労働安全衛生規則 第48条・各特別規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "石綿則第41条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -30306,12 +30306,12 @@
    "source_title": "労働安全衛生規則 第48条・各特別規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "鉛中毒予防規則第53条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -30349,12 +30349,12 @@
    "source_title": "労働安全衛生規則 第48条・各特別規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "有機則第30条の3・安衛則第52条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -30392,12 +30392,12 @@
    "source_title": "労働安全衛生規則 第48条・各特別規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "安衛則第48条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -30435,12 +30435,12 @@
    "source_title": "労働安全衛生規則 第48条・各特別規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "じん肺法第17条・石綿則第41条・電離則第57条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -30478,12 +30478,12 @@
    "source_title": "労働安全衛生規則 第48条・各特別規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "電離則第56条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -30521,12 +30521,12 @@
    "source_title": "労働安全衛生規則 第48条・各特別規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "石綿則第41条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -30560,12 +30560,12 @@
    "source_title": "労働安全衛生規則 第48条・各特別規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347M50002000032",
    "legal_reference": "安衛則第48条（歯科医師による健康診断）・有機則第29条・第30条の3・電離則第56条・第57条・石綿則第40条・第41条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -30582,7 +30582,7 @@
    "difficulty": 1,
    "question": "ヒンドクルイ・クロックがカチカチ鳴る。「暑い作業場の温度は、1年に1回測ればいいのさ……」",
    "choices": [
-    "暑熱の屋内作業場は、半月以内ごとに測定",
+    "暑熱の屋内作業場は、半月以内ごとに気温などを測定",
     "暑熱の屋内作業場は、1年に1回測ればよい",
     "暑熱の屋内作業場は、測定しなくてよい"
    ],
@@ -30599,12 +30599,12 @@
    "source_title": "労働安全衛生法施行令 第21条（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347CO0000000318",
    "legal_reference": "安衛則第607条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -30638,12 +30638,12 @@
    "source_title": "労働安全衛生法施行令 第21条（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347CO0000000318",
    "legal_reference": "鉛中毒予防規則第52条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -30677,12 +30677,12 @@
    "source_title": "労働安全衛生法施行令 第21条（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347CO0000000318",
    "legal_reference": "粉じん則第26条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -30716,12 +30716,12 @@
    "source_title": "労働安全衛生法施行令 第21条（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347CO0000000318",
    "legal_reference": "安衛則第592条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -30759,12 +30759,12 @@
    "source_title": "労働安全衛生法施行令 第21条（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347CO0000000318",
    "legal_reference": "安衛則第590条・第607条ほか",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -30802,12 +30802,12 @@
    "source_title": "労働安全衛生法施行令 第21条（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347CO0000000318",
    "legal_reference": "粉じん則第26条ほか",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -30845,12 +30845,12 @@
    "source_title": "労働安全衛生法施行令 第21条（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347CO0000000318",
    "legal_reference": "鉛中毒予防規則第52条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -30888,12 +30888,12 @@
    "source_title": "労働安全衛生法施行令 第21条（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347CO0000000318",
    "legal_reference": "酸欠則第3条ほか",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -30931,12 +30931,12 @@
    "source_title": "労働安全衛生法施行令 第21条（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347CO0000000318",
    "legal_reference": "作業環境測定法第3条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -30970,12 +30970,12 @@
    "source_title": "労働安全衛生法施行令 第21条（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/347CO0000000318",
    "legal_reference": "安衛令第21条・安衛則第590条・第592条・第607条・粉じん則第26条・有機則第28条・特化則第36条・鉛則第52条・電離則第54条・酸欠則第3条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -31009,12 +31009,12 @@
    "source_title": "じん肺法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/335AC0000000030",
    "legal_reference": "じん肺法第13条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -31048,12 +31048,12 @@
    "source_title": "じん肺法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/335AC0000000030",
    "legal_reference": "じん肺法第8条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -31087,12 +31087,12 @@
    "source_title": "じん肺法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/335AC0000000030",
    "legal_reference": "じん肺法第23条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -31126,12 +31126,12 @@
    "source_title": "じん肺法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/335AC0000000030",
    "legal_reference": "じん肺法第17条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -31169,12 +31169,12 @@
    "source_title": "じん肺法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/335AC0000000030",
    "legal_reference": "じん肺法第4条・第13条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -31195,7 +31195,7 @@
     "管理1の者は、6か月以内ごとに1回",
     "管理2の者は、3年以内ごとに1回",
     "管理3の者は、5年以内ごとに1回",
-    "区分にかかわらず、10年以内ごとに1回"
+    "管理区分にかかわらず、10年以内ごとに1回行う"
    ],
    "answer": 0,
    "shuffle": "all",
@@ -31212,12 +31212,12 @@
    "source_title": "じん肺法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/335AC0000000030",
    "legal_reference": "じん肺法第8条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -31255,12 +31255,12 @@
    "source_title": "じん肺法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/335AC0000000030",
    "legal_reference": "じん肺法第23条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -31298,12 +31298,12 @@
    "source_title": "じん肺法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/335AC0000000030",
    "legal_reference": "じん肺法第17条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -31341,12 +31341,12 @@
    "source_title": "じん肺法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/335AC0000000030",
    "legal_reference": "じん肺法第8条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -31380,12 +31380,12 @@
    "source_title": "じん肺法（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/335AC0000000030",
    "legal_reference": "じん肺法 第4条・第8条・第13条・第17条・第23条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -31402,7 +31402,7 @@
    "difficulty": 1,
    "question": "ユウガイザンギョウ・オーガがほえる。「36協定さえあれば、坑内労働でも1日5時間残業させていいのだ！」",
    "choices": [
-    "坑内労働などの時間外は、1日2時間まで",
+    "坑内労働などの時間外労働は、1日2時間まで",
     "36協定があれば、坑内でも1日5時間まで",
     "坑内労働は、残業させ放題でよい"
    ],
@@ -31419,12 +31419,12 @@
    "source_title": "労働基準法・労働基準法施行規則・女性労働基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労基法第36条第6項",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -31458,12 +31458,12 @@
    "source_title": "労働基準法・労働基準法施行規則・女性労働基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労基則第18条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -31497,12 +31497,12 @@
    "source_title": "労働基準法・労働基準法施行規則・女性労働基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労基法第63条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -31536,12 +31536,12 @@
    "source_title": "労働基準法・労働基準法施行規則・女性労働基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "女性労働基準規則第2条・第3条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -31579,12 +31579,12 @@
    "source_title": "労働基準法・労働基準法施行規則・女性労働基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労基法第36条第6項第1号・労基則第18条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -31622,12 +31622,12 @@
    "source_title": "労働基準法・労働基準法施行規則・女性労働基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労基則第18条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -31665,12 +31665,12 @@
    "source_title": "労働基準法・労働基準法施行規則・女性労働基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労基法第63条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -31708,12 +31708,12 @@
    "source_title": "労働基準法・労働基準法施行規則・女性労働基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "女性労働基準規則第2条・第3条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -31751,12 +31751,12 @@
    "source_title": "労働基準法・労働基準法施行規則・女性労働基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労基法第64条の2",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {
@@ -31790,12 +31790,12 @@
    "source_title": "労働基準法・労働基準法施行規則・女性労働基準規則（e-Gov法令検索）",
    "source_url": "https://laws.e-gov.go.jp/law/322AC0000000049",
    "legal_reference": "労基法第36条第6項第1号・労基則第18条・労基法第63条・第64条の2・女性労働基準規則第2条・第3条",
-   "checked_date": "2026-11-22",
+   "checked_date": "2026-12-06",
    "effective_from": null,
    "drafted_by": "Claude",
-   "checked_by": null,
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
    "approved_by": null,
-   "review_status": "draft",
+   "review_status": "verified",
    "data_version": "2026.11.22-proto"
   },
   {

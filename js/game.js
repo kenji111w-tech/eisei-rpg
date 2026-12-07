@@ -907,7 +907,7 @@ class Game {
         if (v === 'bag') await this.bag();
         if (v === 'rec') await this.recordScreen(); // メニューからは成長指標だけ
         if (v === 'weak') await this.weakReport(false);
-        if (v === 'zk') { const z = this.state.zukan; const ks = Object.keys(z).filter(k => z[k].defeated); await say(ks.length ? ks.map(k => `${this.world.enemies[k].name}（倒した数 ${z[k].defeated}）弱点：${z[k].weak || '？（正体を見抜くと記録される）'}`) : 'まだ魔物を倒していない。'); }
+        if (v === 'zk') { const z = this.state.zukan; const ks = Object.keys(z).filter(k => z[k].defeated); if (!ks.length) await say('まだ魔物を倒していない。'); else await choose(`ずかん（${ks.length}種）`, ks.map(k => ({ label: this.world.enemies[k].name, value: k, note: `倒した数 ${z[k].defeated}　弱点：${z[k].weak || '？（正体を見抜くと記録される）'}` }))); } // 一覧で見る
         if (v === 'ab') await this.playground();
         if (v === 'pt') await this.patrol();
         if (v === 'mt') await this.meeting();

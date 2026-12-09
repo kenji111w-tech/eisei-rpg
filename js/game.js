@@ -1,7 +1,8 @@
 // 本体：データ読込、タイトル、物語、施設、メニュー、セーブ（届出）
 import { $, el, store, studyDay, isStandalone, isNative, restoreNativeStore, fmtMin, pick, APP_VERSION } from './util.js';
 import { setupNative, hideSplash, shareBackupFile } from './native.js';
-import { initUI, say, choose, prompt, toast, ask, hl, silhouetteRound, patrolRound } from './ui.js';
+import { initUI, say, choose, prompt, toast, ask, hl, silhouetteRound, patrolRound, showTable } from './ui.js';
+import { initOboe, tablesFor, tableById } from './oboe.js';
 import { PATROL, drawPatrol, PW, PH } from './patrol.js';
 import { MEETINGS, CHECKUPS } from './meeting.js';
 import { Learn } from './learn.js';
@@ -26,7 +27,7 @@ class Game {
   async start() {
     setupNative(); await restoreNativeStore(); // アプリ版：端末の保存領域から記録を戻す
     const [w, qd] = await Promise.all([fetch('data/world.json').then(r => r.json()), fetch('data/questions.json').then(r => r.json())]);
-    this.world = w; this.questions = qd.questions; this.dataVersion = qd.data_version;
+    this.world = w; this.questions = qd.questions; initOboe(this.questions); this.dataVersion = qd.data_version;
     this.qById = {}; this.questions.forEach(q => this.qById[q.id] = q); this.qByKid = new Set(this.questions.map(q => q.knowledge_id));
     this.ui = $('#ui'); initUI(this.ui);
     Learn.init(this.questions, this.dataVersion); Learn.startClock();
@@ -822,18 +823,29 @@ class Game {
       const town = id.split('-')[0];
       const pts = Object.entries(this.world.stages).filter(([k, X]) => k.startsWith(town + '-') && !X.boss).map(([, X]) => X.core ? X.core[0] : X.lesson[X.lesson.length - 1]); // [話す人, 台詞] のまま
       const E = this.world.enemies[S.enemy];
-      const c = await choose(`${G}「ボスに挑む前に、作戦会議をしますか？」`, [{ label: '作戦会議をする', value: 1 }, { label: 'すぐに挑む', value: 2 }], { cancel: false });
+      const tbs = tablesFor(this.questions, town);
+      const c = await choose(`${G}「ボスに挑む前に、作戦会議をしますか？」`, [{ label: '作戦会議をする', value: 1 }].concat(tbs.length ? [{ label: '表でおさらいする', value: 3, note: tbs.map(t => tableById(t).title).join('・') }] : []).concat([{ label: 'すぐに挑む', value: 2 }]), { cancel: false });
+      if (c === 3) { await say([[G, 'ここで出てきたことを、表で見直しましょう。']]); for (const t of tbs) await showTable(t); }
       if (c === 1) await say([[G, 'この職場で学んだことを振り返りましょう。']].concat(pts.map(p => [p[0] || G, hl(p[1])])).concat([[G, `${E.name}の弱点は「${E.weak}」に関わる知識のはずです。予告が出たら、落ち着いて思い出しましょう。`]]));
     }
     if (id === 'F-4') Sound.bgm('sad'); // 老師の告白
     Learn.subject = this.subjectOf(id);
     const nm = (this.state && this.state.name) || '', nn = x => String(x).replace(/\{n\}/g, nm);
     const lines = L => L.map(l => Array.isArray(l) ? [nn(l[0]), hl(nn(l[1]))] : hl(nn(l))); // 授業：数字や大事な言葉を光らせる（{n}は主人公の名前）
+    const stb = S.boss ? null : tablesFor(this.questions, id.split('-')[0], id.split('-')[1])[0]; // 授業の終わりに見られる表
+    const tbItem = stb ? [{ label: '表で覚える（まとめ表）', value: 'tbl', note: tableById(stb).title }] : [];
     if (S.core) { // 短い授業（3行まで）。くわしい話は「もっと聞く」で
       await say(lines(S.core));
-      let more = await choose(`${G}の話`, [{ label: '現場へ向かう', value: 'go' }, { label: 'もっと聞く（くわしい説明）', value: 'more' }], { cancel: false });
-      if (more === 'more') { await say(lines(S.lesson)); }
-    } else await say(lines(S.lesson));
+      while (true) {
+        const more = await choose(`${G}の話`, [{ label: '現場へ向かう', value: 'go' }, { label: 'もっと聞く（くわしい説明）', value: 'more' }].concat(tbItem), { cancel: false });
+        if (more === 'more') await say(lines(S.lesson));
+        else if (more === 'tbl') await showTable(stb);
+        else break;
+      }
+    } else {
+      await say(lines(S.lesson));
+      if (stb && (await choose(`${G}の話`, [{ label: '現場へ向かう', value: 'go' }].concat(tbItem), { cancel: false })) === 'tbl') await showTable(stb);
+    }
     if (S.skill && !s.skills.includes(S.skill)) {
       s.skills.push(S.skill); const K = this.world.skills[S.skill];
       await say([`${K.user === 'hero' ? s.name : this.world.memberNames[K.user] || K.user}は「${K.name}」を覚えた！`, K.desc]);
@@ -899,7 +911,7 @@ class Game {
       while (true) {
         const v = await choose('メニュー', [
           { label: 'つよさ', value: 'st' }, { label: 'なかま', value: 'nk', note: '口ぐせと覚え方' }, { label: 'とくぎ', value: 'sk' }, { label: 'ふくろ', value: 'bag' },
-          { label: 'きろく（学習）', value: 'rec' }, { label: 'にがて', value: 'weak' }, { label: 'ずかん', value: 'zk' }, { label: 'あそびば', value: 'ab', note: 'ミニゲーム・巡視・委員会・健診' }, { label: 'せってい', value: 'set' }]);
+          { label: 'きろく（学習）', value: 'rec' }, { label: 'にがて', value: 'weak' }, { label: 'ずかん', value: 'zk' }, { label: 'まとめ表', value: 'tbl', note: '大事な数字や組み合わせを表で覚える' }, { label: 'あそびば', value: 'ab', note: 'ミニゲーム・巡視・委員会・健診' }, { label: 'せってい', value: 'set' }]);
         if (!v) break;
         if (v === 'st') await say(this.state.party.map(id => { const m = this.state.members[id]; return `${m.name}　Lv${m.lv}　HP ${m.hp}/${m.mhp}　MP ${m.mp}/${m.mmp}　こうげき ${m.atk}　まもり ${m.def}`; }).concat([`所持金 ${this.state.gold}G`]));
         if (v === 'nk') await this.mates();
@@ -907,6 +919,7 @@ class Game {
         if (v === 'bag') await this.bag();
         if (v === 'rec') await this.recordScreen(); // メニューからは成長指標だけ
         if (v === 'weak') await this.weakReport(false);
+        if (v === 'tbl') await showTable();
         if (v === 'zk') { const z = this.state.zukan; const ks = Object.keys(z).filter(k => z[k].defeated); if (!ks.length) await say('まだ魔物を倒していない。'); else await choose(`ずかん（${ks.length}種）`, ks.map(k => ({ label: this.world.enemies[k].name, value: k, note: `倒した数 ${z[k].defeated}　弱点：${z[k].weak || '？（正体を見抜くと記録される）'}` }))); } // 一覧で見る
         if (v === 'ab') await this.playground();
         if (v === 'pt') await this.patrol();

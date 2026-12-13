@@ -13,9 +13,12 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="css/style.css">
+<meta name="kyuppo-game" content="eisei-rpg">
+<script src="https://kenji111w-tech.github.io/kit/kyuppo-brand.js" defer></script>
 </head>
 <body>
-<div id="app">
+<div id="other-games-slot" aria-hidden="true"></div>
+<div id="app" data-kyuppo-play>
   <div id="trial" class="hide">お試し中：ブラウザで開いた画面のデータは、ホーム画面に追加した版と共有されません。共有ボタン→「ホーム画面に追加」から遊ぶのがおすすめです。<button id="trial-close" aria-label="閉じる">×</button></div>
   <div id="field-wrap" class="hide"><canvas id="field"></canvas><div id="mapname"></div></div>
   <div id="pad" class="hide">

@@ -19,6 +19,22 @@ CSSV = ''
 e = lambda s: html.escape(str(s), quote=True)
 
 # ---------- 文の中の《》や「」を見やすく ----------
+# 「覚えること」から、物語のせりふ（魔物・勝負・「……」の続きなど）を取りのぞき、勉強の文だけを残す
+STORY = re.compile(r'魔物|おばけ|大王|ダイオウ|勝負|たおす|倒せ|追いはら|追い出|止めろ|止めま|止めるっす|止めてやろ|ぶつけ|たたきのめ|ふきと|吹き飛|見ぬきま|つかまえ|はがす魔|照らし出|起こしてやれ|しらふに|出番|あそこ|親父|^わし|わしが|わしは|わしの|わたし|おまえ|今日は|ここは|ここまで来|黒幕|\{n\}|でしたか？|正すのじゃ|退治|勇者|エンジョウ|最後の影|ここの影|黒い影|気をゆるめ|色と武器|ようこそ|指定数量だぞ|^あっ|あっ、|あっ。|おい、|大男|うずをまいて|ふくらんで|黒いきり|黒いけむり|ステッカー|押し返せ|まっさきに見られ|ぜんぶ見られ|次々に止められ|止められて調べられ|呼ばれていく|事故でした|門がひらい|知ろうともしな|1本ずつ確かめられ|1日ずつ計算され|ゴリオシだ')
+def study_lines(lines):
+    out = []
+    for c in lines:
+        c = c[1] if isinstance(c, list) else c
+        c = re.sub(r'^（[^）]{1,6}）', '', c.replace('……', '。'))
+        sents = [x for x in re.findall(r'[^。！？!?]+[。！？!?]?', c) if x.strip(' 　。')]
+        keep = ''.join(x for x in sents if not STORY.search(x)).strip()
+        keep = re.sub(r'。{2,}', '。', keep).lstrip('。 　')
+        if len(re.sub(r'[《》、。・\s]', '', keep)) >= 8: out.append(keep)
+    return out
+def stage_core(s):
+    lines = study_lines(s.get('core') or ([] if s.get('boss') else (s.get('lesson') or [])))
+    return [c for c in lines if re.search(r'《|\d', c)] if s.get('boss') else lines
+
 def rich(s):
     s = e(s)
     s = re.sub(r'《(.+?)》', r'<b class="kw">\1</b>', s)
@@ -223,7 +239,7 @@ def stage_section(sid, depth):
     for tp, _ in topics.most_common():
         t = tip_for(tp)
         if t and t.get('table') in TABLES and t['table'] not in tabs: tabs.append(t['table'])
-    core = s.get('core') or ([] if s.get('boss') else (s.get('lesson') or []))
+    core = stage_core(s)
     out = [f'<section class="stage{" bossst" if s.get("boss") else ""}" id="{e(sid)}"><h3>{"👑 ボス：" if s.get("boss") else "現場："}{e(s["name"])}</h3>',
            '<div class="stinfo">']
     if E: out.append(enemy_img(en, 'en') + f'<dl><dt>魔物</dt><dd><a href="{"../" * depth}enemies.html#{en}">{e(E["name"])}</a></dd><dt>HP</dt><dd>{E["hp"]}</dd><dt>弱点の知識</dt><dd>{e(E.get("weak", ""))}</dd></dl>')
@@ -233,7 +249,7 @@ def stage_section(sid, depth):
     if s.get('clue'): out.append(f'<dt>手がかり</dt><dd>{e(s["clue"]["name"])}</dd>')
     if qs: out.append(f'<dt>出る問題</dt><dd>{len(qs)}問（<a href="{"../" * depth}study/{s_topic_page(sid)}#{sid}">練習する</a>）</dd>')
     out.append('</dl>')
-    if core: out.append(box('memo', 'この現場で覚えること', [c[1] if isinstance(c, list) else c for c in core]))
+    if core: out.append(box('memo', 'この現場で覚えること', core))
     if s.get('boss'):
         town = sid.split('-')[0]; prev = [x for x in W['stages'] if x.split('-')[0] == town and x != sid]
         if prev: out.append(box('memo', 'このボスで出ること', ['この町の現場で習ったことから出ます：' + '、'.join(stage_link(x, depth) for x in prev)], raw=True))
@@ -564,7 +580,7 @@ def build_study():
             out = []
             for sid in sids:
                 s = W['stages'][sid]; qs = qs_for_stage(sid)
-                core = [c[1] if isinstance(c, list) else c for c in (s.get('core') or ([] if s.get('boss') else s.get('lesson') or []))]
+                core = stage_core(s)
                 out.append(f'<section id="{sid}"><h2>{"👑 " if s.get("boss") else ""}{e(s["name"])}（{len(qs)}問）</h2>' + box('memo', '覚えること', core)
                            + ''.join(q_html(q, i + 1) for i, q in enumerate(qs)) + '</section>')
             title = f'{area_name(town)}の要点と問題'
@@ -576,7 +592,7 @@ def build_study():
         for town in towns:
             out.append(f'<h2>{e(area_name(town))}</h2>')
             for sid in [x for x in W['stages'] if x.split('-')[0] == town]:
-                st = W['stages'][sid]; core = [c[1] if isinstance(c, list) else c for c in (st.get('core') or ([] if st.get('boss') else st.get('lesson') or []))]
+                st = W['stages'][sid]; core = stage_core(st)
                 if not core: continue
                 out.append(f'<section class="stage" id="{sid}"><h3>{"👑 " if st.get("boss") else ""}{e(st["name"])} <a class="tag" href="q-{town}.html#{sid}">問題へ</a></h3><ul>' + ''.join(f'<li>{rich(c)}</li>' for c in core) + '</ul></section>')
         page(f'study/points-{gi}.html', f'要点：{gname}', ''.join(out), [('study/index.html', '勉強'), ('', f'要点：{gname}')])

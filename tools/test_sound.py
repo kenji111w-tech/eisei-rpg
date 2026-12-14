@@ -18,12 +18,12 @@ async def run():
             if r == 'idle' and await pg.evaluate("!!(window.__game.state)"): break
             await pg.wait_for_timeout(60)
         print('village:', await pg.evaluate(cur))
-        for m in ['town1','town5','town8','field2','dungeon1']:
+        for m in (await pg.evaluate("Object.keys(window.__game.world.maps).slice(0,5)")):
             await pg.evaluate(f"window.__game.field.load('{m}', 5, 8)"); await pg.wait_for_timeout(100)
             print(m, await pg.evaluate(cur))
         await pg.evaluate("() => { window.__S.jingle('victory', 'field'); }"); await pg.wait_for_timeout(100)
         print('jingle', await pg.evaluate(cur)); await pg.wait_for_timeout(3500); print('after jingle', await pg.evaluate(cur))
-        await pg.evaluate("() => { window.__S.setBgm(false); }"); print('off', await pg.evaluate(cur), await pg.evaluate("localStorage.getItem('otsu4rpg:sound')"))
+        await pg.evaluate("() => { window.__S.setBgm(false); }"); print('off', await pg.evaluate(cur), await pg.evaluate("localStorage.getItem('eiseirpg:sound')"))
         await pg.evaluate("() => { window.__S.setBgm(true); }"); await pg.wait_for_timeout(100); print('on again', await pg.evaluate(cur))
         print('errors', errs or 'none')
         await b.close()

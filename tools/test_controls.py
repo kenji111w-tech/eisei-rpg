@@ -13,7 +13,7 @@ async def main():
               const mm=ui.querySelector('.menu'); if (mm) { const inp=mm.querySelector('.inp'); const it=[...mm.querySelectorAll('.item')]; (it.find(b=>b.textContent.startsWith(inp?'決定':'はじめから'))||it[0]).click(); } }""")
             await pg.wait_for_timeout(120)
         # 村人の横に立って、反対を向いた状態で、パッドのすき間をたたく
-        n = await pg.evaluate("(() => { const g=window.__game, f=g.field; f.load('village', 0, 0); const n=g.world.maps.village.npcs[0]; f.x=n.x+1; f.y=n.y; f.dir='right'; return [n.x,n.y]; })()")
+        n = await pg.evaluate("(() => { const g=window.__game, f=g.field; const mid=window.__mid=Object.keys(g.world.maps).find(k=>(g.world.maps[k].npcs||[]).length); f.load(mid, 0, 0); const n=g.world.maps[mid].npcs[0]; f.x=n.x+1; f.y=n.y; f.dir='right'; return [n.x,n.y]; })()")
         await pg.wait_for_timeout(300)
         pad = await pg.locator('#pad').bounding_box()
         print('pad', pad, await pg.evaluate("(() => { const e=document.elementFromPoint(%d,%d); return e.id+'.'+e.className+' busy:'+window.__game.field.busy+' anim:'+!!window.__game.field.anim; })()" % (pad['x']+pad['width']/2, pad['y']+12)), flush=True)
@@ -21,7 +21,7 @@ async def main():
         print('talk opened', await pg.evaluate("(document.querySelector('#ui .msg')||{}).innerText || 'none'"), 'dir', await pg.evaluate("window.__game.field.dir"), flush=True)
         for _ in range(10): await pg.evaluate("document.querySelector('#ui .msg') && document.querySelector('#ui .msg').click()"); await pg.wait_for_timeout(150)
         # 斜め：スティックを右上に倒す
-        f0 = await pg.evaluate("(() => { const f=window.__game.field; f.load('village', 1, 12); return [f.x,f.y,f.mapId]; })()")
+        f0 = await pg.evaluate("(() => { const f=window.__game.field; f.load(window.__mid, 1, 1); return [f.x,f.y,f.mapId]; })()")
         await pg.wait_for_timeout(300)
         box = await pg.locator('#stick').bounding_box(); cx, cy = box['x']+box['width']/2, box['y']+box['height']/2
         # 上に倒してから右上へずらす（向きの切り替えの確認）

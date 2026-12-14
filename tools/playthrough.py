@@ -340,7 +340,7 @@ async def main():
             await pg.wait_for_timeout(15)
             if i % 150 == 0: print(i, r, await pg.evaluate("JSON.stringify([window.__log, document.getElementById('ui').innerText.slice(0,120)])"), flush=True)
         log = await pg.evaluate("window.__log")
-        st = await pg.evaluate("(() => { const g=window.__game; return {cleared:g.state.cleared, lv:g.state.members.hero.lv, gold:g.state.gold, skills:g.state.skills, answers: JSON.parse(localStorage.getItem('otsu4rpg:learn')).answers.length, review: Object.keys(JSON.parse(localStorage.getItem('otsu4rpg:learn')).review).length, saved: !!localStorage.getItem('otsu4rpg:game'), done: window.__done}; })()")
+        st = await pg.evaluate("(() => { const g=window.__game; return {cleared:g.state.cleared, lv:g.state.members.hero.lv, gold:g.state.gold, skills:g.state.skills, answers: JSON.parse(localStorage.getItem('eiseirpg:learn')).answers.length, review: Object.keys(JSON.parse(localStorage.getItem('eiseirpg:learn')).review).length, saved: !!localStorage.getItem('eiseirpg:game'), done: window.__done}; })()")
         await pg.screenshot(path='/tmp/end.png')
         print('ACC', ACC, 'steps', counts); print('log', log); print('state', json.dumps(st, ensure_ascii=False)); print('errors', errs or 'none')
         await b.close()

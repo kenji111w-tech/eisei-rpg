@@ -24,3 +24,27 @@ STUDY_GROUPS = [('労働生理', ['S1', 'S2', 'S3', 'S4']), ('関係法令（有
 INN = '休憩室'    # 休んで回復する所（負けたときにもどる所）
 SHOP = '売店'
 SPELL = '5択'   # じゅもんの問題の形
+
+# 攻略サイトの図（ステージIDごと）。数字は docs/FACTS.md（酸欠則第2条、東京労働局リーフレット）で確かめたもの
+def _o2_fig():
+    x0, w = 20, 300
+    X = lambda p: x0 + p * w / 21
+    marks = [(21, '通常の空気', '#2e7d32'), (18, '酸素欠乏の境（これ未満が酸欠）', '#b26a00'), (16, '頭痛・吐き気', '#c62828'),
+             (12, 'めまい・筋力低下', '#c62828'), (8, '失神（数分で死亡のおそれ）', '#8e1b1b'), (6, '瞬時に昏倒・呼吸停止', '#8e1b1b')]
+    H = 58 + len(marks) * 24
+    o = [f'<svg viewBox="0 0 340 {H}" role="img" aria-label="酸素濃度と体への影響" style="width:100%;max-width:520px;display:block;margin:8px auto">',
+         '<style>.s{font:11px sans-serif;fill:#333}.b{font:bold 12px sans-serif}</style>',
+         '<defs><linearGradient id="o2g" x1="0" x2="1"><stop offset="0" stop-color="#f3b3ad"/><stop offset=".75" stop-color="#fbe3a6"/><stop offset="1" stop-color="#bfe3c3"/></linearGradient></defs>',
+         f'<text class="s" x="{x0}" y="12">酸素濃度（%）→ 少ないほど危ない</text>',
+         f'<rect x="{x0}" y="18" width="{w}" height="18" rx="4" fill="url(#o2g)" stroke="#666"/>']
+    for i, (p, lab, col) in enumerate(marks):
+        y = 58 + i * 24
+        o.append(f'<line x1="{X(p):.1f}" y1="18" x2="{X(p):.1f}" y2="40" stroke="{col}" stroke-width="2"/>')
+        o.append(f'<text class="b" x="{X(p):.1f}" y="50" text-anchor="middle" fill="{col}">{p}</text>' if i in (0, 1, 3, 5) else '')
+        o.append(f'<text class="b" x="4" y="{y+8}" fill="{col}">{p}%</text><text class="s" x="40" y="{y+8}">{lab}</text>')
+    o.append('</svg>')
+    return ''.join(o)
+
+FIGURES = {
+    'Y2-3': [('図：酸素濃度と体への影響', _o2_fig(), '空気の酸素は約21%。18%未満が「酸素欠乏」です。16・12・8・6%の症状は厚生労働省（東京労働局）の資料にある目安です。')],
+}

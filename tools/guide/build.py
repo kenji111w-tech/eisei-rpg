@@ -31,6 +31,9 @@ def study_lines(lines):
         keep = re.sub(r'。{2,}', '。', keep).lstrip('。 　')
         if len(re.sub(r'[《》、。・\s]', '', keep)) >= 8: out.append(keep)
     return out
+FIGS = globals().get('FIGURES', {})
+def figs(sid):
+    return ''.join(f'<figure class="fig"><figcaption>{html.escape(t)}</figcaption>{svg}<p class="fig-note">{html.escape(n)}</p></figure>' for t, svg, n in FIGS.get(sid, []))
 def stage_core(s):
     lines = study_lines(s.get('core') or ([] if s.get('boss') else (s.get('lesson') or [])))
     return [c for c in lines if re.search(r'《|\d', c)] if s.get('boss') else lines
@@ -250,6 +253,7 @@ def stage_section(sid, depth):
     if qs: out.append(f'<dt>出る問題</dt><dd>{len(qs)}問（<a href="{"../" * depth}study/{s_topic_page(sid)}#{sid}">練習する</a>）</dd>')
     out.append('</dl>')
     if core: out.append(box('memo', 'この現場で覚えること', core))
+    out.append(figs(sid))
     if s.get('boss'):
         town = sid.split('-')[0]; prev = [x for x in W['stages'] if x.split('-')[0] == town and x != sid]
         if prev: out.append(box('memo', 'このボスで出ること', ['この町の現場で習ったことから出ます：' + '、'.join(stage_link(x, depth) for x in prev)], raw=True))
@@ -322,6 +326,7 @@ section{scroll-margin-top:70px}
 .stinfo dl,.kv{margin:6px 0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px}
 dt{font-weight:700;color:var(--sub)}dd{margin:0}
 .rel{font-size:16px}
+figure.fig{margin:12px 0;background:#fff;border:1px solid #d9d2c5;border-radius:12px;padding:10px 10px 6px}figure.fig figcaption{font-weight:bold;color:#5a3a1a;margin-bottom:2px}.fig-note{font-size:.9em;color:#444;margin:4px 0}
 details.lesson{margin:8px 0;background:#faf7f2;border-radius:10px;padding:4px 12px}
 details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--link)}
 .say{margin:6px 0}.who{display:inline-block;font-weight:700;color:var(--brand2);margin-right:8px}
@@ -581,7 +586,7 @@ def build_study():
             for sid in sids:
                 s = W['stages'][sid]; qs = qs_for_stage(sid)
                 core = stage_core(s)
-                out.append(f'<section id="{sid}"><h2>{"👑 " if s.get("boss") else ""}{e(s["name"])}（{len(qs)}問）</h2>' + box('memo', '覚えること', core)
+                out.append(f'<section id="{sid}"><h2>{"👑 " if s.get("boss") else ""}{e(s["name"])}（{len(qs)}問）</h2>' + box('memo', '覚えること', core) + figs(sid)
                            + ''.join(q_html(q, i + 1) for i, q in enumerate(qs)) + '</section>')
             title = f'{area_name(town)}の要点と問題'
             page(f'study/q-{town}.html', title, ('<p class="lead">答えは「答えと解説を見る」をタップすると出ます。先に自分で考えてから開きましょう。</p>' + ''.join(out)), [('study/index.html', '勉強'), ('', title)])
@@ -594,7 +599,7 @@ def build_study():
             for sid in [x for x in W['stages'] if x.split('-')[0] == town]:
                 st = W['stages'][sid]; core = stage_core(st)
                 if not core: continue
-                out.append(f'<section class="stage" id="{sid}"><h3>{"👑 " if st.get("boss") else ""}{e(st["name"])} <a class="tag" href="q-{town}.html#{sid}">問題へ</a></h3><ul>' + ''.join(f'<li>{rich(c)}</li>' for c in core) + '</ul></section>')
+                out.append(f'<section class="stage" id="{sid}"><h3>{"👑 " if st.get("boss") else ""}{e(st["name"])} <a class="tag" href="q-{town}.html#{sid}">問題へ</a></h3><ul>' + ''.join(f'<li>{rich(c)}</li>' for c in core) + '</ul>' + figs(sid) + '</section>')
         page(f'study/points-{gi}.html', f'要点：{gname}', ''.join(out), [('study/index.html', '勉強'), ('', f'要点：{gname}')])
         tps = collections.Counter(q['topic'] for q in Q if q['town'] in towns and q['pool'] != 'mock')
         miss, tabs = [], []

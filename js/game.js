@@ -1,7 +1,7 @@
 // 本体：データ読込、タイトル、物語、施設、メニュー、セーブ（届出）
 import { $, el, store, studyDay, isStandalone, isNative, restoreNativeStore, fmtMin, pick, APP_VERSION } from './util.js';
 import { setupNative, hideSplash, shareBackupFile } from './native.js';
-import { initUI, say, choose, prompt, toast, ask, hl, silhouetteRound, patrolRound, showTable } from './ui.js';
+import { initUI, say, choose, prompt, toast, ask, hl, silhouetteRound, patrolRound, showTable, showPictures } from './ui.js';
 import { initOboe, tablesFor, tableById } from './oboe.js';
 import { PATROL, drawPatrol, PW, PH } from './patrol.js';
 import { MEETINGS, CHECKUPS } from './meeting.js';
@@ -35,6 +35,7 @@ class Game {
     for (const [k, E] of Object.entries(w.enemies)) if (E.art) ART_ALIAS[k] = E.art;
     try { this._syl = (await (await fetch('data/syllabus.json')).json()).items; } catch (e) { this._syl = []; }
     try { this.chars = await (await fetch('data/characters.json')).json(); } catch (e) { this.chars = { members: {}, subjectMember: {}, boss: {} }; }
+    try { this.pics = await (await fetch('data/pics.json')).json(); } catch (e) { this.pics = []; } // 絵で見る（絵とたとえ）
     try { const ak = await (await fetch('data/aikotoba.json')).json(); this.aiko = ak.tips; this.freq = new Set(ak.freq); } catch (e) { this.aiko = []; this.freq = new Set(); }
     await loadAssets();
     let use3d = true; try { const c = document.createElement('canvas'); use3d = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { use3d = false; }
@@ -842,17 +843,23 @@ class Game {
     const lines = L => L.map(l => Array.isArray(l) ? [nn(l[0]), hl(nn(l[1]))] : hl(nn(l))); // 授業：数字や大事な言葉を光らせる（{n}は主人公の名前）
     const stb = S.boss ? null : tablesFor(this.questions, id.split('-')[0], id.split('-')[1])[0]; // 授業の終わりに見られる表
     const tbItem = stb ? [{ label: '表で覚える（まとめ表）', value: 'tbl', note: tableById(stb).title }] : [];
+    const pics = (S.pics || []).map(k => (this.pics || []).find(f => f.id === k)).filter(Boolean); // 絵で見る
+    const picItem = pics.length ? [{ label: '絵で見る（イメージ）', value: 'pic', note: pics.map(f => f.name).slice(0, 3).join('・') + (pics.length > 3 ? ` ほか${pics.length - 3}` : '') }] : [];
     if (S.core) { // 短い授業（3行まで）。くわしい話は「もっと聞く」で
       await say(lines(S.core));
       while (true) {
-        const more = await choose(`${G}の話`, [{ label: '現場へ向かう', value: 'go' }, { label: 'もっと聞く（くわしい説明）', value: 'more' }].concat(tbItem), { cancel: false });
+        const more = await choose(`${G}の話`, [{ label: '現場へ向かう', value: 'go' }, { label: 'もっと聞く（くわしい説明）', value: 'more' }].concat(picItem, tbItem), { cancel: false });
         if (more === 'more') await say(lines(S.lesson));
+        else if (more === 'pic') await showPictures(pics);
         else if (more === 'tbl') await showTable(stb);
         else break;
       }
     } else {
       await say(lines(S.lesson));
-      if (stb && (await choose(`${G}の話`, [{ label: '現場へ向かう', value: 'go' }].concat(tbItem), { cancel: false })) === 'tbl') await showTable(stb);
+      while (stb || pics.length) {
+        const v = await choose(`${G}の話`, [{ label: '現場へ向かう', value: 'go' }].concat(picItem, tbItem), { cancel: false });
+        if (v === 'tbl') await showTable(stb); else if (v === 'pic') await showPictures(pics); else break;
+      }
     }
     if (S.skill && !s.skills.includes(S.skill)) {
       s.skills.push(S.skill); const K = this.world.skills[S.skill];
@@ -920,6 +927,17 @@ class Game {
     return this.battle(pick(wild.length ? wild : this.field.map.wildPre || (this.story ? this.story.wildDefault : ['kemurin', 'hibana'])), {});
   }
 
+  // 絵で覚える：グループを選んで、絵とたとえを1枚ずつ見る（授業の「絵で見る」と同じ絵）
+  async picMenu() {
+    const P = this.pics || []; if (!P.length) return;
+    const groups = [...new Set(P.map(f => f.group))];
+    while (true) {
+      const v = groups.length === 1 ? groups[0] : await choose('絵で覚える', groups.map(g => { const fs = P.filter(f => f.group === g); return { label: `${g}（${fs.length}枚）`, value: g, note: fs.map(f => f.name).slice(0, 3).join('・') + (fs.length > 3 ? ' ほか' : '') }; }));
+      if (!v) return;
+      await showPictures(P.filter(f => f.group === v), '絵で覚える');
+      if (groups.length === 1) return;
+    }
+  }
   // ---------- メニュー ----------
   async menu() {
     if (this.field.busy || !(this.state && this.state.flags.menu)) return; this.field.busy = true; $('#btnM').classList.remove('glow');
@@ -927,7 +945,7 @@ class Game {
       while (true) {
         const v = await choose('メニュー', [
           { label: 'つよさ', value: 'st' }, { label: 'なかま', value: 'nk', note: '口ぐせと覚え方' }, { label: 'とくぎ', value: 'sk' }, { label: 'ふくろ', value: 'bag' },
-          { label: 'きろく（学習）', value: 'rec' }, { label: 'にがて', value: 'weak' }, { label: 'ずかん', value: 'zk' }, { label: 'まとめ表', value: 'tbl', note: '大事な数字や組み合わせを表で覚える' }, { label: 'あそびば', value: 'ab', note: 'ミニゲーム・巡視・委員会・健診' }, { label: 'せってい', value: 'set' }, { label: '📖 攻略サイト', value: 'guide', note: '別の画面で開く（ゲームはこのまま）' }]);
+          { label: 'きろく（学習）', value: 'rec' }, { label: 'にがて', value: 'weak' }, { label: 'ずかん', value: 'zk' }, { label: 'まとめ表', value: 'tbl', note: '大事な数字や組み合わせを表で覚える' }, ...((this.pics || []).length ? [{ label: '絵で覚える', value: 'pic', note: `照度・気積などを絵とたとえで（${this.pics.length}枚）` }] : []), { label: 'あそびば', value: 'ab', note: 'ミニゲーム・巡視・委員会・健診' }, { label: 'せってい', value: 'set' }, { label: '📖 攻略サイト', value: 'guide', note: '別の画面で開く（ゲームはこのまま）' }]);
         if (!v) break;
         if (v === 'guide') { const w = window.open('guide/index.html', '_blank'); if (!w) await say(['攻略サイトを開けませんでした。タイトル画面の「📖 攻略サイト」からも開けます。']); continue; }
         if (v === 'st') await say(this.state.party.map(id => { const m = this.state.members[id]; return `${m.name}　Lv${m.lv}　HP ${m.hp}/${m.mhp}　MP ${m.mp}/${m.mmp}　こうげき ${m.atk}　まもり ${m.def}`; }).concat([`所持金 ${this.state.gold}G`]));
@@ -937,6 +955,7 @@ class Game {
         if (v === 'rec') await this.recordScreen(); // メニューからは成長指標だけ
         if (v === 'weak') await this.weakReport(false);
         if (v === 'tbl') await showTable();
+        if (v === 'pic') await this.picMenu();
         if (v === 'zk') { const z = this.state.zukan; const ks = Object.keys(z).filter(k => z[k].defeated); if (!ks.length) await say('まだ魔物を倒していない。'); else await choose(`ずかん（${ks.length}種）`, ks.map(k => ({ label: this.world.enemies[k].name, value: k, note: `倒した数 ${z[k].defeated}　弱点：${z[k].weak || '？（正体を見抜くと記録される）'}` }))); } // 一覧で見る
         if (v === 'ab') await this.playground();
         if (v === 'pt') await this.patrol();

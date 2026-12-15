@@ -1,0 +1,22 @@
+[
+ {
+  "id": "shodo",
+  "group": "事務所のきまり",
+  "name": "照度",
+  "short": "書類を読むなら300ルクス",
+  "analogy": "ふだんの書類仕事のように細かい物を見る作業ほど、明るさ（照度）が必要です。単位はルクスです。",
+  "point": "一般的な事務作業は300ルクス以上、付随的な事務作業は150ルクス以上。照明設備は6か月以内ごとに点検。",
+  "svg": "<svg viewBox=\"0 0 240 150\" class=\"pic-svg\" role=\"img\" aria-label=\"照度\"><rect width=\"240\" height=\"150\" fill=\"#eef4fb\"/><rect width=\"240\" height=\"150\" fill=\"#2a3345\"/><path d=\"M50 30 l20 0 l8 12 l-36 0z\" fill=\"#f2d23a\" stroke=\"#3a3a48\"/><path d=\"M60 30 l-30 70 l60 0z\" fill=\"#fff6c4\" opacity=\"0.9\"/><rect x=\"26\" y=\"100\" width=\"68\" height=\"8\" fill=\"#b08050\" stroke=\"#3a3a48\"/><rect x=\"30\" y=\"108\" width=\"6\" height=\"20\" fill=\"#8a6040\"/><rect x=\"78\" y=\"108\" width=\"6\" height=\"20\" fill=\"#8a6040\"/><text x=\"60\" y=\"22\" font-size=\"11\" fill=\"#ffd75a\" text-anchor=\"middle\" font-weight=\"bold\" font-family=\"sans-serif\">一般的な事務作業</text><text x=\"60\" y=\"142\" font-size=\"12\" fill=\"#ffb08a\" text-anchor=\"middle\" font-weight=\"bold\" font-family=\"sans-serif\">300ルクス以上</text><path d=\"M170 30 l20 0 l8 8 l-36 0z\" fill=\"#f2d23a\" stroke=\"#3a3a48\"/><path d=\"M180 30 l-30 70 l60 0z\" fill=\"#fff6c4\" opacity=\"0.45\"/><rect x=\"146\" y=\"100\" width=\"68\" height=\"8\" fill=\"#b08050\" stroke=\"#3a3a48\"/><rect x=\"150\" y=\"108\" width=\"6\" height=\"20\" fill=\"#8a6040\"/><rect x=\"198\" y=\"108\" width=\"6\" height=\"20\" fill=\"#8a6040\"/><text x=\"180\" y=\"22\" font-size=\"11\" fill=\"#ffd75a\" text-anchor=\"middle\" font-weight=\"bold\" font-family=\"sans-serif\">付随的な事務作業</text><text x=\"180\" y=\"142\" font-size=\"12\" fill=\"#ffb08a\" text-anchor=\"middle\" font-weight=\"bold\" font-family=\"sans-serif\">150ルクス以上</text></svg>",
+  "src": "事務所衛生基準規則第10条（厚生労働省 資料、愛知労働局 資料。docs/FACTS.md）"
+ },
+ {
+  "id": "kiseki",
+  "group": "事務所のきまり",
+  "name": "気積",
+  "short": "1人あたりの空気の量",
+  "analogy": "エレベーターに人がぎゅうぎゅうだと息苦しいように、部屋の空気の量（気積）には、1人あたりの最低限があります。",
+  "point": "気積は1人10㎥以上。設備の容積と、床から4mをこえる空間はふくめない。",
+  "svg": "<svg viewBox=\"0 0 240 150\" class=\"pic-svg\" role=\"img\" aria-label=\"気積\"><rect width=\"240\" height=\"150\" fill=\"#eef4fb\"/><path d=\"M30 40 l120 0 l40 -20 l-120 0z\" fill=\"#dfe6ef\" stroke=\"#3a3a48\"/><path d=\"M150 40 l0 80 l40 -20 l0 -80z\" fill=\"#c9d2de\" stroke=\"#3a3a48\"/><rect x=\"30\" y=\"40\" width=\"120\" height=\"80\" fill=\"#e9eef5\" stroke=\"#3a3a48\"/><line x1=\"30\" y1=\"64\" x2=\"150\" y2=\"64\" stroke=\"#b0301a\" stroke-dasharray=\"4 3\"/><text x=\"90\" y=\"58\" font-size=\"8\" fill=\"#b0301a\" text-anchor=\"middle\" font-weight=\"bold\" font-family=\"sans-serif\">床から4mをこえる所は数えない</text><circle cx=\"50\" cy=\"92\" r=\"6\" fill=\"#4a7ab8\"/><rect x=\"45\" y=\"99\" width=\"10\" height=\"14\" rx=\"3\" fill=\"#4a7ab8\"/><circle cx=\"74\" cy=\"92\" r=\"6\" fill=\"#4a7ab8\"/><rect x=\"69\" y=\"99\" width=\"10\" height=\"14\" rx=\"3\" fill=\"#4a7ab8\"/><circle cx=\"98\" cy=\"92\" r=\"6\" fill=\"#4a7ab8\"/><rect x=\"93\" y=\"99\" width=\"10\" height=\"14\" rx=\"3\" fill=\"#4a7ab8\"/><circle cx=\"122\" cy=\"92\" r=\"6\" fill=\"#4a7ab8\"/><rect x=\"117\" y=\"99\" width=\"10\" height=\"14\" rx=\"3\" fill=\"#4a7ab8\"/><text x=\"208\" y=\"64\" font-size=\"11\" fill=\"#1d3d6b\" text-anchor=\"middle\" font-weight=\"bold\" font-family=\"sans-serif\">1人</text><text x=\"208\" y=\"82\" font-size=\"15\" fill=\"#1d3d6b\" text-anchor=\"middle\" font-weight=\"bold\" font-family=\"sans-serif\">10㎥</text><text x=\"208\" y=\"98\" font-size=\"11\" fill=\"#1d3d6b\" text-anchor=\"middle\" font-weight=\"bold\" font-family=\"sans-serif\">以上</text><text x=\"120\" y=\"142\" font-size=\"10.5\" fill=\"#222\" text-anchor=\"middle\" font-weight=\"bold\" font-family=\"sans-serif\">設備の容積もひいて、人数で割る</text></svg>",
+  "src": "事務所衛生基準規則第2条（docs/FACTS.md）"
+ }
+]

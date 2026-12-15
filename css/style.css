@@ -193,6 +193,8 @@ textarea.inp { height: 160px; }
 .oboe { background: #2a2410; border: 1px solid #c9a227; border-radius: 6px; padding: 8px 10px; margin: 8px 0; line-height: 1.6; font-size: 15px; display: flex; flex-direction: column; gap: 4px; }
 .oboe b { color: #ffd75a; } .oboe .hintbtn { align-self: flex-start; }
 .tbl { z-index: 50; } .tbltitle { font-size: 17px; font-weight: bold; color: #ffd75a; margin: 6px 0; }
+.picfig { margin: 6px 0; border-radius: 8px; overflow: hidden; }
+.picfig svg { display: block; width: 100%; height: auto; }
 .tblwrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .otbl { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.45; }
 .otbl th { background: #26365a; color: #fff; padding: 5px; border: 1px solid #456; white-space: nowrap; }

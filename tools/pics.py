@@ -8,6 +8,8 @@ def svg(body, alt):
     return f'<svg viewBox="0 0 {W} {H}" class="pic-svg" role="img" aria-label="{alt}"><rect width="{W}" height="{H}" fill="{SKY}"/>' + body + '</svg>'
 def label(x, y, t, size=11, col='#222', anchor='middle', bold=True):
     return f'<text x="{x}" y="{y}" font-size="{size}" fill="{col}" text-anchor="{anchor}" font-weight="{"bold" if bold else "normal"}" font-family="sans-serif">{t}</text>'
+def seg(x, w, y, h, col, t='', tc='#fff', size=9):
+    return f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="{h}" fill="{col}" stroke="#fff" stroke-width="1"/>' + (label(x + w / 2, y + h / 2 + size * 0.38, t, size, tc) if t else '')
 PICS = []
 def add(id, group, name, short, analogy, point, body, src):
     PICS.append(dict(id=id, group=group, name=name, short=short, analogy=analogy, point=point, svg=svg(body, name), src=src))
@@ -34,6 +36,21 @@ add('kiseki', '事務所のきまり', '気積', '1人あたりの空気の量',
     'エレベーターに人がぎゅうぎゅうだと息苦しいように、部屋の空気の量（気積）には、1人あたりの最低限があります。',
     '気積は1人10㎥以上。設備の容積と、床から4mをこえる空間はふくめない。',
     body, '事務所衛生基準規則第2条（docs/FACTS.md）')
+
+
+# 3 情報機器作業（ガイドライン）
+body = ('<rect width="240" height="150" fill="#eef4fb"/>'
+        + '<circle cx="40" cy="44" r="12" fill="#f2d0b0" stroke="#3a3a48"/><rect x="30" y="58" width="22" height="34" rx="6" fill="#4a7ab8"/>'
+        + '<rect x="110" y="32" width="44" height="32" rx="3" fill="#2a3345" stroke="#3a3a48"/><rect x="128" y="64" width="8" height="12" fill="#666"/>'
+        + '<line x1="52" y1="44" x2="110" y2="44" stroke="#b0301a" stroke-dasharray="4 3"/>' + label(80, 38, '40cm以上', 9.5, '#b0301a')
+        + label(196, 40, '画面の上端は', 9, '#333', 'middle', False) + label(196, 52, '目の高さまで', 9, '#333', 'middle', False)
+        + '<rect x="20" y="92" width="150" height="6" fill="#b08050"/>'
+        + seg(20, 140, 112, 18, '#3b6aa8', '作業 1時間以内', '#fff', 9) + seg(160, 40, 112, 18, '#f2a33a', '休止', '#5a3a00', 9)
+        + label(180, 106, '10〜15分', 8.5, '#b0301a') + label(120, 144, '作業中にも1〜2回の小休止', 10, '#1d3d6b'))
+add('vdt', '事務所のきまり', '情報機器作業', '40cm・1時間・10〜15分',
+    'スマホを顔に近づけすぎると目がつかれるように、画面とは40cm以上はなれます。1時間ごとに10〜15分は画面からはなれて休みます。',
+    'ディスプレイは目から40cm以上、画面の上端は目の高さまで。一連続作業時間は1時間以内、次までに10〜15分の作業休止、作業中に1〜2回の小休止。',
+    body, '厚生労働省「情報機器作業における労働衛生管理のためのガイドライン」リーフレット（docs/FACTS.md）')
 
 out = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'pics.json'
 out.write_text(json.dumps(PICS, ensure_ascii=False, indent=1) + '\n')

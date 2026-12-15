@@ -17,6 +17,7 @@
 - 個人的な事情は、公開リポジトリに書かない。
 
 ## 3. 今の状態
+- 2026-12-15 1.0.16：「絵で見る」に1枚追加（tools/pics.py。FACTSで確認済みの内容だけ）。test_pics・test_pics_stage 通過。
 - 2026-12-15 1.0.15：「絵で見る」に1枚追加（tools/pics.py。FACTSで確認済みの内容だけ）。test_pics・test_pics_stage 通過。
 - 2026-12-15 tools/test_pics_stage.py を追加：pics を持つ最初のステージを開き、授業のあとの「絵で見る（イメージ）」を選んで絵が1枚表示されることを確かめる（通った）。
 - 2026-12-15 1.0.14：「絵で見る」に1枚追加（tools/pics.py。FACTSで確認済みの内容だけ）。test_pics 0件。

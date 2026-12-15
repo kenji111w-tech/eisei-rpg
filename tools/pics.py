@@ -75,6 +75,22 @@ add('yotsu', '作業のきまり', '腰痛予防：持つ重さ', '体重の40%�
     '満18歳以上の男性が人力のみで取り扱う重量は体重のおおむね40%以下、女性はその60%位（体重の約24%）。重量物は身体を近づけ重心を低く。',
     body, '厚生労働省「職場における腰痛予防対策指針」（平成25年。docs/FACTS.md）')
 
+
+# 6 労働衛生の3管理
+def card(x, t, col, lines):
+    o = f'<rect x="{x}" y="24" width="74" height="92" rx="6" fill="{col}" stroke="#3a3a48" stroke-width="1"/>' + label(x + 37, 42, t, 10.5, '#1d3d6b')
+    return o + ''.join(label(x + 37, 62 + i * 15, l, 8.5, '#333', 'middle', False) for i, l in enumerate(lines))
+body = (label(120, 14, '労働衛生の3管理', 11, '#1d3d6b')
+        + card(4, '作業環境管理', '#dbe8f6', ['局所排気装置', '密閉化・湿潤化', '有害性の低い物へ'])
+        + card(83, '作業管理', '#fff6d0', ['ばく露時間の制限', '保護具の使用', '作業姿勢'])
+        + card(162, '健康管理', '#d8ecd0', ['健康診断の', '事後措置', '配置転換など'])
+        + label(42, 132, '場所', 10, '#1d3d6b') + label(120, 132, 'やり方', 10, '#1d3d6b') + label(198, 132, '人', 10, '#1d3d6b')
+        )
+add('kanri3', '作業のきまり', '労働衛生の3管理', '場所・やり方・人',
+    '台所の換気扇（場所をよくする）、ゴム手袋をはめて短時間で済ませる（やり方）、体調を見る（人）、と分けて考えるのと同じです。',
+    '作業環境管理＝局所排気装置の管理・密閉化・湿潤化・有害性の低い物への変更、作業管理＝ばく露時間の制限・保護具の使用・作業姿勢、健康管理＝健診の事後措置・配置転換など。',
+    body, '公表問題（労働衛生対策）niwell.or.jp（docs/FACTS.md。2026-12-15 ユーザー判断で使用可）')
+
 out = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'pics.json'
 out.write_text(json.dumps(PICS, ensure_ascii=False, indent=1) + '\n')
 print('wrote', len(PICS), 'pics ->', out)

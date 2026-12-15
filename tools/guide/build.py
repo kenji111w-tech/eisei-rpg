@@ -636,7 +636,7 @@ def build_study():
     body = ('<p class="lead">ゲームをしなくても、ここだけで勉強できます。表 → 要点 → 問題 の順がおすすめです。</p>'
             + '<div class="cards"><a class="card" href="last.html" style="border:2px solid var(--brand)"><b>⏰ 試験直前：ここだけは覚える</b><small>分野ごとの「覚える」と「まちがえやすい」</small></a>'
             + ''.join(f'<a class="card" href="points-{gi}.html"><b>📝 要点：{e(g)}</b><small>現場の「覚えること」を続けて読む</small></a>' for gi, (g, _) in enumerate(STUDY_GROUPS))
-            + '<a class="card" href="tables.html"><b>📊 まとめ表</b><small>6つの類・第4類の品名・保安距離・消火設備など ' + str(len(OB['tables'])) + ' 枚</small></a>'
+            + '<a class="card" href="tables.html"><b>📊 まとめ表</b><small>大事な数字や組み合わせ ' + str(len(OB['tables'])) + ' 枚</small></a>'
             + '<a class="card" href="miss.html"><b>⚠️ まちがえやすい一覧</b><small>分野ごとの「ここで迷う」1行</small></a>'
             + '<a class="card" href="range.html"><b>✅ 出題範囲</b><small>項目と、勉強できる所</small></a></div>'
             + box('memo', '案内役のアドバイス', [] ) .replace('<ul></ul>', '') + (f'<section class="box memo"><h2>✅ 案内役のアドバイス</h2><ul>{members}</ul></section>')

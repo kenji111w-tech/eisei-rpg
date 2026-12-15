@@ -91,6 +91,23 @@ add('kanri3', '作業のきまり', '労働衛生の3管理', '場所・やり�
     '作業環境管理＝局所排気装置の管理・密閉化・湿潤化・有害性の低い物への変更、作業管理＝ばく露時間の制限・保護具の使用・作業姿勢、健康管理＝健診の事後措置・配置転換など。',
     body, '公表問題（労働衛生対策）niwell.or.jp（docs/FACTS.md。2026-12-15 ユーザー判断で使用可）')
 
+
+# 7 局所排気装置のしくみ
+def part(x, y, w, t, col):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="26" rx="4" fill="{col}" stroke="#3a3a48"/>' + label(x + w / 2, y + 17, t, 9)
+body = ('<rect width="240" height="150" fill="#eef4fb"/>' + label(100, 14, '局所排気装置のしくみ', 10.5, '#1d3d6b')
+        + '<path d="M14 96 l24 -20 h12 l24 20z" fill="#c9d2de" stroke="#3a3a48"/>' + label(44, 112, 'フード', 9.5) + label(44, 124, '（発生源の近く）', 8, '#555', 'middle', False)
+        + '<path d="M44 76 V40 H200" fill="none" stroke="#7a8aa8" stroke-width="10"/>' + label(80, 34, 'ダクト', 9)
+        + part(98, 28, 56, '空気清浄', '#d8ecd0') + part(160, 28, 44, '排風機', '#fde2d8')
+        + '<path d="M204 41 H226 V20" fill="none" stroke="#7a8aa8" stroke-width="8"/>' + label(234, 64, '排気口↑', 8.5, '#333', 'end', False)
+        + '<path d="M60 58 h30" stroke="#b0301a" stroke-width="1.5"/><path d="M90 58 l-5 -3 v6z" fill="#b0301a"/>' + label(96, 62, '空気の流れ', 8.5, '#b0301a', 'start', False)
+        + label(150, 92, '空気清浄装置は', 9.5, '#1d3d6b') + label(150, 106, '排風機の手前', 11, '#1d3d6b')
+        + label(120, 142, 'ダクトは太すぎると速さ不足、細すぎると抵抗が大きい', 8.5, '#333', 'middle', False))
+add('kyokusho', '作業のきまり', '局所排気装置', 'フード→清浄→排風機',
+    '台所の換気扇のフードのように、よごれた空気をできるだけ発生源の近くで吸いこみ、きれいにしてから外へ出します。',
+    'フードで吸い、ダクトで運び、空気清浄装置できれいにしてから排風機で排気口へ。空気清浄装置は排風機の手前。ダクトは太すぎると搬送速度不足、細すぎると圧力損失が増える。屋内の第1種・第2種有機溶剤業務は、密閉設備・局所排気装置・プッシュプル型換気装置のいずれか。',
+    body, '公表問題（労働衛生対策）niwell.or.jp（2026-12-15 ユーザー判断で使用可）、有機溶剤中毒予防規則 第5条（docs/FACTS.md）')
+
 out = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'pics.json'
 out.write_text(json.dumps(PICS, ensure_ascii=False, indent=1) + '\n')
 print('wrote', len(PICS), 'pics ->', out)

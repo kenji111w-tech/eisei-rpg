@@ -123,6 +123,20 @@ add('sanso', '有害な環境', '酸素濃度と体への影響', '18%未満が�
     '酸素欠乏＝空気中の酸素が18%未満。21%ふつう、18%安全限界（連続換気が必要）、16%頭痛・吐き気、12%めまい・筋力低下、8%失神昏倒・7〜8分以内に死亡、6%瞬時に昏倒・呼吸停止。',
     body, '酸素欠乏症等防止規則 第2条、東京労働局 酸素欠乏症等の防止のリーフレット（docs/FACTS.md 143・339行）')
 
+# 9 衛生管理者の選任人数（安衛則7条1項4号、FACTS 29行）
+steps = [('50〜200', 1), ('〜500', 2), ('〜1,000', 3), ('〜2,000', 4), ('〜3,000', 5), ('3,000超', 6)]
+body = label(120, 14, '働く人の数と衛生管理者の人数', 10.5, '#1d3d6b')
+base = 116
+for i, (t, n) in enumerate(steps):
+    x = 12 + i * 37; h = n * 13
+    body += f'<rect x="{x}" y="{base - h}" width="33" height="{h}" fill="#3b6aa8" stroke="#2a4a7a" stroke-width="1"/>' + label(x + 16.5, base - h - 4, f'{n}人', 10, '#b0301a') + label(x + 16.5, base + 12, t, 7.5, '#333', 'middle', False)
+body += f'<line x1="8" y1="{base}" x2="232" y2="{base}" stroke="#3a3a48" stroke-width="1.2"/>'
+body += label(120, 144, '常時50人以上で選任・14日以内に', 9.5, '#1d3d6b')
+add('eiseikanri', '衛生管理体制', '衛生管理者の人数', '50人から1人、階段で6人まで',
+    '階段を1段ずつのぼるように、働く人がふえると衛生管理者の人数も1人ずつふえます。いちばん上は6人です。',
+    '常時50人以上で選任。50〜200人1人、201〜500人2人、501〜1,000人3人、1,001〜2,000人4人、2,001〜3,000人5人、3,001人以上6人。事由発生から14日以内に選任し、遅滞なく報告。',
+    body, '労働安全衛生規則 第7条（docs/FACTS.md 28〜30行）')
+
 out = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'pics.json'
 out.write_text(json.dumps(PICS, ensure_ascii=False, indent=1) + '\n')
 print('wrote', len(PICS), 'pics ->', out)

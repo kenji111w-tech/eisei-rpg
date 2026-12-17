@@ -261,6 +261,25 @@ add('dosuuritsu', '健康管理', '度数率と強度率', '人数で頻度・�
     '度数率＝労働災害による死傷者数÷延べ実労働時間数×1,000,000（災害の頻度）。強度率＝延べ労働損失日数÷延べ実労働時間数×1,000（災害の重さ）。年千人率は1年間の労働者1,000人あたりの死傷者数。',
     body, '厚生労働省「労働災害動向調査 用語の説明」、職場のあんぜんサイト（docs/FACTS.md 273行）')
 
+# 18 健康保持増進対策（THP）の進め方（THP指針、FACTS 269・270行）
+steps = ['方針の表明', '推進体制', '課題の把握', '目標の設定', '措置の決定', '計画の作成', '計画の実施', '結果の評価']
+body = label(120, 13, '健康づくり（THP）の進め方', 10.5, '#1d3d6b')
+for i, t in enumerate(steps):
+    r, c = divmod(i, 4)
+    x = 8 + (c if r == 0 else 3 - c) * 58; y = 24 + r * 46
+    col = '#3b6aa8' if r == 0 else '#5a9a4a'
+    body += f'<rect x="{x}" y="{y}" width="50" height="32" rx="5" fill="{col}"/>' + label(x + 25, y + 13, str(i + 1), 9, '#fff') + label(x + 25, y + 26, t, 7.5 if len(t) > 5 else 8, '#fff', 'middle', False)
+    if i in (0, 1, 2): body += f'<path d="M{x + 51} {y + 16} h6" stroke="#3a3a48" stroke-width="1.4"/>'
+    if i in (4, 5, 6): body += f'<path d="M{x - 1} {y + 16} h-6" stroke="#3a3a48" stroke-width="1.4"/>'
+body += '<path d="M207 57 v12" stroke="#3a3a48" stroke-width="1.4"/><path d="M204 66 h6 l-3 4z" fill="#3a3a48"/>'
+body += label(120, 120, '課題のない人もふくめ、集団に働きかける', 8.5, '#1d3d6b')
+body += label(120, 134, '（ポピュレーションアプローチ）', 8, '#333', 'middle', False)
+body += label(120, 146, '措置：運動指導・メンタルヘルスケア・栄養指導・保健指導 など', 7, '#333', 'middle', False)
+add('thp', '健康管理', '健康保持増進対策の進め方', '方針→体制→課題→目標→…→評価',
+    '旅行の計画のように、行き先（方針）を決め、係（体制）を決め、課題と目標を決めてから、計画・実行・ふり返り（評価）へ進みます。',
+    '健康保持増進対策の進め方：方針の表明→推進体制の確立→課題の把握→目標の設定→措置の決定→計画の作成→計画の実施→実施結果の評価。令和2年4月1日適用の改正で、課題のない労働者もふくめ集団に働きかける視点（ポピュレーションアプローチ）を強化。措置は運動指導・メンタルヘルスケア・栄養指導・口腔保健指導・保健指導などの健康指導、健康教育、健康相談など。',
+    body, '厚生労働省「事業場における労働者の健康保持増進のための指針」（THP指針）とその改正資料（docs/FACTS.md 269・270行）')
+
 out = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'pics.json'
 out.write_text(json.dumps(PICS, ensure_ascii=False, indent=1) + '\n')
 print('wrote', len(PICS), 'pics ->', out)

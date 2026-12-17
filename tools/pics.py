@@ -447,6 +447,21 @@ add('shokuchu', '健康管理', '細菌性食中毒の型', '感染型と毒素�
     '感染型：サルモネラ（鶏卵・食肉）・腸炎ビブリオ（好塩菌、生鮮魚介類）・カンピロバクター（鶏肉）。毒素型：黄色ブドウ球菌（毒素エンテロトキシンは熱に強い）・ボツリヌス菌（神経毒。真空パックの低酸性食品など）。ウェルシュ菌の芽胞は熱に強く100℃でも生き残る。',
     body, '公表問題、厚労省「細菌による食中毒」、農林水産省（docs/FACTS.md 286・287行）')
 
+# 28 ノロウイルス（厚労省 ノロウイルスに関するQ&A、FACTS 288行）
+body = label(120, 13, 'ノロウイルス', 10.5, '#1d3d6b')
+body += '<rect x="8" y="22" width="224" height="20" rx="4" fill="#3b6aa8"/>' + label(120, 36, '冬に多い', 9.5, '#fff')
+body += '<ellipse cx="44" cy="74" rx="30" ry="18" fill="#cfc3b0" stroke="#7a6a50"/>' + '<path d="M18 72 Q44 56 70 72" fill="none" stroke="#7a6a50"/>'
+body += label(44, 104, '二枚貝', 8, '#333', 'middle', False)
+body += label(150, 62, '中心部 85〜90℃で', 9, '#b0301a') + label(150, 78, '90秒以上の加熱', 9.5, '#b0301a')
+body += label(150, 94, '（が望まれる）', 7.5, '#555', 'middle', False)
+body += '<line x1="8" y1="112" x2="232" y2="112" stroke="#c9d2de"/>'
+body += '<rect x="8" y="118" width="108" height="24" rx="4" fill="#fff" stroke="#b0301a"/>' + label(62, 128, 'エタノール', 8, '#b0301a') + label(62, 139, '十分に失活しない', 7, '#333', 'middle', False)
+body += '<rect x="124" y="118" width="108" height="24" rx="4" fill="#fff" stroke="#2f6a28"/>' + label(178, 128, '有効', 8, '#2f6a28') + label(178, 139, '次亜塩素酸ナトリウム・加熱', 6.8, '#333', 'middle', False)
+add('noro', '健康管理', 'ノロウイルス', '85〜90℃で90秒以上',
+    '貝の中心に温度計をさすように、「何℃で何秒」をセットで覚えます。',
+    'ノロウイルスは冬に多い。二枚貝は中心部85〜90℃で90秒以上の加熱が望まれる。エタノールでは十分に失活しない。次亜塩素酸ナトリウムや加熱が有効。',
+    body, '厚労省「ノロウイルスに関するQ&A」（docs/FACTS.md 288行）')
+
 out = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'pics.json'
 out.write_text(json.dumps(PICS, ensure_ascii=False, indent=1) + '\n')
 print('wrote', len(PICS), 'pics ->', out)

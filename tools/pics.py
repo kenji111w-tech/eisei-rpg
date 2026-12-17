@@ -462,6 +462,20 @@ add('noro', '健康管理', 'ノロウイルス', '85〜90℃で90秒以上',
     'ノロウイルスは冬に多い。二枚貝は中心部85〜90℃で90秒以上の加熱が望まれる。エタノールでは十分に失活しない。次亜塩素酸ナトリウムや加熱が有効。',
     body, '厚労省「ノロウイルスに関するQ&A」（docs/FACTS.md 288行）')
 
+# 29 必要換気量の式（公表問題、FACTS 253行）
+body = label(120, 13, '必要換気量（m³/h）の求め方', 10.5, '#1d3d6b')
+body += '<rect x="20" y="24" width="200" height="26" rx="4" fill="#fff" stroke="#3b6aa8"/>' + label(120, 41, '在室者の呼出CO2量（m³/h）', 8.5, '#3b6aa8')
+body += '<line x1="20" y1="58" x2="220" y2="58" stroke="#333" stroke-width="2"/>'
+body += '<rect x="20" y="64" width="200" height="26" rx="4" fill="#fff" stroke="#c8572a"/>' + label(120, 81, '室内CO2基準濃度 − 外気CO2濃度', 8.5, '#c8572a')
+rows = [('基準濃度', '0.1%（1,000ppm）'), ('外気', '0.03〜0.04%'), ('最後に', '％なら×100、ppmなら×1,000,000')]
+for i, (a, b) in enumerate(rows):
+    y = 108 + i * 14
+    body += label(40, y, a, 8, '#1d3d6b', 'start') + label(92, y, b, 7.8, '#333', 'start', False)
+add('kanki', '事務所のきまり', '必要換気量の式', 'CO2量÷濃度の差',
+    '分数の上と下に入れるものを決めて、そこに数字を入れて計算します。',
+    '必要換気量＝在室者の呼出CO2量÷（室内CO2基準濃度−外気CO2濃度）。濃度が％なら×100、ppmなら×1,000,000。室内の基準濃度は0.1%（1,000ppm）、外気は0.03〜0.04%。',
+    body, '公表問題（必要換気量）（docs/FACTS.md 253行）')
+
 out = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'pics.json'
 out.write_text(json.dumps(PICS, ensure_ascii=False, indent=1) + '\n')
 print('wrote', len(PICS), 'pics ->', out)

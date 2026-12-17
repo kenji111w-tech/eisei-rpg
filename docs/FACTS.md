@@ -126,7 +126,7 @@
 | 化学物質管理者：リスクアセスメント対象物を製造・取扱い・譲渡提供する事業場で、規模にかかわらず選任（令和6年4月1日から）【改正】 | 安衛則第12条の5 | https://www.mhlw.go.jp/content/11300000/FAQ_20240228.pdf 、https://jsite.mhlw.go.jp/hokkaido-roudoukyoku/content/contents/001808009.pdf | 確認済み |
 | 局所排気装置の定期自主検査は1年以内ごとに1回、記録3年 | 有機則第20条・第21条、粉じん則第17条・第18条 | https://www.mhlw.go.jp/web/t_doc?dataId=74090000&dataType=0&pageNo=1 | 確認済み |
 | 防じんマスク・防毒マスク・電動ファン付き呼吸用保護具は国家検定（型式検定）品。防毒機能つき電動ファン付き呼吸用保護具は令和5年10月1日から型式検定の対象【改正】 | 安衛法第44条の2、安衛令第14条の2 | https://anzeninfo.mhlw.go.jp/user/anzen/kag/pdf/taisaku/common_PPE.pdf 、https://www.mhlw.go.jp/content/001078299.pdf | 確認済み（一部：令第14条の2の本文は未読） |
-| ろ過式（防じんマスク・防毒マスクなど）は吸入する空気をフィルタできれいにする呼吸用保護具で、酸素濃度18%未満の場所では使用してはならない。酸素欠乏（18%未満）・酸素濃度不明なら自給式呼吸器か送気マスク | 厚労省 呼吸用保護具の資料 | https://www.mhlw.go.jp/file/06-Seisakujouhou-11300000-Roudoukijunkyokuanzeneiseibu/r100.pdf | 確認済み（2026-12-17） |
+| ろ過式（防じんマスク・防毒マスクなど）は吸入する空気をフィルタできれいにする呼吸用保護具で、酸素濃度18%未満の場所では使用してはならない。酸素欠乏（18%未満）・酸素濃度不明なら給気式（自給式呼吸器か送気マスク） | 厚労省 呼吸用保護具の資料 | https://www.mhlw.go.jp/file/06-Seisakujouhou-11300000-Roudoukijunkyokuanzeneiseibu/r100.pdf | 確認済み（2026-12-17） |
 | 呼吸用保護具の交換基準：吸収缶・ろ過材は使用限度時間に達したら交換（破損・変形も） | 岡山労働局リーフレット（通達「防じんマスク、防毒マスク及び電動ファン付き呼吸用保護具の選択、使用等について」基発0525第3号） | https://jsite.mhlw.go.jp/okayama-roudoukyoku/content/contents/002273987.pdf | 確認済み（2026-12-17） |
 
 

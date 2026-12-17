@@ -364,6 +364,27 @@ add('jinpai', '有害な環境', 'じん肺の特徴', '治らず、やめても
     'じん肺は粉じんの吸入による線維増殖性変化。初期は自覚症状が乏しい。治らず、ばく露を中止しても進行することがある。合併症に肺結核・続発性気管支炎・続発性気胸・原発性肺がんなど。溶接工肺は酸化鉄ヒューム、けい肺は遊離けい酸。',
     body, '公表問題（粉じんによる健康障害）niwell.or.jp（docs/FACTS.md 342行）')
 
+# 24 振動障害と日振動ばく露量（厚労省 振動工具の資料・公表問題、FACTS 355・356行）
+body = label(120, 13, '振動の障害と1日のばく露量 A(8)', 10.5, '#1d3d6b')
+body += '<rect x="8" y="24" width="108" height="20" rx="4" fill="#3b6aa8"/>' + label(62, 38, '局所振動（手・腕）', 8.5, '#fff')
+for i, t in enumerate(['レイノー現象（白指）', '冬期に多い', '手のしびれ（末梢神経）']):
+    body += label(24 if i == 1 else 12, 60 + i * 14, t, 8, '#b0301a' if i == 1 else '#333', 'start', i != 1)
+body += '<rect x="124" y="24" width="108" height="20" rx="4" fill="#7a5aa8"/>' + label(178, 38, '全身振動', 8.5, '#fff')
+body += label(178, 64, '腰痛など', 9, '#333', 'middle', False)
+body += '<line x1="8" y1="98" x2="232" y2="98" stroke="#c9d2de"/>'
+x0, x1 = 20, 220
+body += f'<rect x="{x0}" y="112" width="{(x1 - x0) / 2}" height="12" fill="#7fb36a"/>'
+body += f'<rect x="{x0 + (x1 - x0) / 2}" y="112" width="{(x1 - x0) / 2}" height="12" fill="#e0a030"/>'
+for v, t, col in [(2.5, '対策値 2.5m/s²', '#a06a10'), (5.0, '限界値 5.0m/s²', '#b0301a')]:
+    x = x0 + (x1 - x0) * v / 5.0
+    body += f'<line x1="{x}" y1="106" x2="{x}" y2="130" stroke="{col}" stroke-width="2"/>'
+    body += label(x if v < 5 else 232, 142, t, 8, col, 'middle' if v < 5 else 'end')
+body += label(x0, 142, '0', 8, '#555', 'start', False)
+add('shindou', '有害な環境', '振動障害と日振動ばく露量', '対策値2.5・限界値5.0',
+    '体重計の目盛りのように、1日のばく露量 A(8) に「対策値」と「限界値」の2本の線が引いてあります。',
+    '局所振動障害は、手のしびれなどの末梢神経障害、レイノー現象（冬期に多い）など。全身振動障害は腰痛など。日振動ばく露限界値 A(8)＝5.0m/s²、日振動ばく露対策値 A(8)＝2.5m/s²。',
+    body, '厚労省 振動工具の取扱いの資料、公表問題（docs/FACTS.md 355・356行）')
+
 out = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'pics.json'
 out.write_text(json.dumps(PICS, ensure_ascii=False, indent=1) + '\n')
 print('wrote', len(PICS), 'pics ->', out)

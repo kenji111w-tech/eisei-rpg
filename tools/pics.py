@@ -510,6 +510,26 @@ add('kanrei', '有害な環境', '寒さと気圧の障害', '35℃以下・0℃
     '低体温症は中心部の温度が約35℃以下。凍瘡は0℃以上の寒冷で起こり、凍傷は組織の凍結壊死。減圧症は窒素の気泡化。',
     body, '公表問題（有害要因による健康障害）（docs/FACTS.md 356行）')
 
+# 32 免疫のしくみ（公表問題、FACTS 203行）
+body = label(120, 13, '免疫：抗原と抗体', 10.5, '#1d3d6b')
+body += '<circle cx="40" cy="44" r="13" fill="#c8572a"/>' + ''.join(f'<line x1="{40 + 13 * c}" y1="{44 + 13 * s_}" x2="{40 + 18 * c}" y2="{44 + 18 * s_}" stroke="#c8572a" stroke-width="2"/>' for c, s_ in [(1,0),(-1,0),(0,1),(0,-1),(0.7,0.7),(-0.7,-0.7),(0.7,-0.7),(-0.7,0.7)])
+body += label(40, 76, '抗原（異物）', 7.8, '#c8572a')
+body += '<path d="M120 34 L120 50 M120 34 L110 24 M120 34 L130 24" stroke="#3b6aa8" stroke-width="3" fill="none"/>'
+body += label(120, 66, '抗体', 8.5, '#3b6aa8') + label(120, 77, '免疫グロブリン', 7, '#333', 'middle', False)
+body += '<path d="M106 44 L64 44 M70 40 L64 44 L70 48" stroke="#333" fill="none"/>' + label(86, 38, '結合', 7.5, '#333', 'middle', False)
+body += label(188, 40, '決まった抗原に', 7.6, '#333', 'middle', False) + label(188, 52, '特異的に結合する', 7.6, '#333', 'middle', False)
+body += '<line x1="8" y1="86" x2="232" y2="86" stroke="#c9d2de"/>'
+cards = [('体液性免疫', 'B細胞が抗体をつくる', '#3b6aa8'), ('細胞性免疫', 'T細胞などが直接攻撃', '#2f6a28')]
+for i, (a, b, col) in enumerate(cards):
+    x = 6 + i * 116
+    body += f'<rect x="{x}" y="94" width="112" height="18" rx="4" fill="{col}"/>' + label(x + 56, 107, a, 8.5, '#fff')
+    body += label(x + 56, 125, b, 7.6, '#333', 'middle', False)
+body += label(120, 143, 'アレルギー＝免疫反応が体を傷つける／免疫不全＝働きが低下', 6.6, '#555', 'middle', False)
+add('meneki', '健康管理', '免疫のしくみ', 'B細胞は抗体、T細胞は直接',
+    '鍵と鍵穴のように、抗体が決まった抗原にくっつく図で覚えます。',
+    '抗原は異物と認識される物質、抗体は抗原に特異的に結合する免疫グロブリン。体液性免疫はB細胞が抗体をつくる、細胞性免疫はT細胞などが直接攻撃。アレルギーは免疫反応が体を傷つけること、免疫不全は機能が低下して感染症にかかりやすくなること。',
+    body, '公表問題（免疫）（docs/FACTS.md 203行）')
+
 out = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'pics.json'
 out.write_text(json.dumps(PICS, ensure_ascii=False, indent=1) + '\n')
 print('wrote', len(PICS), 'pics ->', out)

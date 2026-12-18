@@ -693,6 +693,25 @@ add('kinzoku', '有害な環境', '金属による健康障害', '鉛は貧血�
     '鉛中毒：貧血・伸筋まひ・腹部の疝痛・末梢神経障害。金属水銀：感情不安定・幻覚などの精神障害、手指のふるえ。マンガン：パーキンソン病に似た神経症状。カドミウム：上気道炎・肺炎・腎機能障害。クロム：鼻中隔穿孔・肺がん・上気道がん。ベリリウム：皮膚炎・肺炎・ベリリウム肺。鉛の尿中の代謝物はデルタアミノレブリン酸。',
     body, '衛生管理者試験 公表問題（金属による健康障害）（docs/FACTS.md 335・336・339行）')
 
+# 42 体温の調節（公表問題、FACTS 225・237行）
+body = label(120, 13, '体温の調節', 10.5, '#1d3d6b')
+body += '<rect x="60" y="21" width="120" height="20" rx="5" fill="#5b6f8f"/>' + label(120, 35, '中枢：間脳の視床下部', 8.4, '#fff')
+body += '<path d="M90 41 L56 54" stroke="#888" stroke-width="1.2"/><path d="M150 41 L184 54" stroke="#888" stroke-width="1.2"/>'
+body += '<rect x="6" y="54" width="110" height="52" rx="5" fill="#fff" stroke="#c8572a"/>'
+body += label(61, 68, '暑いとき', 8.6, '#c8572a')
+body += label(61, 83, '皮膚の血管が拡張', 7.4, '#333', 'middle', False)
+body += label(61, 97, '発汗で熱を逃がす', 7.4, '#333', 'middle', False)
+body += '<rect x="124" y="54" width="110" height="52" rx="5" fill="#fff" stroke="#3b6aa8"/>'
+body += label(179, 68, '寒いとき', 8.6, '#3b6aa8')
+body += label(179, 83, '皮膚の血管が収縮', 7.4, '#333', 'middle', False)
+body += '<rect x="6" y="112" width="228" height="34" rx="5" fill="#fff" stroke="#2f6a28"/>'
+body += label(120, 125, '蒸発には「発汗」と「不感蒸泄」がある', 7.6, '#2f6a28', 'middle', False)
+body += label(120, 139, '体を一定に保つしくみ＝恒常性（ホメオスタシス）', 7.4, '#333', 'middle', False)
+add('taion', '健康管理', '体温の調節', '暑いと拡張・寒いと収縮',
+    'エアコンの操作盤にたとえて、体温を調節する中枢は視床下部と覚えます。',
+    '体温調節の中枢は間脳の視床下部。寒いとき皮膚の血管は収縮し、暑いとき拡張して発汗で放熱する。蒸発には発汗と不感蒸泄がある。体を一定に保つしくみは恒常性（ホメオスタシス）。',
+    body, '衛生管理者試験 公表問題（docs/FACTS.md 225・237行）')
+
 out = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'pics.json'
 out.write_text(json.dumps(PICS, ensure_ascii=False, indent=1) + '\n')
 print('wrote', len(PICS), 'pics ->', out)

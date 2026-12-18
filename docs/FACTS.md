@@ -119,6 +119,7 @@
 | 酸素欠乏危険場所の作業は作業主任者（技能講習）と特別教育の両方が必要 | 安衛令第6条第21号、酸欠則第11条・第12条 | https://www.mhlw.go.jp/web/t_doc?dataId=74105000&dataType=0&pageNo=1 | 確認済み |
 | 特別教育の号：潜水の送気調節23号、高圧室内作業24号の2、酸欠26号、透過写真撮影28号、特定粉じん作業29号、石綿の解体等37号。有機溶剤・特定化学物質の取扱いには号がない | 安衛則第36条 | https://jsite.mhlw.go.jp/okayama-roudoukyoku/hourei_seido_tetsuzuki/anzen_eisei/hourei_seido/shikaku/shikaku01.html 、https://jsite.mhlw.go.jp/nagano-roudoukyoku/content/contents/roudoujyouken_handbook202602-17.pdf | 確認済み |
 | 特別教育を行ったら受講者・科目などの記録を作成し3年間保存 | 安衛則第38条 | https://anzeninfo.mhlw.go.jp/yougo/yougo50_1.html | 確認済み |
+| 特別教育の号（つづき）：廃棄物の焼却施設でのばいじん・焼却灰等の取扱い（34号）、焼却炉・集じん機等の保守点検等（35号）、解体等（36号） | 安衛則第36条第34号〜第36号（厚労省 ダイオキシン類ばく露防止対策 関係法令） | https://www.mhlw.go.jp/content/11303000/001448055.pdf | 確認済み（2026-12-19） |
 | 製造等禁止：黄りんマッチ、ベンジジン、4-アミノジフェニル、石綿、4-ニトロジフェニル、ビス（クロロメチル）エーテル、ベータ-ナフチルアミン、ベンゼンを含むゴムのり。試験研究のためは政令の要件（製造は都道府県労働局長の許可） | 安衛法第55条、安衛令第16条 | https://www.mhlw.go.jp/shingi/2007/03/s0306-9g.html 、https://www.mhlw.go.jp/content/11303000/000541724.pdf | 確認済み（許可者は一般の解説どおり。令第16条第2項の本文は未読） |
 | 製造許可（厚生労働大臣）＝第1類物質：ジクロルベンジジン、アルファ-ナフチルアミン、塩素化ビフェニル（PCB）、オルト-トリジン、ジアニシジン、ベリリウム、ベンゾトリクロリド | 安衛法第56条、安衛令第17条・別表第三第1号 | https://www.mhlw.go.jp/topics/bukyoku/roudou/an-eihou/dl/06-331d.pdf | 確認済み |
 | ラベル表示（第57条）・SDSの交付（第57条の2）。事業場内で容器に入れて保管するときも名称などの明示が必要【改正（令和5年4月）】 | 安衛法第57条・第57条の2、安衛則第33条の2 | https://www.mhlw.go.jp/content/11300000/FAQ_20240228.pdf | 確認済み |

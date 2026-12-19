@@ -32,6 +32,7 @@
 | 少なくとも1人を専任：常時1,000人超、または常時500人超で坑内労働・労基則第18条の業務に常時30人以上 | 安衛則第7条第1項第5号 | https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/roudoukijun/faq/5.html | 確認済み |
 | 第一種（または衛生工学・医師など）でないと選べない業種：農林畜水産業、鉱業、建設業、製造業、電気・ガス・水道・熱供給業、運送業、自動車整備業、機械修理業、医療業、清掃業 | 安衛則第7条第1項第3号 | https://anzeninfo.mhlw.go.jp/yougo/yougo33_1.html | 確認済み |
 | 衛生管理者は少なくとも毎週1回作業場等を巡視 | 安衛則第11条 | https://anzeninfo.mhlw.go.jp/yougo/yougo33_1.html | 確認済み |
+| 専属の原則について、厚労省は通達（平成18年基発第0331004号「自社の労働者以外の者を衛生管理者等に選任することについて」）で自社の労働者以外の者を選任できる場合を示している。そのため「よその会社の人はだめ」とは書かない | 厚生労働省 通達 | https://www.mhlw.go.jp/topics/bukyoku/roudou/an-eihou/dl/ka060331004a.pdf | 確認済み（2026-12-19 K1-2 授業から外した） |
 | 産業医は常時50人以上で選任。常時1,000人以上、または有害業務に常時500人以上で専属。3,000人超で2人以上 | 安衛法第13条、安衛令第5条、安衛則第13条 | https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/faq/newpage_50446.html | 確認済み |
 | 産業医も事由発生から14日以内に選任 | 安衛則第13条第1項第1号 | https://www.mhlw.go.jp/stf2/shingi2/2r9852000000qmvh-att/2r9852000000rytu.pdf | 確認済み（選任報告は衛生管理者と同じ扱い。条文の第2項は資料で省略） |
 | 産業医の巡視は少なくとも毎月1回。毎月1回以上所定の情報提供を受け、事業者の同意があれば2か月に1回以上 | 安衛則第15条 | https://anzeninfo.mhlw.go.jp/yougo/yougo19_1.html | 確認済み |

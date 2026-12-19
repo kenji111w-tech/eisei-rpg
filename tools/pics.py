@@ -1009,6 +1009,28 @@ add('gyouko', '健康管理', '凝固と凝集', 'フィブリンは凝固・抗
     '血液の凝固は、血漿中のフィブリノーゲンがフィブリンに変化し、赤血球などが絡みついて固まる現象。凝集は、赤血球表面のA抗原・B抗原（凝集原）と血清中の抗A・抗Bが反応して起こり、ABO式血液型の分類に使う。A型の血清は抗B抗体をもつ。血清は血漿からフィブリノーゲンを除いたもの。',
     body, '公表問題、帝京短期大学紀要（docs/FACTS.md 202〜206行）')
 
+# 57 神経の分かれ方（公表問題 511.pdf、京都大学OCW、FACTS 236〜240行）
+body = label(120, 13, '神経の分かれ方', 10.5, '#1d3d6b')
+body += '<rect x="80" y="20" width="80" height="18" rx="4" fill="#1d3d6b"/>' + label(120, 32, '神経系', 8, '#fff')
+body += '<path d="M100 38 L56 50 M140 38 L184 50" stroke="#555" stroke-width="1.2"/>'
+body += '<rect x="6" y="50" width="100" height="34" rx="5" fill="#fff" stroke="#3b6aa8"/>'
+body += label(56, 63, '中枢神経', 8, '#3b6aa8') + label(56, 77, '脳・脊髄', 6.6, '#333', 'middle', False)
+body += '<rect x="134" y="50" width="100" height="34" rx="5" fill="#fff" stroke="#c8572a"/>'
+body += label(184, 63, '末梢神経', 8, '#c8572a') + label(184, 77, '体性神経・自律神経', 6.2, '#333', 'middle', False)
+body += '<path d="M164 84 L146 94 M204 84 L218 94" stroke="#555" stroke-width="1.2"/>'
+body += '<rect x="112" y="94" width="58" height="34" rx="4" fill="#fdeee6"/>' + label(141, 106, '体性神経', 6.8, '#8a3a10') + label(141, 118, '感覚・運動', 5.8, '#333', 'middle', False)
+body += '<rect x="176" y="94" width="58" height="34" rx="4" fill="#fdeee6"/>' + label(205, 106, '自律神経', 6.8, '#8a3a10') + label(205, 118, '意志と関係なく', 5.4, '#333', 'middle', False)
+body += '<rect x="6" y="90" width="100" height="54" rx="5" fill="#e6edf6"/>'
+body += label(56, 102, '大脳と脊髄は逆', 6.8, '#1d3d6b')
+body += label(56, 116, '大脳：外側が灰白質', 5.8, '#333', 'middle', False)
+body += label(56, 127, '脊髄：外側が白質', 5.8, '#333', 'middle', False)
+body += label(56, 139, '脊髄は脊髄反射の中枢', 5.8, '#b0301a', 'middle', False)
+body += label(173, 141, 'ニューロン：長い軸索1本・短い樹状突起', 5.4, '#555', 'middle', False)
+add('shinkei', '健康管理', '神経の分かれ方', '中枢と末梢・大脳と脊髄は逆',
+    '本社（中枢）と、全国の支店に伸びる回線（末梢）にたとえて、2つに分けて覚えます。',
+    '神経系は中枢神経（脳・脊髄）と末梢神経に分かれ、末梢神経は体性神経（感覚神経・運動神経）と自律神経（内臓などのはたらきを意志とは関係なく調節）からなる。神経細胞（ニューロン）は細胞体・短い樹状突起・1本の長い軸索をもつ。大脳は外側が灰白質・内側が白質、脊髄は外側が白質・中心が灰白質。脊髄は脳と体の連絡路で、脊髄反射の中枢。',
+    body, '公表問題、京都大学OCW（docs/FACTS.md 236〜240行）')
+
 out = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'pics.json'
 out.write_text(json.dumps(PICS, ensure_ascii=False, indent=1) + '\n')
 print('wrote', len(PICS), 'pics ->', out)

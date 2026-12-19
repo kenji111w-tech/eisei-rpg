@@ -1046,6 +1046,37 @@ add('jiritsu', '健康管理', '交感神経と副交感神経', '心拍↑消�
     '自律神経は内臓などのはたらきを意志とは関係なく調節する。交感神経は活発な興奮状態や身体活動を高める場合に、副交感神経は休息中や安眠中に活発化する。交感神経は心拍数を増やし、消化管の運動を抑え、気管支を広げ、瞳孔を開く。副交感神経はその反対。自律神経の中枢は間脳の視床下部。',
     body, '公表問題、厚生労働省（人体各器官名称）、京都大学OCW（docs/FACTS.md 238・241〜243行）')
 
+# 59 目と耳のしくみ（公表問題 感覚器系、FACTS 245〜246行）
+body = label(120, 13, '目と耳のしくみ', 10.5, '#1d3d6b')
+body += '<rect x="6" y="20" width="112" height="124" rx="5" fill="#fff" stroke="#3b6aa8"/>'
+body += label(62, 32, '目', 9, '#3b6aa8')
+# 目の断面（円）と像を結ぶ点
+body += '<circle cx="62" cy="58" r="17" fill="#eef3fa" stroke="#3b6aa8"/>'
+body += '<ellipse cx="47" cy="58" rx="3" ry="8" fill="#9fb9dc"/>'
+body += '<path d="M79 44 A17 17 0 0 1 79 72" fill="none" stroke="#c8572a" stroke-width="2.4"/>'
+body += label(40, 82, '水晶体', 5.6, '#3b6aa8') + label(92, 82, '網膜', 5.6, '#c8572a')
+body += '<circle cx="70" cy="58" r="2" fill="#555"/>' + '<circle cx="79" cy="58" r="2" fill="#c8572a"/>' + '<circle cx="88" cy="58" r="2" fill="#555"/>'
+body += label(70, 52, '近視', 5, '#555') + label(90, 52, '遠視', 5, '#555', 'start')
+body += label(12, 96, 'ピント＝水晶体の厚さ', 6, '#333', 'start', False)
+body += label(12, 107, '錐状体：明るい所・色', 6, '#333', 'start', False)
+body += label(12, 118, '杆状体：暗い所・明暗', 6, '#333', 'start', False)
+body += label(12, 129, '暗順応：暗い所でだんだん', 6, '#333', 'start', False)
+body += label(12, 139, '　　　　見えるようになる', 6, '#333', 'start', False)
+body += '<rect x="122" y="20" width="112" height="124" rx="5" fill="#fff" stroke="#2f6a28"/>'
+body += label(178, 32, '耳（外耳・中耳・内耳）', 7.4, '#2f6a28')
+ear = [('内耳の蝸牛', '音を感じる'), ('内耳の前庭', '体のかたむき'), ('内耳の半規管', '体の回転')]
+for i, (a, b) in enumerate(ear):
+    y = 40 + i * 22
+    body += f'<rect x="128" y="{y}" width="100" height="18" rx="3" fill="#eef6ec"/>'
+    body += label(132, y + 12.5, a, 6.2, '#2f6a28', 'start') + label(224, y + 12.5, b, 6, '#333', 'end', False)
+body += label(132, 112, '中耳の鼓室 ─ 耳管 ─ のど（咽頭）', 5.8, '#333', 'start', False)
+body += label(132, 124, '鼓室の中の圧は、', 5.8, '#333', 'start', False)
+body += label(132, 135, '外の気圧と同じに保たれる', 5.8, '#333', 'start', False)
+add('memimi', '健康管理', '目と耳のしくみ', '像は網膜・音は蝸牛',
+    '目はカメラ（水晶体がレンズ、網膜がフィルム）、耳は3つの部屋（外耳・中耳・内耳）にたとえて覚えます。',
+    '目に入った光は網膜に像を結び、ピントは水晶体の厚さで調節する。網膜の錐状体は明るい所で色を、杆状体は暗い所で明暗を感じる。網膜の前に像を結ぶのが近視、後ろが遠視。明るい所から暗い所に入り、徐々に見えるようになるのが暗順応。耳は外耳・中耳・内耳に分かれ、内耳の蝸牛は聴覚、前庭は体の傾き、半規管は回転を感じる。中耳の鼓室は耳管で咽頭に通じ、内圧は外気圧と等しく保たれる。',
+    body, '公表問題（感覚器系、docs/FACTS.md 245〜247行）')
+
 out = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'pics.json'
 out.write_text(json.dumps(PICS, ensure_ascii=False, indent=1) + '\n')
 print('wrote', len(PICS), 'pics ->', out)

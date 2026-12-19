@@ -987,6 +987,28 @@ add('shouka', '健康管理', '消化酵素と栄養素', 'アミラーゼ・ペ
     '糖質はアミラーゼ（だ液・膵液）でブドウ糖に、たんぱく質はペプシン（胃液）・トリプシン（膵液）でアミノ酸に、脂肪はリパーゼ（膵液）で脂肪酸とグリセリンに分解される。胆汁は肝臓で作られ消化酵素をふくまないが、脂質の消化を容易にする。栄養は主に小腸の絨毛から吸収され、無機塩・ビタミンは分解されずに吸収される。',
     body, '公表問題、厚生労働省 審議会資料（消化器系）（docs/FACTS.md 223〜225行）')
 
+# 56 凝固と凝集（公表問題 501.pdf、帝京短期大学紀要、FACTS 204〜206行）
+body = label(120, 13, '凝固と凝集はちがう', 10.5, '#1d3d6b')
+body += '<rect x="6" y="20" width="112" height="98" rx="5" fill="#fff" stroke="#b0301a"/>'
+body += label(62, 34, '凝固', 9, '#b0301a')
+body += label(62, 48, '血が固まる（止血）', 6.4, '#333', 'middle', False)
+body += '<rect x="16" y="56" width="92" height="16" rx="3" fill="#fdeee6"/>' + label(62, 67, 'フィブリノーゲン', 6.6, '#8a3a10')
+body += '<path d="M62 74 L62 82" stroke="#b0301a" stroke-width="1.4"/><path d="M58 80 L62 86 L66 80 Z" fill="#b0301a"/>'
+body += '<rect x="16" y="88" width="92" height="16" rx="3" fill="#b0301a"/>' + label(62, 99, 'フィブリン', 6.8, '#fff')
+body += label(62, 113, '赤血球などがからみつく', 5.8, '#555', 'middle', False)
+body += '<rect x="122" y="20" width="112" height="98" rx="5" fill="#fff" stroke="#3b6aa8"/>'
+body += label(178, 34, '凝集', 9, '#3b6aa8')
+body += label(178, 48, '赤血球が集まる（血液型）', 6.4, '#333', 'middle', False)
+body += '<rect x="132" y="56" width="92" height="16" rx="3" fill="#e6edf6"/>' + label(178, 67, '赤血球の凝集原（抗原）', 6, '#1d3d6b')
+body += label(178, 81, '＋', 8, '#3b6aa8')
+body += '<rect x="132" y="88" width="92" height="16" rx="3" fill="#3b6aa8"/>' + label(178, 99, '血清の抗体（抗A・抗B）', 6, '#fff')
+body += label(178, 113, 'A型の血清は抗Bをもつ', 5.8, '#555', 'middle', False)
+body += label(120, 134, '血清 ＝ 血漿からフィブリノーゲンを除いたもの', 6.8, '#333', 'middle', False)
+add('gyouko', '健康管理', '凝固と凝集', 'フィブリンは凝固・抗原と抗体は凝集',
+    '「固まる」と「集まる」の2つの箱に分けて、中に入る言葉で見分けます。',
+    '血液の凝固は、血漿中のフィブリノーゲンがフィブリンに変化し、赤血球などが絡みついて固まる現象。凝集は、赤血球表面のA抗原・B抗原（凝集原）と血清中の抗A・抗Bが反応して起こり、ABO式血液型の分類に使う。A型の血清は抗B抗体をもつ。血清は血漿からフィブリノーゲンを除いたもの。',
+    body, '公表問題、帝京短期大学紀要（docs/FACTS.md 202〜206行）')
+
 out = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'pics.json'
 out.write_text(json.dumps(PICS, ensure_ascii=False, indent=1) + '\n')
 print('wrote', len(PICS), 'pics ->', out)

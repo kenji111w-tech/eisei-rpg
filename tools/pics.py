@@ -869,6 +869,41 @@ add('joutai', '有害な環境', '空気中の状態と職業がん', 'ガス・
     'ガスは常温・常圧で気体のもの（塩素・アンモニアなど）、蒸気は常温・常圧で液体又は固体の物質が揮発・昇華して気体となったもの（アセトンなど）。クロム酸はミスト、ジクロロベンジジンは粉じん。溶接ヒュームはアーク溶接で生じた蒸気が空気中で凝固した固体の粒子。職業がん：ベンジジン＝膀胱がん、ベータ-ナフチルアミン＝尿路系腫瘍、石綿＝肺がん・胸膜中皮腫、塩化ビニル＝肝血管肉腫、ベンゼン＝白血病、コールタール＝皮膚がん。',
     body, '衛生管理者試験 公表問題、岡山労働局ほか（docs/FACTS.md 342〜344行）')
 
+# 51 腎臓と尿（厚労省 審議会資料、公表問題、国立病院機構 茨城東病院、FACTS 237〜240行）
+body = label(120, 13, '腎臓のネフロンと尿', 10.5, '#1d3d6b')
+body += '<rect x="6" y="22" width="70" height="56" rx="5" fill="#fdeee6" stroke="#c8572a"/>'
+body += label(41, 34, '腎小体', 7.6, '#c8572a')
+body += label(41, 46, '糸球体', 6.6, '#333', 'middle', False)
+body += label(41, 56, '＋ボウマン嚢', 6.6, '#333', 'middle', False)
+body += label(41, 70, 'ここでこす', 6.4, '#c8572a', 'middle', False)
+body += '<path d="M78 50 L94 50" stroke="#555" stroke-width="1.4"/><path d="M94 46 L100 50 L94 54 Z" fill="#555"/>'
+body += label(89, 42, '原尿', 6.4, '#555')
+body += '<rect x="102" y="22" width="70" height="56" rx="5" fill="#e6edf6" stroke="#3b6aa8"/>'
+body += label(137, 34, '尿細管', 7.6, '#3b6aa8')
+body += label(137, 46, '水分・ブドウ糖', 6.4, '#333', 'middle', False)
+body += label(137, 56, '電解質などを', 6.4, '#333', 'middle', False)
+body += label(137, 70, '再吸収', 6.4, '#3b6aa8', 'middle', False)
+body += '<path d="M174 50 L190 50" stroke="#555" stroke-width="1.4"/><path d="M190 46 L196 50 L190 54 Z" fill="#555"/>'
+body += '<rect x="198" y="22" width="36" height="56" rx="5" fill="#fff" stroke="#8a5a2a"/>'
+body += label(216, 40, '尿', 8.4, '#8a5a2a')
+body += label(216, 54, '約95%', 6.2, '#333', 'middle', False)
+body += label(216, 64, 'が水分', 6.2, '#333', 'middle', False)
+body += label(216, 74, '弱酸性', 6.2, '#333', 'middle', False)
+body += label(14, 92, '血球とたんぱく質は、糸球体でこされずに血液に残る', 6.6, '#333', 'start', False)
+body += '<line x1="8" y1="100" x2="232" y2="100" stroke="#c9d2de"/>'
+body += '<rect x="6" y="106" width="112" height="38" rx="5" fill="#fff" stroke="#b0301a"/>'
+body += label(62, 118, '尿糖が出るとき', 7.2, '#b0301a')
+body += label(62, 130, '糖尿病のような高血糖', 6, '#333', 'middle', False)
+body += label(62, 140, '腎機能障害 など', 6, '#333', 'middle', False)
+body += '<rect x="122" y="106" width="112" height="38" rx="5" fill="#fff" stroke="#b0301a"/>'
+body += label(178, 118, '尿たんぱくが出るとき', 7.2, '#b0301a')
+body += label(178, 130, '主に腎臓や膀胱などの', 6, '#333', 'middle', False)
+body += label(178, 140, '病気', 6, '#333', 'middle', False)
+add('jinzou', '健康管理', '腎臓と尿', '糸球体でこす・尿細管で再吸収',
+    'ざるで一度こしてから、必要な物だけ拾いもどす、という2段の流れで覚えます。',
+    '腎小体（糸球体とボウマン嚢）と尿細管をあわせてネフロンという。糸球体で血球とたんぱく質以外の血漿成分がろ過されて原尿になり、尿細管で水分・電解質・ブドウ糖などが再吸収され、尿になる。尿の約95%は水分で、ふつう弱酸性。尿の糖は糖尿病のような高血糖の場合や腎機能障害がある場合に、尿の蛋白は主に腎臓や膀胱などの疾患で出ることがある。',
+    body, '厚生労働省 審議会資料、公表問題、国立病院機構 茨城東病院（docs/FACTS.md 237〜240行）')
+
 out = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'pics.json'
 out.write_text(json.dumps(PICS, ensure_ascii=False, indent=1) + '\n')
 print('wrote', len(PICS), 'pics ->', out)

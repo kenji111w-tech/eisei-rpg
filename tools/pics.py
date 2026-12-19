@@ -943,6 +943,26 @@ add('ketsueki', '健康管理', '血液の成分とはたらき', '血漿55%・�
     '血漿は血液の容積の約55%。赤血球は肺で酸素を取り込んで体の各部へ運ぶ（中のヘモグロビンが肺で酸素と結びつく）。白血球は体内に侵入した細菌やウイルスから体を守る。血小板は血管が損傷したときに血管をふさいで出血を止める。アルブミンは血液の浸透圧の維持、グロブリンは抗体をふくみ、フィブリノーゲンはフィブリンに変わって血液が凝固する。',
     body, '厚生労働省（献血の参考資料・血液製剤とは）、e-ヘルスネット、公表問題（docs/FACTS.md 196〜201行）')
 
+# 54 心臓と血液の循環（公表問題 502.pdf、厚労省 人体各器官名称、三木市、FACTS 205〜210行）
+body = label(120, 13, '心臓と血液の循環', 10.5, '#1d3d6b')
+box = lambda x, y, t, c: f'<rect x="{x}" y="{y}" width="52" height="20" rx="4" fill="{c}"/>' + label(x + 26, y + 14, t, 7.4, '#fff')
+body += box(56, 46, '右心房', '#3b6aa8') + box(56, 72, '右心室', '#3b6aa8')
+body += box(132, 46, '左心房', '#c8372a') + box(132, 72, '左心室', '#c8372a')
+body += '<rect x="78" y="18" width="84" height="15" rx="4" fill="#fff" stroke="#888"/>' + label(120, 29, '肺', 7.6, '#555')
+body += '<rect x="78" y="100" width="84" height="15" rx="4" fill="#fff" stroke="#888"/>' + label(120, 111, '全身', 7.6, '#555')
+arr = lambda d: f'<path d="{d}" stroke="#555" stroke-width="1.2" fill="none" marker-end="url(#ah)"/>'
+body += '<defs><marker id="ah" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#555"/></marker></defs>'
+body += arr('M108 82 L120 82 L120 36') + label(118, 43, '肺動脈（静脈血）', 5.6, '#3b6aa8', 'end', False)
+body += arr('M162 25 L200 25 L200 56 L186 56') + label(204, 38, '肺静脈', 6, '#c8372a', 'start') + label(204, 47, '（動脈血）', 5.6, '#c8372a', 'start', False)
+body += arr('M184 82 L214 82 L214 108 L164 108') + label(192, 102, '大動脈（動脈血）', 5.6, '#c8372a', 'middle', False)
+body += arr('M78 108 L30 108 L30 56 L54 56') + label(26, 84, '全身から', 5.6, '#3b6aa8', 'end', False)
+body += label(120, 128, '肺循環：右心室 → 肺 → 左心房　体循環：左心室 → 全身 → 右心房', 5.8, '#333', 'middle', False)
+body += label(120, 140, '拍動は右心房の洞結節から・速さは自律神経・心臓には冠動脈', 5.8, '#555', 'middle', False)
+add('shinzou', '健康管理', '心臓と血液の循環', '肺動脈に静脈血・肺静脈に動脈血',
+    '2つの環状線が、心臓という駅で乗りかえる路線図のように覚えます。',
+    '体循環は左心室→大動脈→全身→右心房、肺循環は右心室→肺動脈→肺→肺静脈→左心房。大動脈を流れる血液は酸素に富む動脈血、肺動脈を流れる血液は酸素の少ない静脈血で、肺静脈は動脈血。心臓から拍出された血液を送る血管を動脈、心臓に戻る血液を送る血管を静脈という。拍動は右心房の洞結節で発生した刺激によって起こり、自律神経の支配を受ける。冠動脈は大動脈の起始部から出て心臓に酸素と栄養を送る。',
+    body, '公表問題、厚生労働省（人体各器官名称）、三木市（docs/FACTS.md 205〜210行）')
+
 out = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'pics.json'
 out.write_text(json.dumps(PICS, ensure_ascii=False, indent=1) + '\n')
 print('wrote', len(PICS), 'pics ->', out)

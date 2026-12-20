@@ -3080,7 +3080,7 @@
    "difficulty": 1,
    "question": "フカイ・トゲボウズが言い張る。「みんな同じように感じるから、個人差なんて考えなくていいのさ……」",
    "choices": [
-    "感じ方には個人差があるので配慮する",
+    "個人差に配慮する",
     "みんな同じに感じるので個人差は考えない",
     "若い人の感じ方だけに合わせればよい"
    ],
@@ -3088,7 +3088,7 @@
    "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
-   "explanation": "感じ方には個人差があるため、個人差への配慮が考慮事項になっている。",
+   "explanation": "快適職場指針の考慮事項に「個人差への配慮」がある。",
    "choice_explanations": [
     "正しい。",
     "配慮が必要。",
@@ -29067,7 +29067,7 @@
    "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
-   "explanation": "石綿は潜伏期間が非常に長いので40年。",
+   "explanation": "石綿則：作業の記録は40年間保存。",
    "choice_explanations": [
     "正しい。",
     "40年。",
@@ -44904,7 +44904,7 @@
    "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
-   "explanation": "排風機は空気清浄装置のあとに置き、汚れた空気で排風機をいためないようにする。",
+   "explanation": "空気清浄装置は排風機の手前に置く。フード→ダクト→空気清浄装置→排風機→排気口の順。",
    "choice_explanations": [
     "正しい。",
     "誤り。",

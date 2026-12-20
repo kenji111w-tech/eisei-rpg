@@ -144,6 +144,7 @@
 
 | 事実 | 根拠 | 確認したURL | 確認状態 |
 |---|---|---|---|
+| 有機溶剤の高濃度ばく露による急性中毒では、中枢神経系抑制作用により酩酊状態をきたす。共通した症状は中枢神経系の麻酔作用（頭痛・めまい・失神等）と皮膚・粘膜刺激症状 | 公表問題（令和2年10月 問18(2) 正しい）、中央労働災害防止協会資料（近畿経済産業局掲載） | https://www.niwell.or.jp/education/docs/204.pdf 、https://www.kansai.meti.go.jp/3-6kankyo/R3fy/04_koensiryou.pdf | 確認済み（2026-12-20） |
 | 有機溶剤は一般に揮発性が高く、蒸気となって呼吸から吸収されやすい。油脂に溶ける性質があることから皮膚からも吸収される | 厚労省パンフレット「有機溶剤を正しく使いましょう」 | https://www.mhlw.go.jp/new-info/kobetu/roudou/gyousei/anzen/dl/120815-03.pdf | 確認済み（2026-12-17） |
 | 屋内の第1種・第2種有機溶剤業務：密閉設備、局所排気装置、プッシュプル型換気装置のいずれか | 有機則第5条 | https://www.mhlw.go.jp/web/t_doc?dataId=74090000&dataType=0&pageNo=1 | 確認済み |
 | 掲示：疾病の種類と症状、取扱い上の注意、応急処置、（必要な場所では）呼吸用保護具を使う旨と保護具【改正】 | 有機則第24条 | 同上 | 確認済み |
@@ -337,6 +338,7 @@
 | 腸炎ビブリオは塩分を好み、真水に弱い | 岡山県「微生物による食中毒」 | https://www.pref.okayama.jp/page/detail-3373.html | 確認済み（2026-12-20） |
 | ボツリヌス菌は酸素のないところで増殖し、熱にきわめて強い芽胞と神経毒をつくる。過去の原因食品は缶詰・瓶詰・真空パック食品など。症状は手足に力が入りにくくなるなどの神経症状、放置すると呼吸困難 | 食品安全委員会資料、厚労省リーフレット | https://www.fsc.go.jp/sonota/shokutyudoku.data/c.botulinum.pdf ・ https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/dl/leaflet_241105_02.pdf | 確認済み（2026-12-20） |
 | フグ毒（テトロドトキシン）は加熱などの調理をしても無毒化されない。自然毒 | 厚労省 広報誌「厚生労働」、堺市 | https://www.mhlw.go.jp/houdou_kouhou/kouhou_shuppan/magazine/2018/12_06.html | 確認済み（2026-12-20） |
+| 年千人率は1年間の労働者1,000人当たりに発生した死傷者数の割合（1年間の死傷者数÷1年間の平均労働者数×1,000）。「病休件数年千人率」は別もので未確認 | 職場のあんぜんサイト「度数率、強度率、年千人率」 | https://anzeninfo.mhlw.go.jp/yougo/yougo22_1.html | 確認済み（2026-12-20） |
 | 授業から外した（1.0.100）：疾病休業日数率・病休件数年千人率の式（FACTS 357行で未確認）、「ノロは感染した人の手から広がる」「ウェルシュ菌は鍋の底でふえる」 | — | — | 未確認（不使用） |
 | ウェルシュ菌の芽胞は熱に強く100℃でも生き残る。酸素の少ない環境で増え、カレー・煮物など作り置きの煮込み料理が原因になりやすい | 農林水産省 | https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/f_encyclopedia/clostridium.perfringens.html | 確認済み |
 | ノロウイルス：冬に多い。二枚貝は中心部85〜90℃で90秒以上の加熱が望まれる。エタノールでは十分に失活しない。次亜塩素酸ナトリウムや加熱が有効 | 厚労省 ノロウイルスに関するQ&A | https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/kanren/yobou/040204-1.html?id=12 | 確認済み |

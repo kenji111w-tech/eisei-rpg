@@ -1452,7 +1452,7 @@ SKILLS = {
     'eiyou': dict(name='栄養指導', user='seiri', mp=3, kids=['S2-DIG-ENZ', 'S2-DIG-ABS'], desc='セイリが栄養のしくみを説いて弱点を突く強い攻撃（からだの章の魔物には2.5倍、それ以外は1.5倍）。', effect=dict(type='hit', on='S', mult=2.5, base=1.5, text='セイリが栄養のしくみを説いて、弱点を突いた！')),
     'hansha': dict(name='反射', user='hero', mp=2, kids=['S3-NRV-CLS', 'S3-NRV-SPN'], desc='意識しないうちに体が動く。すばやく弱点を突く（からだの章の魔物には2倍、それ以外は1.5倍）。', effect=dict(type='hit', on='S', mult=2, base=1.5, text='考えるより先に体が動いた！')),
     'shiryoku': dict(name='視力検査', user='seiri', mp=3, kids=['S3-EYE', 'S3-EAR'], desc='セイリが敵の見えかたのくるいを突く強い攻撃（からだの章の魔物には2.5倍、それ以外は1.5倍）。', effect=dict(type='hit', on='S', mult=2.5, base=1.5, text='セイリが見えかたのくるいを見抜いて、弱点を突いた！')),
-    'saikyuushu': dict(name='再吸収', user='hero', mp=2, kids=['S4-KID-FIL', 'S4-KID-REAB'], desc='腎臓のように、必要なものを取りもどす。味方全員のHPを10%回復し、敵に1.5倍のダメージ。', effect=dict(type='heal', rate=.1, mult=1.5, text='必要なものを取りもどし、落ち着いて弱点を突いた！')),
+    'saikyuushu': dict(name='再吸収', user='hero', mp=2, kids=['S4-KID-FIL', 'S4-KID-REAB'], desc='腎臓の再吸収にちなむ技。味方全員のHPを10%回復し、敵に1.5倍のダメージ。', effect=dict(type='heal', rate=.1, mult=1.5, text='必要なものを取りもどし、落ち着いて弱点を突いた！')),
     'kanetsu': dict(name='体温管理', user='seiri', mp=3, kids=['S4-TEMP', 'S4-TEMP-ICE'], desc='セイリが体温のしくみを説いて弱点を突く強い攻撃（からだの章の魔物には2.5倍、それ以外は1.5倍）。', effect=dict(type='hit', on='S', mult=2.5, base=1.5, text='セイリが体温のしくみを説いて、弱点を突いた！')),
     'senninsho': dict(name='選任の書', user='hero', mp=3, kids=['K1-SEN-50', 'K1-SEN-NUM'], desc='選任の数字を突きつける強い攻撃（法令の章の魔物には2.5倍、それ以外は1.5倍）。', effect=dict(type='hit', on='K|Z', mult=2.5, base=1.5, text='選任のルールを突きつけた！')),
     'kankoku': dict(name='勧告', user='houki', mp=3, kids=['K1-SANG-SEN', 'K1-SANG-JUN'], desc='ホウキが違反を勧告する強い攻撃（法令の章の魔物には2.5倍、それ以外は1.5倍）。', effect=dict(type='hit', on='K|Z', mult=2.5, base=1.5, text='ホウキが違反を勧告した！')),
@@ -1639,7 +1639,7 @@ MYSTERIES = {
         [SO, '原因の正体は、地下の機械室にひそむ巨大な獣。ゴウオン・ベヒモスです！'],
     ], after=[
         '機械室のかべのすきまに、15枚目の黒い名刺がはさまっていた。',
-        ['ソクテイ', '裏には「うるさい、暑い、ゆれる。なれれば平気だ。」……なれたように感じるのは、体がこわれていく途中なんです。'],
+        ['ソクテイ', '裏には「うるさい、暑い、ゆれる。なれれば平気だ。」……ちがいます。騒音にも、暑さにも、振動にも、決まった対策があります。'],
     ]),
     'Y4': dict(title='工場の守りをこわしたのはだれ？', intro=[
         [SO, 'こわれた測定器、つぶれたダクト、ぼろぼろのマスク、かくされた健診の記録……。工場の「対策」が、ことごとくこわされています。'],

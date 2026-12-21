@@ -48,10 +48,10 @@ def _o2_fig():
 FIGURES = {
     'Y2-3': [('図：酸素濃度と体への影響', _o2_fig(), '空気の酸素は約21%。18%未満が「酸素欠乏」です。16・12・8・6%の症状は厚生労働省（東京労働局）の資料にある目安です。')],
 }
-# 絵とたとえ（data/pics.json。ゲームの「絵で見る」と同じ絵）
+# 絵と要点（data/pics.json。ゲームの「絵で見る」と同じ絵）
 import json as _json, pathlib as _pl
 _R = _pl.Path(__file__).resolve().parents[2]
 _PICS = {f['id']: f for f in _json.loads((_R / 'data' / 'pics.json').read_text())}
 for _sid, _st in _json.loads((_R / 'data' / 'world.json').read_text())['stages'].items():
     for _k in _st.get('pics', []):
-        _f = _PICS[_k]; FIGURES.setdefault(_sid, []).append((f"絵：{_f['name']}（{_f['short']}）", _f['svg'], f"イメージ：{_f['analogy']}　覚えるポイント：{_f['point']}"))
+        _f = _PICS[_k]; FIGURES.setdefault(_sid, []).append((f"絵：{_f['name']}（{_f['short']}）", _f['svg'], f"ひとことで：{_f['analogy']}　覚えるポイント：{_f['point']}"))

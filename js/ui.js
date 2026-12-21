@@ -219,7 +219,7 @@ export function showPictures(items, title = '絵で見る') {
       const head = el('div', 'qhead'); head.appendChild(el('span', 'qtitle', `${title} ${cur + 1}/${items.length}`)); p.appendChild(head);
       p.appendChild(el('div', 'tbltitle', `${F.name}（${F.group}）`));
       const fig = el('div', 'picfig'); fig.innerHTML = F.svg; p.appendChild(fig); // 絵はアプリの中で作った SVG（外からの文字は入らない）
-      const a = el('div', 'tblnote'); a.appendChild(el('b', '', 'イメージ：')); markText(a, F.analogy); p.appendChild(a);
+      const a = el('div', 'tblnote'); a.appendChild(el('b', '', 'ひとことで：')); markText(a, F.analogy); p.appendChild(a);
       const k = el('div', 'tblnote'); k.appendChild(el('b', '', '覚えるポイント：')); markText(k, hl(F.point)); p.appendChild(k);
       const nav = el('div', 'tblnav');
       const pv = el('button', 'item', '◀ まえ'), nx = el('button', 'item', 'つぎ ▶'), cl = el('button', 'item', 'とじる');

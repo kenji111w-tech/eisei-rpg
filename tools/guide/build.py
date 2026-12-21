@@ -578,13 +578,13 @@ def build_study():
     # 絵で覚える（ゲームのメニュー「絵で覚える」と同じ絵：data/pics.json）
     P = json.load(open(os.path.join(ROOT, 'data', 'pics.json'), encoding='utf-8'))
     groups = list(dict.fromkeys(f['group'] for f in P))
-    out = ['<p class="lead">ゲームの「絵で見る」「絵で覚える」と同じ絵です。絵とたとえでイメージしてから、覚えるポイントを読みましょう。</p>']
+    out = ['<p class="lead">ゲームの「絵で見る」「絵で覚える」と同じ絵です。絵と要点で確かめてから、覚えるポイントを読みましょう。</p>']
     for i, g in enumerate(groups):
         out.append(f'<h2 id="g{i}">{e(g)}</h2>')
         for f in P:
             if f['group'] != g: continue
             out.append(f'<figure class="fig" id="pic-{e(f["id"])}"><figcaption>{e(f["name"])}（{e(f["short"])}）</figcaption>{f["svg"]}'
-                       f'<p class="fig-note"><b>イメージ：</b>{e(f["analogy"])}</p><p class="fig-note"><b>覚えるポイント：</b>{rich(f["point"])}</p></figure>')
+                       f'<p class="fig-note"><b>ひとことで：</b>{e(f["analogy"])}</p><p class="fig-note"><b>覚えるポイント：</b>{rich(f["point"])}</p></figure>')
     page('study/pics.html', '絵で覚える', ''.join(out), [('study/index.html', '勉強'), ('', '絵で覚える')])
     # まちがえやすい（分野ごと）
     rows = ''.join(f'<tr><th scope="row">{e(k)}</th><td>{rich(v["text"])}</td></tr>' for k, v in OB['tip'].items())
@@ -647,7 +647,7 @@ def build_study():
     body = ('<p class="lead">ゲームをしなくても、ここだけで勉強できます。表 → 要点 → 問題 の順がおすすめです。</p>'
             + '<div class="cards"><a class="card" href="last.html" style="border:2px solid var(--brand)"><b>⏰ 試験直前：ここだけは覚える</b><small>分野ごとの「覚える」と「まちがえやすい」</small></a>'
             + ''.join(f'<a class="card" href="points-{gi}.html"><b>📝 要点：{e(g)}</b><small>現場の「覚えること」を続けて読む</small></a>' for gi, (g, _) in enumerate(STUDY_GROUPS))
-            + '<a class="card" href="pics.html"><b>🖼 絵で覚える</b><small>照度・気積などを、絵とたとえで</small></a>'
+            + '<a class="card" href="pics.html"><b>🖼 絵で覚える</b><small>照度・気積などを、絵と要点で</small></a>'
             + '<a class="card" href="tables.html"><b>📊 まとめ表</b><small>大事な数字や組み合わせ ' + str(len(OB['tables'])) + ' 枚</small></a>'
             + '<a class="card" href="miss.html"><b>⚠️ まちがえやすい一覧</b><small>分野ごとの「ここで迷う」1行</small></a>'
             + '<a class="card" href="range.html"><b>✅ 出題範囲</b><small>項目と、勉強できる所</small></a></div>'
@@ -658,7 +658,7 @@ def build_study():
 def build_index():
     n_q = sum(1 for q in Q if q['pool'] != 'mock')
     cards = ''.join(f'<a class="card" href="{h}"><b>{e(t)}</b></a>' for h, t in NAV[1:])
-    cards += '<a class="card" href="study/pics.html"><b>🖼 絵で覚える</b><small>照度・気積などを絵とたとえで覚える</small></a>'
+    cards += '<a class="card" href="study/pics.html"><b>🖼 絵で覚える</b><small>照度・気積などを絵と要点で覚える</small></a>'
     cards += '<a class="card" href="battle.html#view"><b>🎮 ゲーム画面の見方</b><small>戦いの画面の印の意味（再生中・予告中・くずれた など）</small></a>'
     body = (f'<p class="lead">{GAME}を、迷わずに最後まで進めるための攻略サイトです。地図・ボスの倒し方に加えて、表・要点・問題（{n_q}問）で、ここだけでも勉強できます。</p>'
             + box('memo', 'はじめての人へ', [GOAL, FLOW, '迷ったら「攻略チャート」の順に進む。'])

@@ -6,7 +6,7 @@ SRC = '/tmp/ess'; OUT = '/tmp/ess/store'; os.makedirs(OUT, exist_ok=True)
 BLACK = '/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc'
 BOLD = '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc'
 CAP = [
-    ('遊びながら衛生管理者に合格', '会社の職場をめぐる事件解決RPG'),
+    ('遊びながら衛生管理者の勉強', '会社の職場をめぐる事件解決RPG'),
     ('社員が「合言葉」を伝授', 'まちがいの見分け方がわかる'),
     ('魔物の名前と札がヒント', '「50人」「14日」…数字がひと目でわかる'),
     ('合言葉帳で復習できる', '覚えるところを黄色で強調'),
@@ -68,6 +68,6 @@ center_x = (W - t.width) // 2
 f1 = jp(BLACK, 64); f2 = jp(BOLD, 34)
 def ctext(y, s, f, c):
     w = d.textlength(s, font=f); d.text((center_x - w / 2, y), s, font=f, fill=c)
-ctext(140, '遊びながら', f2, (240, 240, 250)); ctext(195, '衛生管理者に合格', jp(BLACK, 50), (255, 214, 92)); ctext(290, 'ハタラク商事 事件簿', f2, (240, 240, 250))
+ctext(140, '遊びながら', f2, (240, 240, 250)); ctext(195, '衛生管理者の勉強', jp(BLACK, 50), (255, 214, 92)); ctext(290, 'ハタラク商事 事件簿', f2, (240, 240, 250))
 im.save(f'{OUT}/feature_graphic_1024x500.png')
 print(sorted(os.listdir(OUT)))

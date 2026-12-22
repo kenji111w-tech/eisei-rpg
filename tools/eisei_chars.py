@@ -105,7 +105,7 @@ AK = dict(tips=[
     dict(id='AK1003', town='E2', topic='腰痛予防', word='「40%と24%」', ans='人力だけで扱う重さは男性で体重の約40%以下、女性は約24%以下。腰痛健診は配置時と6か月ごと。'),
     dict(id='AK1004', town='E2', topic='快適な職場', word='「4つの措置」', ans='作業環境・作業方法・疲労回復の施設・その他の施設。快適職場づくりは事業者の努力義務。'),
     dict(id='AK904', town='E1', topic='換気', word='「必要換気量」', ans='はき出す二酸化炭素の量÷（室内基準濃度−外気濃度）。%は100でわって小数に。'),
-], freq=[]  # 「★よく出る」の印は出典がないので使わない（12-22）)
+], freq=[])  # freq：「★よく出る」の印は出典がないので使わない（12-22）
 json.dump(AK, open(os.path.join(D, 'aikotoba.json'), 'w'), ensure_ascii=False, indent=1)
 
 SY = dict(note='出題範囲を細かい項目に分けたプロジェクト独自のチェックリスト（公式の項目表ではない）。kid_prefixes に一致する knowledge_id の問題があれば網羅済みとみなす。', items=[

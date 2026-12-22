@@ -264,7 +264,7 @@ class Game {
     ]);
   }
   // ===== 出題メーター：町（ボスのいる場所）ごとに、問題のうち何%に出会ったか =====
-  townPool(town) { this._tp = this._tp || {}; return this._tp[town] || (this._tp[town] = this.questions.filter(q => q.pool === 'practice' && q.town === town && q.topic !== 'identify' && !q.call)); }
+  townPool(town) { this._tp = this._tp || {}; if (this._tp[town]) return this._tp[town]; const bs = this.world.stages[town + '-boss'], boss = bs && bs.enemy; return (this._tp[town] = this.questions.filter(q => q.pool === 'practice' && q.town === town && q.topic !== 'identify' && !q.call && !(q.kind === 'situation' && boss && q.enemy === boss))); } // ボスのせりふの問題は、ボス戦でしか出ないので数えない
   seenSet() { return new Set(Learn.d.answers.map(a => a.qid)); }
   meter(town) { const P = this.townPool(town), seen = this.seenSet(), n = P.filter(q => seen.has(q.id)).length; return { seen: n, total: P.length, pct: P.length ? Math.floor(n / P.length * 100) : 100 }; }
   mapTown(m) { const M = this.world.maps[m || (this.field && this.field.mapId)]; const ev = M && (M.events || []).find(e => e.type === 'stage' && this.world.stages[e.id] && this.world.stages[`${e.id.split('-')[0]}-boss`]); return ev ? ev.id.split('-')[0] : null; }
@@ -282,12 +282,18 @@ class Game {
   }
   // 特訓：まだ出会っていない問題を中心に戦う（その場所の現場の魔物と）
   async train(town) {
-    const ids = Object.keys(this.world.stages).filter(k => k.startsWith(town + '-') && !k.endsWith('-boss'));
-    const st = this.world.stages[ids[ids.length - 1]]; if (!st) return;
+    const ids = Object.keys(this.world.stages).filter(k => k.startsWith(town + '-') && !k.endsWith('-boss') && this.state.cleared[k]);
+    if (!ids.length) return;
+    // 相手は、まだ出会っていない「せりふの問題」を持つ魔物（せりふの問題は、その魔物と戦うときだけ出るため）。なければ最後の現場の魔物
+    const seen = this.seenSet(), P = this.townPool(town);
+    const sid = ids.find(k => P.some(q => q.kind === 'situation' && q.enemy === this.world.stages[k].enemy && !seen.has(q.id))) || ids[ids.length - 1];
+    const st = this.world.stages[sid]; if (!st) return;
     this.state.flags['focus_' + town] = true;
-    const r = await this.battle(st.enemy, { stage: true, town, stageId: ids[ids.length - 1], focusUnseen: true, training: true });
+    const m0 = this.meter(town);
+    const r = await this.battle(st.enemy, { stage: true, town, stageId: sid, focusUnseen: true, training: true });
     const m = this.meter(town);
-    await say([[this.guide(), hl(`出題メーター：${m.pct}%（${m.seen}問／${m.total}問）。` + (m.pct >= 80 ? 'ボスに挑めます！' : (m.pct >= 50 ? 'あと少し。特訓を続けましょう。' : '特訓を続けて、いろいろな問題に出会いましょう。')))]]);
+    { const k = 'trainNoGain_' + town; this.state.flags[k] = m.seen > m0.seen ? 0 : (this.state.flags[k] || 0) + 1; } // 特訓で増えないことが3回続いたら、ボスに挑めるようにする
+    await say([[this.guide(), hl(`出題メーター：${m.pct}%（${m.seen}問／${m.total}問）。` + (m.pct >= 80 || (this.state.flags['trainNoGain_' + town] || 0) >= 3 ? 'ボスに挑めます！' : (m.pct >= 50 ? 'あと少し。特訓を続けましょう。' : '特訓を続けて、いろいろな問題に出会いましょう。')))]]);
     this.updateMeter(); return r;
   }
   // 仲間のプロフィール：担当・口ぐせ・試験で思い出す覚え方
@@ -811,7 +817,7 @@ class Game {
     }
     if (S.boss && gated) { // ボスは、この場所の問題の80%以上に出会ってから
       const m = this.meter(tw);
-      if (m.pct < 80) {
+      if (m.pct < 80 && (s.flags['trainNoGain_' + tw] || 0) < 3) {
         await say([[this.world.enemies[S.enemy].name, 'ふん……まだ未熟だな。そんな知識で、わしに勝てると思うのか。出直してこい！'],
           [G, hl(`この場所の問題に、まだ${m.pct}%しか出会っていません（${m.seen}問／${m.total}問）。80%を超えるまで、特訓して勉強し直しましょう。`)]]);
         const v = await choose(`出題メーター ${m.pct}%（80%で立入調査に挑める）`, [{ label: '特訓する', note: 'まだ出会っていない問題が中心', value: 't' }, { label: '出題メーターの説明', value: 'h' }]);
@@ -890,6 +896,7 @@ class Game {
     const hero = s.members.hero, again = [];
     for (const q of qs) { const a = await ask(q, { title: `${G}の確認`, mode: 'stage', hint: { cost: 1, use: () => { if (hero.mp < 1) return false; hero.mp -= 1; return true; } } }); if (!a.correct || a.unsure || a.hint) again.push(q); }
     if (again.length) { await say([[G, 'まちがえた・迷ったところを、もう一度確かめましょう。']]); for (const q of again) await ask(q, { title: 'ふりかえり', mode: 'furikaeri' }); }
+    try { this.updateMeter(); } catch (e) {} // 確認の問題も出題メーターに入れる
     await say([[G, sn === '4' ? (town === 'Q1' ? 'タンク職人の依頼は、これで全部片づきました！ ゲンさんに知らせましょう。' : town === 'Q2' ? '倉庫番の依頼は、これで全部片づきました！ クラさんに知らせましょう。' : town[0] === 'D' ? '道をふさぐ魔物は片づきました。……奥の広間から、重い足音が聞こえます！' : (this.story ? 'この職場の4つの事件は、すべて解決しました。いよいよ立入調査の日です。準備ができたら、最後の現場へ！' : 'これで町の4つの事件はすべて解決……いや、町はずれに、大きな影が！')) : (this.story ? 'つぎの現場へ行きましょう。休憩室で休むのも忘れずに。' : 'つぎの現場へ行きましょう。宿屋で休むのも忘れずに。')]]);
     if (id === 'Q2-4' && !s.flags.q2reward) { s.flags.q2reward = true; s.gold += 400; s.items.mizu = Math.min(9, (s.items.mizu || 0) + 3); await say(['（クラさんから、お礼が届いた）', `${this.world.items.mizu.name}3個と400ゴールドを手に入れた！`]); }
     if (id === 'Q1-4' && !s.flags.q1reward) { s.flags.q1reward = true; s.items.yakusou = Math.min(9, (s.items.yakusou || 0) + 5); s.items.mizu = Math.min(9, (s.items.mizu || 0) + 3); s.gold += 300; const I = this.world.items; await say(['（ゲンさんから、お礼が届いた）', `${I.yakusou.name}5個、${I.mizu.name}3個、300ゴールドを手に入れた！`]); }

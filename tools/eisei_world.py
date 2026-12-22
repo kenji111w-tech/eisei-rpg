@@ -226,9 +226,9 @@ W = dict(
     chapterOf=dict(S=1, K=2, E=3, Y=4, Z=5),
     stages=STAGES, enemies=ENEMIES, skills=SKILLS, mysteries=MYSTERIES, story=STORY,
     items={
-        'yakusou': dict(name='やくそう', price=8, desc='味方1人のHPを15回復'),
+        'yakusou': dict(name='やくそう', price=8, desc='味方1人のHPを最大HPの3割（15以上）回復'),
         'mizu': dict(name='まほうのみず', price=15, desc='味方1人のMPを5回復'),
-        'jouyaku': dict(name='上やくそう', price=0, desc='味方1人のHPを40回復（知恵の釜で作る）'),
+        'jouyaku': dict(name='上やくそう', price=60, desc='味方1人のHPを最大HPの7割（40以上）回復（知恵の釜でも作れる）'),
         'keshi': dict(name='けしけし草', price=0, desc='問題に答える時に使うと、まちがいの選択肢を消す（5択は2つ、3択は1つ）。ヒントを使ったあつかいになる（知恵の釜で作る）'),
     },
     recipes={'keshi': dict(need=[['yakusou', 2]]), 'jouyaku': dict(need=[['yakusou', 2], ['mizu', 1]])},

@@ -18,12 +18,14 @@ async def main():
             if '試験センター' in await it.inner_text(): await it.click(); break
         texts = []; picked = False; n = 0
         for step in range(3000):
+            sh = await pg.query_selector('#ui .sheet')
+            if sh: texts.append(await sh.inner_text()); await pg.click('#ui .sheet .tblnav .item'); await pg.wait_for_timeout(130); continue
             if step > 50 and await pg.evaluate("[...document.querySelectorAll('#ui .menu .item')].some(i => /はじめから|つづきから/.test(i.textContent))"): break
             if await pg.query_selector('#ui .exam') and not await pg.query_selector('#ui .menu .item'):
                 q = await pg.evaluate("""(c) => { const g = window.__game, t = document.querySelector('#ui .exam .qtext'); if (!t) return null;
                     const q = g.questions.find(x => x.question === t.textContent); const bs = [...document.querySelectorAll('#ui .exam .choices .choice')];
                     if (bs.length && !document.querySelector('#ui .exam .choice.sel')) { let k = 0; if (c && q) k = bs.findIndex(b => b.querySelector('.ct').textContent === q.choices[q.answer]); bs[Math.max(0, k)].click(); return 'ans'; }
-                    const nx = [...document.querySelectorAll('#ui .exam .exnav .exbtn')].find(b => /次|一覧へ/.test(b.textContent)); if (nx) { nx.click(); return 'next'; } return null; }""", CORRECT)
+                    const nb = [...document.querySelectorAll('#ui .exam .exnav .exbtn')], nx = nb.find(b => /次|一覧へ/.test(b.textContent)) || nb.find(b => b.textContent === '一覧'); if (nx) { nx.click(); return 'next'; } return null; }""", CORRECT)
                 if q is None:
                     fin = await pg.query_selector('#ui .exam .exfin')
                     if fin: await fin.click()

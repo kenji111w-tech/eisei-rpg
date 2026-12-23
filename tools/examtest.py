@@ -23,7 +23,7 @@ async def main():
             if step > 50 and await pg.evaluate("[...document.querySelectorAll('#ui .menu .item')].some(i => /はじめから|つづきから/.test(i.textContent))"): break
             if await pg.query_selector('#ui .exam') and not await pg.query_selector('#ui .menu .item'):
                 q = await pg.evaluate("""(c) => { const g = window.__game, t = document.querySelector('#ui .exam .qtext'); if (!t) return null;
-                    const q = g.questions.find(x => x.question === t.textContent); const bs = [...document.querySelectorAll('#ui .exam .choices .choice')];
+                    const bs = [...document.querySelectorAll('#ui .exam .choices .choice')], shown = bs.map(b => (b.querySelector('.ct') || {}).textContent); const q = g.questions.find(x => x.question === t.textContent && shown.every(c => x.choices.includes(c))) || g.questions.find(x => x.question === t.textContent);
                     if (bs.length && !document.querySelector('#ui .exam .choice.sel')) { let k = 0; if (c && q) k = bs.findIndex(b => b.querySelector('.ct').textContent === q.choices[q.answer]); bs[Math.max(0, k)].click(); return 'ans'; }
                     const nb = [...document.querySelectorAll('#ui .exam .exnav .exbtn')], nx = nb.find(b => /次|一覧へ/.test(b.textContent)) || nb.find(b => b.textContent === '一覧'); if (nx) { nx.click(); return 'next'; } return null; }""", CORRECT)
                 if q is None:

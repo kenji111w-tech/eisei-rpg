@@ -10,7 +10,7 @@ STEP = """(acc) => { const g=window.__game, ui=document.getElementById('ui');
     t.click(); qz.querySelector('.ok').click(); return 'answer'; }
   const m=ui.querySelector('.msg'); if (m) { m.click(); return 'msg'; }
   const mm=ui.querySelector('.menu'); if (mm) { const inp=mm.querySelector('.inp'); const it=[...mm.querySelectorAll('.item')]; if (inp) { it.find(b=>b.textContent.startsWith('決定')).click(); return 'prompt'; }
-    const t=(mm.querySelector('.title')||{}).textContent||''; const by=s=>it.find(b=>b.textContent.startsWith(s));
+    const t=(mm.querySelector('.title')||{}).textContent||''; const by=s=>it.find(b=>b.textContent.startsWith(s))||(s==='もどる'?mm.querySelector('.cancel'):undefined);
     if (t.startsWith('役場')||t.startsWith('総務部')||t.startsWith('保健センター')) { (mm.querySelector('.cancel')||by('もどる')).click(); return 'office-x'; }
     if (t.includes('のこうどう') && by('とくぎ') && Math.random() < .35) { by('とくぎ').click(); return 'skill'; }
     if (t === 'とくぎ') { const k = by('見立て') || it[0]; k.click(); return 'skill2'; }

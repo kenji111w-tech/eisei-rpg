@@ -291,6 +291,7 @@ class Game {
     this.state.flags['focus_' + town] = true;
     const m0 = this.meter(town);
     const r = await this.battle(st.enemy, { stage: true, town, stageId: sid, focusUnseen: true, training: true });
+    if (r === 'lose') return;
     const m = this.meter(town);
     { const k = 'trainNoGain_' + town; this.state.flags[k] = m.seen > m0.seen ? 0 : (this.state.flags[k] || 0) + 1; } // 特訓で増えないことが3回続いたら、ボスに挑めるようにする
     await say([[this.guide(), hl(`出題メーター：${m.pct}%（${m.seen}問／${m.total}問）。` + (m.pct >= 80 || (this.state.flags['trainNoGain_' + town] || 0) >= 3 ? 'ボスに挑めます！' : (m.pct >= 50 ? 'あと少し。特訓を続けましょう。' : '特訓を続けて、いろいろな問題に出会いましょう。')))]]);
@@ -800,7 +801,8 @@ class Game {
   async stage(id) {
     const G = this.guide();
     const s = this.state, S = this.world.stages[id];
-    if (!s.flags.hoan) { await say(this.story ? '（まずは、この職場の総務部窓口で話を聞いてみよう）' : '（まずは消防署の予防課で話を聞いてみよう）'); this.field.y -= 0; return; }
+    const needJoin = this.story && (() => { const J = this.story.joins[this.field.mapId]; return !!J && !s.flags['join_' + (J.key || J.member)]; })(); // この町で加わる仲間に、まだ会っていない
+    if (!s.flags.hoan || needJoin) { await say(this.story ? '（まずは、この職場の総務部窓口で話を聞いてみよう）' : '（まずは消防署の予防課で話を聞いてみよう）'); this.field.y -= 0; return; }
     const tw = id.split('-')[0], gated = this.world.stages[tw + '-boss'] && tw !== 'F';
     if (s.cleared[id]) {
       if (!gated || s.cleared[tw + '-boss']) { await say(`${S.name}の事件は解決した。`); return; }
@@ -883,8 +885,7 @@ class Game {
     const lateM = id === 'Z3-boss' && this.story; // 最後の章は、ボスのあとの場面を先に見せてから謎の答え
     if (S.boss && M && M.after && !lateM) { s.flags['solved_' + town0] = true; await say(this.lines(M.after)); }
     if (S.boss && id[0] === 'R') return this.fireClear(id);
-    if (S.boss && this.story) { const B = this.story.bossAfter[id]; if (B) { await say(this.lines(B.lines)); if (lateM && M && M.after) { s.flags['solved_' + town0] = true; await say(this.lines(M.after)); } (B.flags || []).forEach(f => s.flags[f] = true); if (B.party) { s.party = B.party.slice(); this.field.setParty ? this.field.setParty(s.party.slice(0, 2)) : (this.field.party = s.party.slice(0, 2)); } if (B.clearReport) await this.clearReport(); if (B.cleared) s.flags.cleared = true; if (B.choice) await this.storyChoice(B.choice); if (B.roll) await this.storyFinale(B); } Sound.bgm(this.mapBgm()); return; }
-    if (S.boss && this.story) { await this.growthNotice(id); const N = [[PATROL, 'じゅんし', '巡視できる職場'], [MEETINGS, 'いいんかい', '衛生委員会の会議'], [CHECKUPS, 'けんしん', '健診結果の判断']].filter(([L]) => L.some(x => x.need === id)).map(([L, m, t]) => `「あそびば」の「${m}」に、新しい${t}が増えた！（${L.filter(x => x.need === id).map(x => x.name.replace(/^第\d回\s*/, '')).join('・')}）`); MINIS.filter(m => m.unlock === id).forEach(m => N.push(`メニューの「あそびば」に、ミニゲーム「${m.name}」が増えた！ ${m.desc}。いつでも遊べる。`)); if (N.length) await say(N); }
+    if (S.boss && this.story) { const B = this.story.bossAfter[id]; if (B) { await say(this.lines(B.lines)); if (lateM && M && M.after) { s.flags['solved_' + town0] = true; await say(this.lines(M.after)); } (B.flags || []).forEach(f => s.flags[f] = true); if (B.party) { s.party = B.party.slice(); this.field.setParty ? this.field.setParty(s.party.slice(0, 2)) : (this.field.party = s.party.slice(0, 2)); } if (B.clearReport) await this.clearReport(); if (B.cleared) s.flags.cleared = true; if (B.choice) await this.storyChoice(B.choice); if (B.roll) await this.storyFinale(B); } if (!(B && B.roll)) { { await this.growthNotice(id); const N = [[PATROL, 'じゅんし', '巡視できる職場'], [MEETINGS, 'いいんかい', '衛生委員会の会議'], [CHECKUPS, 'けんしん', '健診結果の判断']].filter(([L]) => L.some(x => x.need === id)).map(([L, m, t]) => `「あそびば」の「${m}」に、新しい${t}が増えた！（${L.filter(x => x.need === id).map(x => x.name.replace(/^第\d回\s*/, '')).join('・')}）`); MINIS.filter(m => m.unlock === id).forEach(m => N.push(`メニューの「あそびば」に、ミニゲーム「${m.name}」が増えた！ ${m.desc}。いつでも遊べる。`)); if (N.length) await say(N); } } /* あそびばに増えたものの知らせ（前は return のあとで届かなかった） */ Sound.bgm(this.mapBgm()); return; }
     if (S.boss) { await ({ 'L1-boss': () => this.ending(), 'L2-boss': () => this.ending2(), 'L3-boss': () => this.ending3(), 'D1-boss': () => this.ending4(), 'D2-boss': () => this.ending5(), 'D3-boss': () => this.ending6(), 'P1-boss': () => this.ending7(), 'P2-boss': () => this.ending8(), 'P3-boss': () => this.ending9(), 'P4-boss': () => this.ending10(), 'H1-boss': () => this.ending11(), 'H2-boss': () => this.ending12(), 'H3-boss': () => this.ending13(), 'H4-boss': () => this.ending14(), 'H5-boss': () => this.ending15(), 'H6-boss': () => this.ending16(), 'H7-boss': () => this.ending17(), 'H8-boss': () => this.ending18(), 'F-boss': () => this.finalBoss() })[id](); Sound.bgm(this.mapBgm()); return; } // しんみりした曲などのあとは、その場所の曲にもどす
     // ホアンの確認：そのステージの五肢択一から2問（未出題を優先）
     const done = new Set(Learn.d.answers.map(a => a.qid));
@@ -918,7 +919,7 @@ class Game {
     $('#pad').classList.add('hide'); const ar = this.world.enemies[enemyId].area || ''; Learn.subject = ar === 'tutorial' ? '導入' : this.subjectOf(ar);
     const r = await new Battle(this).run(enemyId, opt); $('#pad').classList.remove('hide'); if (r === 'win') { this.dirty = true; await this.teachSave(); }
     if (r === 'win') Sound.jingle('victory', this.mapBgm()); else Sound.bgm(this.mapBgm()); try { this.updateMeter(); } catch (e) {}
-    if (r === 'lose' && !opt.tutorial && !opt.stage) await this.retreat();
+    if (r === 'lose' && !opt.tutorial && (!opt.stage || opt.training)) await this.retreat(); // 特訓で負けたときも宿屋へ（全員HP0のまま残らないように）
     return r;
   }
   async encounter() {
@@ -1057,7 +1058,7 @@ class Game {
   // 知恵の釜（仕様書 第6章）：材料を入れ、問題に正解すると道具ができる。失敗しても材料は減らない
   async kama() {
     const s = this.state, I = this.world.items, R = this.world.recipes;
-    if (!s.flags.kama) { s.flags.kama = true; await say([[this.story ? '売店の人' : '道具屋', 'それは「知恵の釜」。材料を入れて、釜の問いに正しく答えると、新しい道具ができるんだ。'], ['道具屋', 'まちがえても材料はなくならないよ。何度でもためしてごらん。']]); }
+    if (!s.flags.kama) { s.flags.kama = true; await say([[this.story ? '売店の人' : '道具屋', 'それは「知恵の釜」。材料を入れて、釜の問いに正しく答えると、新しい道具ができるんだ。'], [this.story ? '売店の人' : '道具屋', 'まちがえても材料はなくならないよ。何度でもためしてごらん。']]); }
     while (true) {
       const v = await choose('知恵の釜', Object.entries(R).map(([k, r]) => ({ label: I[k].name, note: r.need.map(([m, n]) => `${I[m].name}×${n}`).join('＋') + `（持っている数 ${s.items[k] || 0}）`, value: k,
         disabled: r.need.some(([m, n]) => (s.items[m] || 0) < n) || (s.items[k] || 0) >= 9 })));
@@ -1168,8 +1169,9 @@ class Game {
       await showResult(r, this.qById, kid => this.whereTaught(kid), kid => this.areaOf(kid)); return;
     }
     const hist = Learn.d.mocks || [], nsets = {}; for (const k of Object.keys(FORMS)) if (FORMS[k].mock) nsets[k] = nextMockSet(this.questions, k);
+    const p1 = !!(saved && saved.flags && saved.flags.part1Done), openM = k => all || (k === 'honban' && p1); // 第二種の本番模試は、第1部（第二種の範囲）をクリアすれば受けられる
     const nset = nsets.honban, nAll = [...new Set(this.questions.filter(q => q.pool === 'mock').map(q => q.mock_set))].length;
-    const items = Object.entries(FORMS).filter(([k]) => k !== 'retry' || (all && !nset)).map(([k, f]) => ({ label: f.name, value: k, disabled: !!f.mock && (!all || !nsets[k]), note: f.mock ? (!all ? '物語をクリアすると受けられます' : nsets[k] ? `第${nsets[k]}回` : `${nAll}回分を受け終えました`) : k === 'retry' ? '判定には数えません' : '' }));
+    const items = Object.entries(FORMS).filter(([k]) => k !== 'retry' || (all && !nset)).map(([k, f]) => ({ label: f.name, value: k, disabled: !!f.mock && (!openM(k) || !nsets[k]), note: f.mock ? (!openM(k) ? (k === 'honban' ? '第1部をクリアすると受けられます' : '第2部をクリアすると受けられます') : nsets[k] ? `第${nsets[k]}回` : `${nAll}回分を受け終えました`) : k === 'retry' ? '判定には数えません' : '' }));
     if (hist.length) items.push({ label: 'これまでの成績', value: 'hist' });
     const v = await choose('どれを受けますか？', items); if (!v) return;
     if (v === 'hist') { await say(['【これまでの模試】'].concat(hist.slice(-10).map(h => `${h.day} ${h.form}：` + Object.entries(h.by).map(([sj, x]) => `${sj}${x.ok}/${x.n}`).join('・') + (h.pass ? '　合格' : '　不合格')))); return this.examCenter(saved); }
@@ -1231,7 +1233,7 @@ class Game {
     const tr = this.trickRate();
     const head = '【にがてのまとめ】' + (sr.length ? '\n科目別の正答率：' + sr.join('・') : '') + (tr ? '\n' + tr : '');
     if (!Learn.d.answers.some(x => x.mode !== 'mock')) { await say([head, 'まだ問題を解いていないので、にがてはわからない。冒険を進めて問題に答えると、ここに苦手な所が出てくるぞ。']); return; }
-    if (!w.length) { await say([head, 'いまのところ、にがての項目は見つかっていない。この調子じゃ！\n（出題範囲の項目ごとに、最近の解答で「迷わず・ヒントなしで正解」が7割に届かない項目を「にがて」として示します）']); return; }
+    if (!w.length) { await say([head, 'いまのところ、にがての項目は見つかっていない。この調子で続けよう！\n（出題範囲の項目ごとに、最近の解答で「迷わず・ヒントなしで正解」が7割に届かない項目を「にがて」として示します）']); return; }
     const top = w.slice(0, 5);
     await say([head, `まだ身についていない項目が ${w.length}こ あります。苦手な順に${top.length < w.length ? `上から${top.length}こ` : ''}示します。`,
       top.map((x, i) => { const where = this.whereTaught(x.kid); return `${i + 1}. ${x.it.item}\n　正答率${x.rate}%（${x.n}問）` + (where ? `\n　→ 復習：${where}` : ''); }).join('\n')]);

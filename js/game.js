@@ -799,7 +799,7 @@ class Game {
   healAll() { for (const id of Object.keys(this.state.members)) { const m = this.state.members[id]; m.hp = m.mhp; m.mp = m.mmp; } }
 
   async stage(id) {
-    const G = this.guide();
+    const G = this.guide(), GN = G || this.guide(true); // GN：見出しに出す名前
     const s = this.state, S = this.world.stages[id];
     const needJoin = this.story && (() => { const J = this.story.joins[this.field.mapId]; return !!J && !s.flags['join_' + (J.key || J.member)]; })(); // この町で加わる仲間に、まだ会っていない
     if (!s.flags.hoan || needJoin) { await say(this.story ? '（まずは、この職場の総務部窓口で話を聞いてみよう）' : '（まずは消防署の予防課で話を聞いてみよう）'); this.field.y -= 0; return; }
@@ -841,7 +841,7 @@ class Game {
       const pts = Object.entries(this.world.stages).filter(([k, X]) => k.startsWith(town + '-') && !X.boss).map(([, X]) => X.core ? X.core[0] : X.lesson[X.lesson.length - 1]); // [話す人, 台詞] のまま
       const E = this.world.enemies[S.enemy];
       const tbs = tablesFor(this.questions, town);
-      const c = await choose(`${G}「ボスに挑む前に、作戦会議をしますか？」`, [{ label: '作戦会議をする', value: 1 }].concat(tbs.length ? [{ label: '表でおさらいする', value: 3, note: tbs.map(t => tableById(t).title).join('・') }] : []).concat([{ label: 'すぐに挑む', value: 2 }]), { cancel: false });
+      const c = await choose(`${GN}「ボスに挑む前に、作戦会議をしますか？」`, [{ label: '作戦会議をする', value: 1 }].concat(tbs.length ? [{ label: '表でおさらいする', value: 3, note: tbs.map(t => tableById(t).title).join('・') }] : []).concat([{ label: 'すぐに挑む', value: 2 }]), { cancel: false });
       if (c === 3) { await say([[G, 'ここで出てきたことを、表で見直しましょう。']]); for (const t of tbs) await showTable(t); }
       if (c === 1) await say([[G, 'この職場で学んだことを振り返りましょう。']].concat(pts.map(p => [p[0] || G, hl(p[1])])).concat([[G, `${E.name}の弱点は「${E.weak}」に関わる知識のはずです。予告が出たら、落ち着いて思い出しましょう。`]]));
     }
@@ -856,7 +856,7 @@ class Game {
     if (S.core) { // 短い授業（3行まで）。くわしい話は「もっと聞く」で
       await say(lines(S.core));
       while (true) {
-        const more = await choose(`${G}の話`, [{ label: '現場へ向かう', value: 'go' }, { label: 'もっと聞く（くわしい説明）', value: 'more' }].concat(picItem, tbItem), { cancel: false });
+        const more = await choose(`${GN}の話`, [{ label: '現場へ向かう', value: 'go' }, { label: 'もっと聞く（くわしい説明）', value: 'more' }].concat(picItem, tbItem), { cancel: false });
         if (more === 'more') await say(lines(S.lesson));
         else if (more === 'pic') await showPictures(pics);
         else if (more === 'tbl') await showTable(stb);
@@ -865,7 +865,7 @@ class Game {
     } else {
       await say(lines(S.lesson));
       while (stb || pics.length) {
-        const v = await choose(`${G}の話`, [{ label: '現場へ向かう', value: 'go' }].concat(picItem, tbItem), { cancel: false });
+        const v = await choose(`${GN}の話`, [{ label: '現場へ向かう', value: 'go' }].concat(picItem, tbItem), { cancel: false });
         if (v === 'tbl') await showTable(stb); else if (v === 'pic') await showPictures(pics); else break;
       }
     }
@@ -895,7 +895,7 @@ class Game {
     if (!qs.length) return;
     await say([[G, '事件は解決です。念のため、書類で確かめておきましょう。']]);
     const hero = s.members.hero, again = [];
-    for (const q of qs) { const a = await ask(q, { title: `${G}の確認`, mode: 'stage', hint: { cost: 1, use: () => { if (hero.mp < 1) return false; hero.mp -= 1; return true; } } }); if (!a.correct || a.unsure || a.hint) again.push(q); }
+    for (const q of qs) { const a = await ask(q, { title: `${GN}の確認`, mode: 'stage', hint: { cost: 1, use: () => { if (hero.mp < 1) return false; hero.mp -= 1; return true; } } }); if (!a.correct || a.unsure || a.hint) again.push(q); }
     if (again.length) { await say([[G, 'まちがえた・迷ったところを、もう一度確かめましょう。']]); for (const q of again) await ask(q, { title: 'ふりかえり', mode: 'furikaeri' }); }
     try { this.updateMeter(); } catch (e) {} // 確認の問題も出題メーターに入れる
     await say([[G, sn === '4' ? (town === 'Q1' ? 'タンク職人の依頼は、これで全部片づきました！ ゲンさんに知らせましょう。' : town === 'Q2' ? '倉庫番の依頼は、これで全部片づきました！ クラさんに知らせましょう。' : town[0] === 'D' ? '道をふさぐ魔物は片づきました。……奥の広間から、重い足音が聞こえます！' : (this.story ? 'この職場の4つの事件は、すべて解決しました。いよいよ立入調査の日です。準備ができたら、最後の現場へ！' : 'これで町の4つの事件はすべて解決……いや、町はずれに、大きな影が！')) : (this.story ? 'つぎの現場へ行きましょう。休憩室で休むのも忘れずに。' : 'つぎの現場へ行きましょう。宿屋で休むのも忘れずに。')]]);
@@ -1101,7 +1101,8 @@ class Game {
     return this.aiko.filter(t => got.includes(t.id) && t.topic === q.topic && t.town === q.town).slice(0, 1).map(t => `合言葉：${t.word}→ ${t.ans}`);
   }
   isTrick(q) { return q.kind === 'mcq5' && /誤っている|誤りは|以外|正しくない|適切でない|該当しない/.test(q.question); }
-  guide() { const p = this.state.party; if (this.story) { const C = this.chars.members || {}; const g = p.slice().reverse().find(x => x !== 'hero' && C[x]); return g ? C[g].name : this.story.mentor.name; } return p.includes('kemi') ? 'ケミ' : p.includes('sekiyu') ? 'セキユ' : p.includes('hoan') ? 'ホアン' : 'ショウボウ老師'; }
+  // 案内役：いちばん新しい仲間。仲間がいない時は、師匠の口調とちがう説明になるので名前なし（地の文）で出す（named=true なら師匠の名前）
+  guide(named = false) { const p = this.state.party; if (this.story) { const C = this.chars.members || {}; const g = p.slice().reverse().find(x => x !== 'hero' && C[x]); return g ? C[g].name : named ? this.story.mentor.name : ''; } return p.includes('kemi') ? 'ケミ' : p.includes('sekiyu') ? 'セキユ' : p.includes('hoan') ? 'ホアン' : 'ショウボウ老師'; }
   // 仲間の手紙：宿屋で泊まると、1日1回、復習の時期が来た知識を仲間が手紙で思い出させてくれる（答えは書かず、分野名だけ）
   async letter() {
     const s = this.state, today = studyDay();
@@ -1110,7 +1111,7 @@ class Game {
     s.flags.letterDay = today;
     const qs = due.map(k => this.questions.find(q => q.knowledge_id === k && q.kind === 'mcq5') || this.questions.find(q => q.knowledge_id === k)).filter(Boolean);
     const topics = [...new Set(qs.map(q => q.topic))].slice(0, 4);
-    const from = this.guide(); // いまの案内役の仲間から（章によってホアン・ケミ・セキユ）
+    const from = this.guide(true); // いまの案内役の仲間から（章によってホアン・ケミ・セキユ）
     await say([this.story ? `休憩室の掲示板に、${from}さんからのメモが貼ってある。` : `宿屋の主人「${from}さんから、お手紙が届いていますよ」`, [`${from}の手紙`, `${s.name}さんへ。そろそろ忘れかけているころかもしれない知識を書いておきます。`]]
       .concat([[`${from}の手紙`, topics.map(t => `・「${t}」`).join('\n')]])
       .concat([[`${from}の手紙`, `答えは書きません。目を閉じて、どんな決まりだったか思い出してみてください。今日あたり、戦いの中で問われるかもしれませんよ。`]]));

@@ -13,7 +13,7 @@ STEP = """(acc) => { const g=window.__game, ui=document.getElementById('ui');
     const t=(mm.querySelector('.title')||{}).textContent||''; const by=s=>it.find(b=>b.textContent.startsWith(s))||(s==='もどる'?mm.querySelector('.cancel'):undefined);
     if (t.startsWith('役場')||t.startsWith('総務部')||t.startsWith('保健センター')) { (mm.querySelector('.cancel')||by('もどる')).click(); return 'office-x'; }
     if (t.includes('のこうどう') && by('とくぎ') && Math.random() < .35) { by('とくぎ').click(); return 'skill'; }
-    if (t === 'とくぎ') { const k = by('見立て') || it[0]; k.click(); return 'skill2'; }
+    if (t === 'とくぎ') { const k = [by('見立て'), ...it].find(b => b && !b.disabled && !b.classList.contains('off')) || mm.querySelector('.cancel'); k.click(); return 'skill2'; }
     const c = by('はじめから')||by('説明を聞く')||by('たたかう')||by('事件の現場に入る')||by('現場へ向かう')||by('作戦会議をする')||it.find(b=>!b.classList.contains('off')&&!b.classList.contains('cancel'));
     if (c) { c.click(); return 'menu:'+t.slice(0,10); } }
   return 'idle'; }"""

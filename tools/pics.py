@@ -367,7 +367,7 @@ add('jinpai', '有害な環境', 'じん肺の特徴', '治らず、やめても
 # 24 振動障害と日振動ばく露量（厚労省 振動工具の資料・公表問題、FACTS 355・356行）
 body = label(120, 13, '振動の障害と1日のばく露量 A(8)', 10.5, '#1d3d6b')
 body += '<rect x="8" y="24" width="108" height="20" rx="4" fill="#3b6aa8"/>' + label(62, 38, '局所振動（手・腕）', 8.5, '#fff')
-for i, t in enumerate(['レイノー現象（白指）', '冬期に多い', '手のしびれ（末梢神経）']):
+for i, t in enumerate(['レイノー現象', '冬期に多い', '手のしびれ（末梢神経）']):
     body += label(24 if i == 1 else 12, 60 + i * 14, t, 8, '#b0301a' if i == 1 else '#333', 'start', i != 1)
 body += '<rect x="124" y="24" width="108" height="20" rx="4" fill="#7a5aa8"/>' + label(178, 38, '全身振動', 8.5, '#fff')
 body += label(178, 64, '腰痛など', 9, '#333', 'middle', False)

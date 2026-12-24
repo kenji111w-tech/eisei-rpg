@@ -565,8 +565,8 @@ export class Field3D {
     const ev = this.eventAt(this.x, this.y);
     if (ev && (ev.type !== 'stage' || this.hooks.stageVisible(ev.id))) { this.held = null; this.vec = null; this.busy = true; await this.hooks.onEvent(ev); this.busy = false; return; }
     if (this.map.encounter && !noEnc) {
-      const c = this.tile(this.x, this.y); const rate = this.map.encTiles && !this.map.encTiles.includes(c) ? 0 : c === '.' ? 1 / 12 : c === ',' ? 1 / 10 : c === '=' ? 1 / 40 : 0; // 職場では床（.）だけで出る
-      if (Math.random() < rate) { this.held = null; this.vec = null; this.busy = true; await this.hooks.onEncounter(); this.busy = false; return; }
+      const c = this.tile(this.x, this.y); let rate = this.map.encTiles && !this.map.encTiles.includes(c) ? 0 : c === '.' ? 1 / 20 : c === ',' ? 1 / 16 : c === '=' ? 1 / 60 : 0; if (this.encGrace > 0) { this.encGrace--; rate = 0; } // 戦いのあと6歩は出ない（テストプレイの指摘：野良が多い） // 職場では床（.）だけで出る
+      if (Math.random() < rate) { this.held = null; this.vec = null; this.busy = true; await this.hooks.onEncounter(); this.encGrace = 6; this.busy = false; return; }
     }
     if (this.held && !this.busy) this.step(this.held); // 押している間は止まらずに歩き続ける
   }

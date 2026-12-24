@@ -2,7 +2,7 @@
 T = 'Y4'
 SRC['HYOUKA'] = ('作業環境評価基準（厚生労働省資料）', 'https://www.mhlw.go.jp/shingi/2008/06/dl/s0613-13e.pdf', '作業環境評価基準 第2条（管理区分）・労働安全衛生法第65条の2')
 SRC['KYOKUHAI'] = ('有機溶剤中毒予防規則（e-Gov法令検索）', 'https://laws.e-gov.go.jp/law/347M50002000036', '有機溶剤中毒予防規則 第14条〜第18条（局所排気装置）・局所排気装置の解説')
-SRC['HOGOGU'] = ('防毒マスクの吸収缶の種類と色（国家検定）', 'https://aimg.as-1.co.jp/c/61/0474/04/61047387cats.pdf', '防毒マスクの規格（吸収缶の色）・防じんマスクの選択、使用等について')
+SRC['HOGOGU'] = ('防毒マスクの規格 第8条（吸収缶の色）・呼吸用保護具の資料（厚生労働省）', 'https://www.mhlw.go.jp/web/t_doc?dataId=74042100', '防毒マスクの規格（吸収缶の色）・防じんマスクの選択、使用等について')
 SRC['TOKKENY'] = ('有機溶剤中毒予防規則 第29条（e-Gov法令検索）', 'https://laws.e-gov.go.jp/law/347M50002000036', '有機溶剤中毒予防規則第29条・鉛中毒予防規則第53条・特定化学物質障害予防規則第39条')
 def m(id, kid, topic, stage, question, ch, ans, expl, ce, src, hint=''): m5(id, kid, topic, stage, question, ch, ans, expl, ce, hint=hint, src=src, town=T)
 def st(id, kid, topic, stage, enemy, text, ch, ans, expl, ce, src): sit(id, kid, topic, stage, enemy, text, ch, ans, expl, ce, src=src, town=T)

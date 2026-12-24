@@ -238,5 +238,11 @@ import eisei_layout
 W = eisei_layout.build(W)
 # def は Python の予約語なので def_ と書いて、ここで直す
 for m in W['base'].values(): m['def'] = m.pop('def_')
+# 現場の「絵で見る」（stages[*].pics）は、今の world.json に付けてあるものを引きつぐ（ここでは作らない）
+try:
+    _old = json.load(open(os.path.join(H, '..', 'data', 'world.json')))['stages']
+    for _sid, _st in W['stages'].items():
+        if _old.get(_sid, {}).get('pics'): _st['pics'] = _old[_sid]['pics']
+except FileNotFoundError: pass
 json.dump(W, open(os.path.join(H, '..', 'data', 'world.json'), 'w'), ensure_ascii=False, indent=1)
 print('maps', len(MAPS), 'stages', len(STAGES), 'enemies', len(ENEMIES))

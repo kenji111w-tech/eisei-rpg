@@ -106,7 +106,7 @@ AK = dict(tips=[
     dict(id='AK1004', town='E2', topic='快適な職場', word='「4つの措置」', ans='作業環境・作業方法・疲労回復の施設・その他の施設。快適職場づくりは事業者の努力義務。'),
     dict(id='AK904', town='E1', topic='換気', word='「必要換気量」', ans='はき出す二酸化炭素の量÷（室内基準濃度−外気濃度）。%は100でわって小数に。'),
 ], freq=[])  # freq：「★よく出る」の印は出典がないので使わない（12-22）
-json.dump(AK, open(os.path.join(D, 'aikotoba.json'), 'w'), ensure_ascii=False, indent=1)
+open(os.path.join(D, 'aikotoba.json'), 'w', encoding='utf-8').write(json.dumps(AK, ensure_ascii=False, indent=1) + '\n')
 
 SY = dict(note='出題範囲を細かい項目に分けたプロジェクト独自のチェックリスト（公式の項目表ではない）。kid_prefixes に一致する knowledge_id の問題があれば網羅済みとみなす。', items=[
     dict(id='S-01', subject='労働生理', area='血液', item='血液の成分（血漿・赤血球・白血球・血小板）', kid_prefixes=['S1-BLD-']),

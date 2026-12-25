@@ -7,7 +7,7 @@ async def main():
         pg = await b.new_page(viewport={'width':390,'height':844})
         await pg.add_init_script('window.setTimeout = ((st) => (f, ms, ...a) => st(f, Math.min(ms||0, 3), ...a))(window.setTimeout);')
         errs=[]; pg.on('pageerror', lambda e: errs.append(str(e)))
-        await pg.goto(f'http://localhost:{_PORT}/index.html'); await pg.wait_for_timeout(800)
+        await pg.goto(f'http://localhost:{_PORT}/index.html'); await pg.wait_for_function('window.__game && window.__game.questions && window.__game.questions.length > 0', timeout=30000); await pg.wait_for_timeout(1500)
         # (2) 同じ日に何度正解しても段階は進まない
         r = await pg.evaluate("""(async()=>{ const {Learn}=await import('./js/learn.js'); const {studyDay,addDays}=await import('./js/util.js');
           const t=studyDay(); delete Learn.d.review['X']; for(let i=0;i<7;i++) Learn.updateReview('X',{correct:true,unsure:false,hint:false},t);
@@ -30,7 +30,7 @@ async def main():
         await pg.reload(); await pg.wait_for_timeout(1000)
         print('broken boot ui:', (await pg.evaluate("document.getElementById('ui').innerText"))[:80].replace('\n',' / '), '| err:', await pg.evaluate("document.getElementById('err').className"))
         # (3) 高レベルでも知識なしでは強い敵・ボスに勝てない
-        await pg.evaluate("localStorage.clear()"); await pg.reload(); await pg.wait_for_timeout(800)
+        await pg.evaluate("localStorage.clear()"); await pg.reload(); await pg.wait_for_function('window.__game && window.__game.questions && window.__game.questions.length > 0', timeout=30000); await pg.wait_for_timeout(1500)
         res = await pg.evaluate("""(async()=>{ const g=window.__game; g.state=g.newState('T'); g.state.party=Object.keys(g.state.members).slice(0,2); g.enterWorld();
           for (const id of g.state.party) Object.assign(g.state.members[id],{lv:30,hp:999,mhp:999,atk:80,def:40});
           const {Battle}=await import('./js/battle.js'); const out={};

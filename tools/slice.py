@@ -1,7 +1,7 @@
 # 試作の通しテスト：はじめから→オープニング→医務室（チュートリアル戦）→草原→ミャクの町→仲間→現場1つ
 import asyncio, sys
 from playwright.async_api import async_playwright
-PORT = 8766
+PORT = int(__import__('os').environ.get('PORT', 8766))
 STEP = """(acc) => { const g=window.__game, ui=document.getElementById('ui');
   const res = ui.querySelector('.quiz.result'); if (res) { res.querySelector('.item').click(); return 'next'; }
   const qz = ui.querySelector('.quiz'); if (qz) { const txt = qz.querySelector('.qtext').textContent; const cts = [...qz.querySelectorAll('.choice .ct')].map(b => b.textContent);

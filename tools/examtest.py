@@ -2,16 +2,17 @@
 # 使い方：python3 tools/examtest.py 本番模試（第一種   （メニューの文字の一部を渡す）
 import asyncio, sys
 from playwright.async_api import async_playwright
+import os as _os; _PORT = _os.environ.get('PORT', '8766')  # ポートは環境変数 PORT で変えられる（指定がなければ今までの 8766）
 WANT = sys.argv[1] if len(sys.argv) > 1 else '本番模試（第一種'
 CORRECT = len(sys.argv) > 2  # 2つ目の引数があれば、正解を選ぶ
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(); ctx = await b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); pg = await ctx.new_page()
         print('start', flush=True); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:300]))
-        await pg.goto('http://localhost:8766/index.html'); await pg.wait_for_function('window.__game && window.__game.questions && window.__game.questions.length > 0', timeout=20000)
+        await pg.goto(f'http://localhost:{_PORT}/index.html'); await pg.wait_for_function('window.__game && window.__game.questions && window.__game.questions.length > 0', timeout=20000)
         # 物語クリア済みの記録を置いてから開き直し、タイトルの「試験センター」から入る
         await pg.evaluate("() => { const g = window.__game, s = g.newState('テスト'); s.flags.cleared = true; localStorage.setItem('eiseirpg:game', JSON.stringify(s)); }")
-        pg.on('dialog', lambda d: asyncio.ensure_future(d.accept())); await pg.goto('http://localhost:8766/index.html'); await pg.wait_for_function('window.__game && window.__game.questions && window.__game.questions.length > 0', timeout=20000)
+        pg.on('dialog', lambda d: asyncio.ensure_future(d.accept())); await pg.goto(f'http://localhost:{_PORT}/index.html'); await pg.wait_for_function('window.__game && window.__game.questions && window.__game.questions.length > 0', timeout=20000)
         await pg.evaluate("() => window.__ex = false")
         await pg.wait_for_selector('#ui .menu .item'); its = await pg.query_selector_all('#ui .menu .item')
         for it in its:

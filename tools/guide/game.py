@@ -55,3 +55,6 @@ _PICS = {f['id']: f for f in _json.loads((_R / 'data' / 'pics.json').read_text()
 for _sid, _st in _json.loads((_R / 'data' / 'world.json').read_text())['stages'].items():
     for _k in _st.get('pics', []):
         _f = _PICS[_k]; FIGURES.setdefault(_sid, []).append((f"絵：{_f['name']}（{_f['short']}）", _f['svg'], f"ひとことで：{_f['analogy']}　覚えるポイント：{_f['point']}"))
+
+# 分野（topic）が oboe.js の __OTHER にあるときに出す予備のこつ（build.py の tip_for が使う）
+OTHER_TIP = None  # この本では __OTHER が空なので使わない

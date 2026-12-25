@@ -3949,13 +3949,13 @@
    "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
-   "explanation": "努力義務。規模にかかわらず、すべての労働者が対象。",
+   "explanation": "努力義務（安衛法第69条）。事業場の規模に限らず求められ、課題のない労働者もふくめて取り組む（改正THP指針）。",
    "choice_explanations": [
     "正しい。",
     "努力義務。",
-    "規模にかかわらない。",
+    "規模に限らない。",
     "誤り。",
-    "すべての労働者が対象。"
+    "課題のない労働者もふくめる。"
    ],
    "source_title": "「事業場における労働者の健康保持増進のための指針」の改正と周知について（厚生労働省）",
    "source_url": "https://www.meti.go.jp/shingikai/mono_info_service/kenko_iryo/kenko_toshi/pdf/002_s01_00.pdf",
@@ -24479,7 +24479,7 @@
    "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
-   "explanation": "放射線感受性は細胞分裂の盛んな組織ほど高い。",
+   "explanation": "細胞分裂の盛んな組織は、放射線の影響を受けやすい。",
    "choice_explanations": [
     "正しい。",
     "影響を受けやすいのは分裂のさかんな組織。",
@@ -24641,7 +24641,7 @@
    "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
-   "explanation": "細胞分裂の盛んな組織（造血器・生殖腺・腸粘膜・皮膚など）ほど感受性が高い。",
+   "explanation": "細胞分裂の頻度の高い組織（造血器・生殖腺・腸粘膜・皮膚など）は、放射線の影響を受けやすい。",
    "choice_explanations": [
     "正しい。",
     "低い。",
@@ -35014,7 +35014,7 @@
    "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
-   "explanation": "インスリン（すい臓β細胞）は血糖を下げる唯一のホルモン。",
+   "explanation": "インスリン（膵臓）は血糖を下げ、グルカゴン（膵臓）・アドレナリン（副腎髄質）などは上げる。",
    "choice_explanations": [
     "正しい。",
     "下げる。",
@@ -40002,7 +40002,7 @@
    "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
-   "explanation": "室内CO2の基準0.1%（1,000ppm）、外気は0.03〜0.04%。作業が強いほど呼気のCO2が増え、必要換気量も増える。",
+   "explanation": "室内CO2の基準0.1%（1,000ppm）、外気は0.03〜0.04%。必要換気量＝在室者の呼出CO2量÷（基準濃度−外気濃度）なので、呼出CO2量が多いと必要換気量も多くなる。",
    "choice_explanations": [
     "正しい。",
     "0.1%。",

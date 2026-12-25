@@ -46,6 +46,7 @@
 - 通しテスト（20:5x）：slice S1〜Z3 の全19町をボス・エンディングまで、問題切れ・エラーなし。examtest 第一種 400／400・第二種 300／300。
 - 残り：FACTS のうち niwell の行は 12-15 の決定（オススメ）で使い続ける。判断待ち1〜4は聞かない。
 
+- 12-26 06:11 すぐ上の行の補足：直した道具のうち、monkey.py・playthrough.py・slice.py・uslice.py・store_shots_raw.py など /tmp/runtools.sh に入っていないものは、直したあと走らせていない（構文は確かめた）
 - 12-26 06:11 ほかのテスト道具の待ち方もそろえた：tools/*.py のうち、ページを開いた直後（goto のあと）に決まった時間だけ待っていた所に、window.__game と問題の用意を待つ一行を足した（6本で68か所、この本は 8 files）。待ちの秒数はそのまま残した。リロードのあとの待ち（壊れた記録を読ませる場面など）は、わざとの場面があるので変えていない。/tmp/runtools.sh（smoke・regress・regress3・test_controls・test_pics_stage・examtest など）を走らせ、前と同じ結果（エラーは外のサイトへの接続だけ、regress は errors none）。ゲームは変わらないので版上げなし
 - 12-26 04:57 regress.py の1回だけの失敗を調べた：単独で3回続けて走らせ、3回とも errors none。失敗した1回は、同時に別の check・guide の作り直しを走らせていた。regress.py は読み込みのあと決まった800ミリ秒だけ待ってから window.__game を使っていたので、重いときにゲームの用意が間に合わず「undefined の validGame を読む」になったと考える（エラーの文の 'val…' と合う。確かめたのは推測まで）。テスト側を直した：読み込み・リロードのあと window.__game と問題の用意を待ち、さらに1.5秒待つ（待ちを足さないと、初回の読み込み直後のページの移り変わりで evaluate が切れた）。直したあと1回走らせて errors none。ゲームは変わらないので版上げなし
 - 12-26 04:45 明け方の通しの確認（01:30 以降の版上げのあと）：/tmp/runtools.sh（制限400秒）で smoke・regress・regress3・test_controls・test_pics_stage・examtest など。エラーは外のサイトへつなげないものだけ。regress.py は通しの中の1回目に、ページの evaluate で TypeError（undefined の val を読む）を出して止まった。同じ時に別の check・guide の作り直しを並べて走らせていた。単独でもう一度走らせると最後まで通り errors none（タイミングによるものと考えるが、原因は確かめていない）。check 0、guide errs []、まとめ表の幅（/tmp/tblw.py）errors []。直すものなし

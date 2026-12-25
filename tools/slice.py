@@ -25,7 +25,7 @@ async def main():
         pg = await cx.new_page(); errs = []
         pg.on('pageerror', lambda e: errs.append('PAGEERR ' + str(e)))
         pg.on('console', lambda m: errs.append(m.type + ': ' + m.text) if m.type == 'error' and '404' not in m.text else None)
-        await pg.goto(f'http://localhost:{PORT}/index.html'); await pg.wait_for_timeout(1500)
+        await pg.goto(f'http://localhost:{PORT}/index.html'); await pg.wait_for_function('window.__game && window.__game.questions && window.__game.questions.length > 0', timeout=30000); await pg.wait_for_timeout(1500)
         await pg.screenshot(path='/tmp/e_title.png')
         cnt = {}
         async def run(n, until=None):

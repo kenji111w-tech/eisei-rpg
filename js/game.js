@@ -1159,7 +1159,7 @@ class Game {
       all ? '物語をクリアしたので、すべての範囲から出題します。' : this.story ? `出題は、冒険でもう習った範囲だけです（今は ${this.story.subjects.slice(0, 3).map(sj => `${sj}${cnt(sj)}問`).join('・')} の中から）。` + `` : `出題は、冒険でもう習った範囲だけです（今は 法令${cnt('法令')}問・物理・化学${cnt('物理・化学')}問・性質・消火${cnt('性質・消火')}問 の中から）。冒険を進めると範囲が広がります。`]);
     const run = Learn.d.mockRun;
     if (run) { // 本番模試の途中で閉じた：続きから（時計は進んでいる）
-      const rk = run.key || 'honban', qs = run.ids.map(id => this.qById[id]).filter(Boolean), form = { ...FORMS[rk], key: rk, set: run.set };
+      const rk = run.key || 'honban', qs = run.ids.map(id => this.qById[id]).filter(Boolean), form = { ...FORMS[rk], key: rk, set: run.set, nsets: mockSets(this.questions, rk).length };
       await say(`${FORMS[rk].name}（第${run.set}回）の途中です。続きから再開します。アプリを閉じていた間も時間は進んでいます。`);
       Learn.examMode = true; const r = await runExam(this.ui, qs, form, run); Learn.examMode = false;
       if (r.aborted) { await say('中断しました。この回は判定に数えません。'); return; }
@@ -1174,7 +1174,7 @@ class Game {
     if (v === 'hist') { await say(['【これまでの模試】'].concat(hist.slice(-10).map(h => `${h.day} ${h.form}：` + Object.entries(h.by).map(([sj, x]) => `${sj}${x.ok}/${x.n}`).join('・') + (h.pass ? '　合格' : '　不合格')))); return this.examCenter(saved); }
     let form = FORMS[v].mock ? { ...FORMS[v], key: v, set: nsets[v] } : FORMS[v];
     if (v === 'retry') { const ok = await choose(`再挑戦模試は、模試専用問題のうち前回から30日以上たった問題を中心に${Object.values(FORMS.retry.parts).reduce((a, b) => a + b, 0)}問を組みます。既出の問題を含むので、推奨条件の判定には数えません。始めますか？`, [{ label: '始める', value: 1 }]); if (!ok) return; Learn.examMode = true; Learn.subject = '模試'; const r = await runExam(this.ui, buildRetry(this.questions), FORMS.retry); Learn.examMode = false; if (r.aborted) { await say('やめました。この回は記録していません。'); return; } await showResult(r, this.qById, kid => this.whereTaught(kid), kid => this.areaOf(kid)); return; }
-    if (form.mock) { const qs0 = this.story ? mockQuestions(this.questions, form, form.set) : this.questions.filter(q => q.pool === 'mock' && q.mock_set === form.set), hh = Math.round(form.minutes / 60 * 10) / 10;
+    if (form.mock) { form.nsets = mockSets(this.questions, v).length; const qs0 = this.story ? mockQuestions(this.questions, form, form.set) : this.questions.filter(q => q.pool === 'mock' && q.mock_set === form.set), hh = Math.round(form.minutes / 60 * 10) / 10;
       if (form.note) await say(form.note);
       const ok = await choose(`${form.name} 第${form.set}回。模試専用の問題${qs0.length}問を${hh}時間で解きます。途中でアプリを閉じても時間は進み、開き直すと続きから再開します。中断すると判定に数えません。${hh}時間とれますか？`, [{ label: '始める', value: 1 }]); if (!ok) return;
       const qs = qs0; Learn.examMode = true; Learn.subject = '模試';

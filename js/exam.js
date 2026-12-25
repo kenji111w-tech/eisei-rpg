@@ -145,9 +145,12 @@ export function recommend() {
 }
 // 本番模試の使用済みの記録：第二種（honban）は回の番号だけ（乙4と同じ形）、ほかの形は「形:回」
 export function mockKey(form) { return form.key && form.key !== 'honban' ? `${form.key}:${form.set}` : form.set; }
+export function mockSets(questions, key = 'honban') { // その形で受けられる回の番号（小さい順）
+  return [...new Set(questions.filter(q => q.pool === 'mock').map(q => q.mock_set))].sort((a, b) => a - b).filter(s => s != null);
+}
 export function nextMockSet(questions, key = 'honban') {
-  const used = new Set(Learn.d.mockSetsUsed || []), sets = [...new Set(questions.filter(q => q.pool === 'mock').map(q => q.mock_set))].sort((a, b) => a - b);
-  return sets.find(s => !used.has(mockKey({ key, set: s }))) || null;
+  const used = new Set(Learn.d.mockSetsUsed || []);
+  return mockSets(questions, key).find(s => !used.has(mockKey({ key, set: s }))) || null;
 }
 // 本番模試の問題：その回の模試専用問題から、形の科目ごとの問題数だけ（番号の若い順）
 export function mockQuestions(questions, form, set) {

@@ -15,7 +15,7 @@ import { loadAssets, ART_ALIAS, drawEnemySoft, drawEnemySilhouette, enemyKeyword
 import { Battle } from './battle.js';
 import { runMini } from './mini.js';
 import { MINIS } from './minidata.js';
-import { FORMS, examPool, buildExam, runExam, showResult, nextMockSet, buildRetry, applyConfig, mockQuestions } from './exam.js';
+import { FORMS, examPool, buildExam, runExam, showResult, nextMockSet, mockSets, buildRetry, applyConfig, mockQuestions } from './exam.js';
 
 const BASE = {
   hero: { id: 'hero', name: 'ユウ', lv: 1, hp: 30, mhp: 30, mp: 8, mmp: 8, atk: 9, def: 4 },
@@ -1167,8 +1167,8 @@ class Game {
     }
     const hist = Learn.d.mocks || [], nsets = {}; for (const k of Object.keys(FORMS)) if (FORMS[k].mock) nsets[k] = nextMockSet(this.questions, k);
     const p1 = !!(saved && saved.flags && saved.flags.part1Done), openM = k => all || (k === 'honban' && p1); // 第二種の本番模試は、第1部（第二種の範囲）をクリアすれば受けられる
-    const nset = nsets.honban, nAll = [...new Set(this.questions.filter(q => q.pool === 'mock').map(q => q.mock_set))].length;
-    const items = Object.entries(FORMS).filter(([k]) => k !== 'retry' || (all && !nset)).map(([k, f]) => ({ label: f.name, value: k, disabled: !!f.mock && (!openM(k) || !nsets[k]), note: f.mock ? (!openM(k) ? (k === 'honban' ? '第1部をクリアすると受けられます' : '第2部をクリアすると受けられます') : nsets[k] ? `第${nsets[k]}回` : `${nAll}回分を受け終えました`) : k === 'retry' ? '判定には数えません' : '' }));
+    const nset = nsets.honban;
+    const items = Object.entries(FORMS).filter(([k]) => k !== 'retry' || (all && !nset)).map(([k, f]) => ({ label: f.name, value: k, disabled: !!f.mock && (!openM(k) || !nsets[k]), note: f.mock ? (!openM(k) ? (k === 'honban' ? '第1部をクリアすると受けられます' : '第2部をクリアすると受けられます') : nsets[k] ? `第${nsets[k]}回` : `${mockSets(this.questions, k).length}回分を受け終えました`) : k === 'retry' ? '判定には数えません' : '' }));
     if (hist.length) items.push({ label: 'これまでの成績', value: 'hist' });
     const v = await choose('どれを受けますか？', items); if (!v) return;
     if (v === 'hist') { await say(['【これまでの模試】'].concat(hist.slice(-10).map(h => `${h.day} ${h.form}：` + Object.entries(h.by).map(([sj, x]) => `${sj}${x.ok}/${x.n}`).join('・') + (h.pass ? '　合格' : '　不合格')))); return this.examCenter(saved); }

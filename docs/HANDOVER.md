@@ -40,6 +40,7 @@
 - 通しテスト（20:5x）：slice S1〜Z3 の全19町をボス・エンディングまで、問題切れ・エラーなし。examtest 第一種 400／400・第二種 300／300。
 - 残り：FACTS のうち niwell の行は 12-15 の決定（オススメ）で使い続ける。判断待ち1〜4は聞かない。
 
+- 12-26 01:18 regress.py・regress3.py を500秒の制限で最後まで走らせた（前の通しの確認では90秒で切れていた）：regress は errors none・rc=0、regress3 は rc=0。直すものなし
 - 12-26 00:50 通しの確認（今夜の強い言い方の直しのあと）：smoke・regress・regress3・test_controls・test_pics_stage・examtest（乙4は test_story・test_aiko・test_exam も）を走らせた。エラーは外のサイト（github.io・google）へつなげないものだけ（この環境の制限）。regress・regress3 は90秒の制限で途中で切れていたので、takken で制限を500秒にして走らせ、regress は errors none、regress3 は rc=0 を確かめた。まとめ表の幅（/tmp/tblw.py）は6本とも errors []、授業・問題・図鑑を直接開く確かめ（/tmp/dview.py、乙4・eisei・unkan・fp3）ははみ出し0。直すものなし
 - 12-25 23:53 まとめ表と授業の強い言い方を見直した（1.0.191）：授業と js/oboe.js で強い語を含む37文を FACTS と比べた。痛覚点の密度・自然湿球温度の係数・至適温度・B測定・囲い式・ダクト・熱射病・坑内業務・年休5日の時季指定・酸欠の測定などは出典どおり。直したもの：授業 Y3-3 とまとめ表のこつ「細胞分裂のさかんな組織ほど放射線に弱い」→「影響を受けやすい」（FACTS 438行）。今日直した言い方（インスリン唯一・作業が強いほどCO2・すべての労働者が対象）の取り残しは0。訂正：12-25 22:4x の作り直しの確かめで走らせた eisei_story.py は world.json を書かない（eisei_world.py が読む部品）。今回 eisei_world.py を写しで走らせ、world.json のちがいは今回の1文だけだと確かめた。check 4つ 0、guide errs []、examtest errors []
 - 12-25 23:38 説明の書類と今の tools を照らした（README・docs/*.md。HANDOVER の記録の行と FACTS はのぞく）：GUIDE_SPEC の作り方の「tools/guide_build.py・guide_shots.py」（ない）→ tools/guide/build.py・shots.py・battle_shots.py・check.py。ほかのゲームのポート・消した rechoice.py を指す文はなかった

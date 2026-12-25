@@ -40,6 +40,7 @@
 - 通しテスト（20:5x）：slice S1〜Z3 の全19町をボス・エンディングまで、問題切れ・エラーなし。examtest 第一種 400／400・第二種 300／300。
 - 残り：FACTS のうち niwell の行は 12-15 の決定（オススメ）で使い続ける。判断待ち1〜4は聞かない。
 
+- 12-26 01:33 今夜の直しとの食いちがいを探した。直したもの（1.0.193）：Y3-015 の正しい選択肢「細胞分裂の盛んな組織ほど、放射線の影響を受けやすい」→「盛んな組織は」（FACTS 438行、授業・解説と同じ言い方）。check 4つ 0、guide errs []、examtest errors []
 - 12-26 01:26 合言葉・仲間・攻略サイトの固定の文の強い言い方を見直した（1.0.192）：強い語を含む24文を FACTS と比べた。直したもの：合言葉 AK603「報告は50人以上の定期健診だけ」→「定期健診の報告は常時50人以上の事業者（雇入時は報告なし。特殊健診は人数にかかわらず報告）」（FACTS 59行）。ほか（囲い式が最も効果的・熱射病が最も重い・衛生推進者は報告なし周知だけ・ろうしの『すべて・必ずは例外が1つでもあれば誤り』など）は出典どおり。気づいたこと：tools/guide/build.py 77行の tip_for の予備の文が乙4の文のまま（eisei では使われず、攻略サイトに出ていないことを確かめた）。check 4つ 0、guide errs []、examtest errors []
 - 12-26 01:18 regress.py・regress3.py を500秒の制限で最後まで走らせた（前の通しの確認では90秒で切れていた）：regress は errors none・rc=0、regress3 は rc=0。直すものなし
 - 12-26 00:50 通しの確認（今夜の強い言い方の直しのあと）：smoke・regress・regress3・test_controls・test_pics_stage・examtest（乙4は test_story・test_aiko・test_exam も）を走らせた。エラーは外のサイト（github.io・google）へつなげないものだけ（この環境の制限）。regress・regress3 は90秒の制限で途中で切れていたので、takken で制限を500秒にして走らせ、regress は errors none、regress3 は rc=0 を確かめた。まとめ表の幅（/tmp/tblw.py）は6本とも errors []、授業・問題・図鑑を直接開く確かめ（/tmp/dview.py、乙4・eisei・unkan・fp3）ははみ出し0。直すものなし

@@ -1,7 +1,7 @@
 // 本体：データ読込、タイトル、物語、施設、メニュー、セーブ（届出）
 import { $, el, store, studyDay, isStandalone, isNative, restoreNativeStore, fmtMin, pick, APP_VERSION } from './util.js';
 import { setupNative, hideSplash, shareBackupFile } from './native.js';
-import { initUI, say, choose, prompt, toast, ask, hl, silhouetteRound, patrolRound, showTable, showPictures } from './ui.js';
+import { initUI, say, choose, prompt, toast, ask, hl, silhouetteRound, patrolRound, showTable, showPictures, showSheet } from './ui.js';
 import { initOboe, tablesFor, tableById } from './oboe.js';
 import { PATROL, drawPatrol, PW, PH } from './patrol.js';
 import { MEETINGS, CHECKUPS } from './meeting.js';
@@ -1171,7 +1171,7 @@ class Game {
     const items = Object.entries(FORMS).filter(([k]) => k !== 'retry' || (all && !nset)).map(([k, f]) => ({ label: f.name, value: k, disabled: !!f.mock && (!openM(k) || !nsets[k]), note: f.mock ? (!openM(k) ? (k === 'honban' ? '第1部をクリアすると受けられます' : '第2部をクリアすると受けられます') : nsets[k] ? `第${nsets[k]}回` : `${mockSets(this.questions, k).length}回分を受け終えました`) : k === 'retry' ? '判定には数えません' : '' }));
     if (hist.length) items.push({ label: 'これまでの成績', value: 'hist' });
     const v = await choose('どれを受けますか？', items); if (!v) return;
-    if (v === 'hist') { await say(['【これまでの模試】'].concat(hist.slice(-10).map(h => `${h.day} ${h.form}：` + Object.entries(h.by).map(([sj, x]) => `${sj}${x.ok}/${x.n}`).join('・') + (h.pass ? '　合格' : '　不合格')))); return this.examCenter(saved); }
+    if (v === 'hist') { await showSheet([`【これまでの模試】新しい順・直近${Math.min(10, hist.length)}回`].concat(hist.slice(-10).reverse().map(h => `${h.day} ${h.form}${h.timeUp ? '（時間切れ）' : ''}　` + Object.entries(h.by).map(([sj, x]) => `${sj} ${x.ok}/${x.n}`).join('・') + (h.pass ? '　→ 合格' : '　→ 不合格')))); return this.examCenter(saved); }
     let form = FORMS[v].mock ? { ...FORMS[v], key: v, set: nsets[v] } : FORMS[v];
     if (v === 'retry') { const ok = await choose(`再挑戦模試は、模試専用問題のうち前回から30日以上たった問題を中心に${Object.values(FORMS.retry.parts).reduce((a, b) => a + b, 0)}問を組みます。既出の問題を含むので、推奨条件の判定には数えません。始めますか？`, [{ label: '始める', value: 1 }]); if (!ok) return; Learn.examMode = true; Learn.subject = '模試'; const r = await runExam(this.ui, buildRetry(this.questions), FORMS.retry); Learn.examMode = false; if (r.aborted) { await say('やめました。この回は記録していません。'); return; } await showResult(r, this.qById, kid => this.whereTaught(kid), kid => this.areaOf(kid)); return; }
     if (form.mock) { form.nsets = mockSets(this.questions, v).length; const qs0 = this.story ? mockQuestions(this.questions, form, form.set) : this.questions.filter(q => q.pool === 'mock' && q.mock_set === form.set), hh = Math.round(form.minutes / 60 * 10) / 10;

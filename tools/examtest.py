@@ -2,7 +2,7 @@
 # 使い方：python3 tools/examtest.py 本番模試（第一種   （メニューの文字の一部を渡す）
 import asyncio, sys
 from playwright.async_api import async_playwright
-import os as _os; _PORT = _os.environ.get('PORT', '8766')  # ポートは環境変数 PORT で変えられる（指定がなければ今までの 8766）
+import os as _os; _PORT = _os.environ.get('PORT', '8766')  # ポートは環境変数 PORT で変えられる（指定がなければこのゲームの 8766）
 WANT = sys.argv[1] if len(sys.argv) > 1 else '本番模試（第一種'
 CORRECT = len(sys.argv) > 2  # 2つ目の引数があれば、正解を選ぶ
 async def main():

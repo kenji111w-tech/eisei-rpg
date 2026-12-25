@@ -1,7 +1,7 @@
 # 自動で試作品を最初から最後まで遊ぶ（UIを実際にタップして進める）
 import asyncio, sys, random, json
 from playwright.async_api import async_playwright
-import os as _os; _PORT = _os.environ.get('PORT', '8765')  # ポートは環境変数 PORT で変えられる（指定がなければ今までの 8765）
+import os as _os; _PORT = _os.environ.get('PORT', '8766')  # ポートは環境変数 PORT で変えられる（指定がなければこのゲームの 8766）
 MODE = sys.argv[3] if len(sys.argv) > 3 else 'all'
 ACC = float(sys.argv[1]) if len(sys.argv) > 1 else 0.8  # 正答率
 random.seed(int(sys.argv[2]) if len(sys.argv) > 2 else 1)

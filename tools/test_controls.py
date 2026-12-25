@@ -1,7 +1,7 @@
 # 操作の確認：斜めに歩ける／ボタン以外をたたいても話せる
 import asyncio
 from playwright.async_api import async_playwright
-import os as _os; _PORT = _os.environ.get('PORT', '8765')  # ポートは環境変数 PORT で変えられる（指定がなければ今までの 8765）
+import os as _os; _PORT = _os.environ.get('PORT', '8766')  # ポートは環境変数 PORT で変えられる（指定がなければこのゲームの 8766）
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox','--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist'])

@@ -1,7 +1,7 @@
 # 授業のあとに「絵で見る（イメージ）」が出て、絵が表示されるかを確かめる（data/world.json で pics を持つ最初のステージ）
 import asyncio, json, pathlib
 from playwright.async_api import async_playwright
-import os as _os; _PORT = _os.environ.get('PORT', '8765')  # ポートは環境変数 PORT で変えられる（指定がなければ今までの 8765）
+import os as _os; _PORT = _os.environ.get('PORT', '8766')  # ポートは環境変数 PORT で変えられる（指定がなければこのゲームの 8766）
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 W = json.loads((ROOT / 'data' / 'world.json').read_text())
 SID = next((k for k, s in W['stages'].items() if s.get('pics')), None)  # 授業に絵がない本（宅建・毒劇）は None → メニューの「絵で覚える」で確かめる

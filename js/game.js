@@ -168,7 +168,7 @@ class Game {
   async homeReport() {
     const st = Learn.stats(); const lines = [];
     lines.push(`今日の学習時間：${fmtMin(Learn.d.time.byDay[studyDay()] || 0)}／今週：${fmtMin(Learn.weekSeconds())}／累計：${fmtMin(Learn.d.time.total)}`);
-    lines.push(`ロードマップ（目安${this.story ? this.story.roadmap.reduce((a, x) => a + x[1], 0) : 70}時間）：` + this.roadmapLines().slice(0, 2).join('、'));
+    lines.push(`ロードマップ（アプリの計画・目安${this.story ? this.story.roadmap.reduce((a, x) => a + x[1], 0) : 70}時間）：` + this.roadmapLines().slice(0, 2).join('、'));
     lines.push(st.due ? `復習の時期が来た知識が${st.due}こあります。会社の敷地に「復活した魔物」として現れます。` : '今日の復習はありません。');
     const lb = Learn.d.lastBackup; const days = lb ? Math.floor((Date.now() - new Date(lb)) / 86400e3) : null;
     if (st.answers > 0 && (days == null || days >= 14)) lines.push('しばらくバックアップをしていません。総務部窓口の「バックアップ」から書き出しておくと安心です。');
@@ -1269,7 +1269,7 @@ class Game {
       `学習時間：今日 ${fmtMin(Learn.d.time.byDay[studyDay()] || 0)}／今週 ${fmtMin(Learn.weekSeconds())}／累計 ${fmtMin(Learn.d.time.total)}`,
       `判断・解答 ${st.answers}回（正しい ${st.correct}回・${st.rate}%）／迷った ${st.unsure}回／ヒント ${st.hint}回`,
       `今日の復習：${st.due}こ${st.held ? `／保留の記録 ${st.held}件` : ''}`,
-      `ロードマップの進み具合（目安${this.story ? this.story.roadmap.reduce((a, x) => a + x[1], 0) : 70}時間）：\n` + this.roadmapLines().join('\n'),
+      `ロードマップの進み具合（このアプリの学習計画の目安${this.story ? this.story.roadmap.reduce((a, x) => a + x[1], 0) : 70}時間。公的な数字ではありません）：\n` + this.roadmapLines().join('\n'),
     ]);
   }
   async settings() {

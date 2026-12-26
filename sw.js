@@ -1,9 +1,9 @@
 // オフライン対応（仕様書 第16-4節）。版を上げるときは VERSION と js/util.js の APP_VERSION をそろえる
-const VERSION = '1.0.199';
+const VERSION = '1.0.200';
 const CACHE = 'eiseirpg-' + VERSION;
 const FILES = ['./', 'index.html', 'manifest.json', 'css/style.css', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   'js/util.js', 'js/learn.js', 'js/sprites.js', 'js/art.js', 'js/ui.js', 'js/field.js', 'js/field3d.js', 'js/battle.js', 'js/exam.js', 'js/game.js', 'js/sound.js', 'js/titlescreen.js', 'js/native.js', 'js/patrol.js', 'js/meeting.js', 'js/mini.js', 'js/oboe.js', 'js/minidata.js',
-  'vendor/three.module.min.js', 'data/world.json', 'data/questions.json', 'data/assets.json', 'data/config/exam.json', 'data/syllabus.json', 'data/aikotoba.json', 'data/pics.json', 'data/characters.json'];
+  'vendor/three.module.min.js', 'assets/chars/hero.png', 'data/world.json', 'data/questions.json', 'data/assets.json', 'data/config/exam.json', 'data/syllabus.json', 'data/aikotoba.json', 'data/pics.json', 'data/characters.json'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); });
 self.addEventListener('activate', e => {
   // eiseirpg- で始まる古いキャッシュだけを消す（同じサイトの他のリポジトリのキャッシュには触れない）

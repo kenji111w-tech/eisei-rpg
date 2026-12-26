@@ -53,6 +53,7 @@
 - 通しテスト（20:5x）：slice S1〜Z3 の全19町をボス・エンディングまで、問題切れ・エラーなし。examtest 第一種 400／400・第二種 300／300。
 - 残り：FACTS のうち niwell の行は 12-15 の決定（オススメ）で使い続ける。判断待ち1〜4は聞かない。
 
+- 12-26 18:04 /tmp/docref.py（文書に出てくる道具の名前と tools/ の中身）と /tmp/hvchk.py（HANDOVER が指す FACTS の行）を走らせた：docref で出たのは前からの4種（乙4の FORCE=1 付きの古い作り道具、eisei の例 fix/xxx.py、fp3 SPEC の例 tt_K1.py）だけで、今日消した slice.py・足した test_*.py を指してずれた所は無い。今日は docs/FACTS.md を変えていないので、FACTS の行番号はずれていない。
 - 12-26 17:57 README に「テスト（tools/）」の節を足した（この本にある道具だけ：test_asobiba.sh・smoke・regress・regress3・test_controls・test_pics・test_pics_stage・examtest・通し・monkey、ある本は test_sound、写しの playthrough.py の注意）。
 - 12-26 17:49 tools/playthrough.py の先頭に「乙4から写したもので乙4専用、この本で単独に走らせると失敗する、test_sound.py が bot_step を読み込むので残している」と書いた。store_shots_raw.py は絵を撮るだけの道具なので、判定は足していない。
 - 12-26 17:36 test_pics.py に判定を足した（はみ出し・重なり、絵0枚で rc=1）。走らせて rc=0（絵74枚・問題0）。17:19 に判定を足した monkey.py 1 40 も rc=0。

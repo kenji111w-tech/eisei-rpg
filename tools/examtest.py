@@ -7,7 +7,7 @@ WANT = sys.argv[1] if len(sys.argv) > 1 else '本番模試（第一種'
 CORRECT = len(sys.argv) > 2  # 2つ目の引数があれば、正解を選ぶ
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(); ctx = await b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); pg = await ctx.new_page()
+        b = await p.chromium.launch(args=['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist']); ctx = await b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); pg = await ctx.new_page()
         print('start', flush=True); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:300]))
         await pg.goto(f'http://localhost:{_PORT}/index.html'); await pg.wait_for_function('window.__game && window.__game.questions && window.__game.questions.length > 0', timeout=20000)
         # 物語クリア済みの記録を置いてから開き直し、タイトルの「試験センター」から入る

@@ -973,7 +973,7 @@ class Game {
   async meeting(LIST = MEETINGS, key = 'meeting', head = '衛生委員会（どの回を開く？）', fresh = '未開催') {
     const s = this.state, P = s[key] || (s[key] = {});
     while (true) {
-      const opts = LIST.map(m => { const ok = s.cleared[m.need], r = P[m.id]; return { label: m.name, value: m.id, disabled: !ok, note: !ok ? 'もっと会社が育つと' : r ? (r.perfect ? '★満点' : `最高 ${r.best}／${m.items.length}`) : fresh }; });
+      const opts = LIST.map(m => { const ok = this.miniOpen({ unlock: m.need }), r = P[m.id]; return { label: m.name, value: m.id, disabled: !ok, note: !ok ? 'もっと会社が育つと' : r ? (r.perfect ? '★満点' : `最高 ${r.best}／${m.items.length}`) : fresh }; });
       const v = await choose(head, opts); if (!v) return;
       const m = LIST.find(x => x.id === v); await say(this.lines(m.intro));
       let ok = 0, quit = false;
@@ -995,6 +995,7 @@ class Game {
   // 職場巡視（間違い探し）：解決した職場の絵から、法令に合わない所を探す
   // あそびば：ボスを倒すと開くミニゲーム。開いたものはいつでも遊べる。巡視・委員会・健診もここにまとめる
   // 試作のあいだは、あそびばのミニゲームを最初から全部遊べるようにする（ユーザーの依頼 2026-12-26）。ボスで開く形にもどすときは ALL を false にする
+  // （巡視・委員会・健診・運行計画の各回も、この miniOpen で開くかどうかを決めている）
   miniOpen(M) { const ALL = true; return ALL || !M.unlock || !!(this.state && this.state.cleared[M.unlock]); }
   async playground() {
     const s = this.state; s.miniBest = s.miniBest || {};
@@ -1019,7 +1020,7 @@ class Game {
     const s = this.state, P = s.patrol || (s.patrol = {});
     if (!s.flags.patrolIntro) { s.flags.patrolIntro = true; this.dirty = true; await say(this.lines([['ドクター・ミマモリ', '衛生管理者は、少なくとも《毎週1回》、作業場を巡視します。産業医の巡視は、原則《毎月1回》です。'], ['ドクター・ミマモリ', '設備や作業のしかたに、衛生上の問題がないかを見て回るのです。{n}さん、職場の絵から、おかしい所を探してみましょう。'], '（正しくできている所をタップするとミス。ミス3回で終わり。全部見つけると「満点」）'])); }
     while (true) {
-      const opts = PATROL.map(sc => { const ok = !sc.need || s.cleared[sc.need], r = P[sc.id]; return { label: sc.name, value: sc.id, disabled: !ok, note: !ok ? 'その職場を解決すると' : r ? (r.perfect ? '★満点' : `最高 ${r.best}／${sc.items.filter(i => i.bad).length}`) : '未巡視' }; });
+      const opts = PATROL.map(sc => { const ok = this.miniOpen({ unlock: sc.need }), r = P[sc.id]; return { label: sc.name, value: sc.id, disabled: !ok, note: !ok ? 'その職場を解決すると' : r ? (r.perfect ? '★満点' : `最高 ${r.best}／${sc.items.filter(i => i.bad).length}`) : '未巡視' }; });
       const v = await choose('職場巡視（どこを見る？）', opts); if (!v) return;
       const sc = PATROL.find(x => x.id === v); await say(sc.intro);
       const r = await patrolRound({ title: `巡視：${sc.name}`, draw: (g, S) => drawPatrol(g, sc, S), items: sc.items, W: PW, H: PH });

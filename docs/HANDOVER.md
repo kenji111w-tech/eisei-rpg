@@ -53,6 +53,7 @@
 - 通しテスト（20:5x）：slice S1〜Z3 の全19町をボス・エンディングまで、問題切れ・エラーなし。examtest 第一種 400／400・第二種 300／300。
 - 残り：FACTS のうち niwell の行は 12-15 の決定（オススメ）で使い続ける。判断待ち1〜4は聞かない。
 
+- 12-26 17:36 test_pics.py に判定を足した（はみ出し・重なり、絵0枚で rc=1）。走らせて rc=0（絵74枚・問題0）。17:19 に判定を足した monkey.py 1 40 も rc=0。
 - 12-26 17:19 monkey.py と slice.py に判定を足した（monkey：ページのエラー・止まり・404 で rc=1。slice：ページのエラーか、答えの見つからない問題があれば rc=1）。slice.py を走らせて rc=0（noq []）を確かめた。
 - 12-26 17:07 判定を足したあとの /tmp/runtools.sh（各道具の rc をログに書く形）を走らせた：この本の 8本（smoke,regress,regress3,test_sound,test_controls,test_pics_stage,examtest,test_asobiba）すべて rc=0（test_asobiba は 全体 rc=0）。regress.py も直したあと rc=0。
 - 12-26 16:20 テスト道具が結果を判定せず、何が起きても rc=0 で終わっていたものを直した：smoke.py（ページのエラーで rc=1）、test_sound.py（タイトル・地図の曲が鳴るか、オフで止まりオンで鳴るかを判定し、だめなら rc=1。外への接続失敗は数えない）、examtest.py（採点の画面まで行ったか・エラーで rc=1）、regress.py（errors があれば rc=1）。test_pics_stage.py は前から判定していた。直したあと smoke・test_sound・examtest を走らせ、rc=0。regress.py は直したあとまだ走らせていない。

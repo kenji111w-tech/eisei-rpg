@@ -53,6 +53,7 @@
 - 通しテスト（20:5x）：slice S1〜Z3 の全19町をボス・エンディングまで、問題切れ・エラーなし。examtest 第一種 400／400・第二種 300／300。
 - 残り：FACTS のうち niwell の行は 12-15 の決定（オススメ）で使い続ける。判断待ち1〜4は聞かない。
 
+- 12-26 16:20 テスト道具が結果を判定せず、何が起きても rc=0 で終わっていたものを直した：smoke.py（ページのエラーで rc=1）、test_sound.py（タイトル・地図の曲が鳴るか、オフで止まりオンで鳴るかを判定し、だめなら rc=1。外への接続失敗は数えない）、examtest.py（採点の画面まで行ったか・エラーで rc=1）、regress.py（errors があれば rc=1）。test_pics_stage.py は前から判定していた。直したあと smoke・test_sound・examtest を走らせ、rc=0。regress.py は直したあとまだ走らせていない。
 - 12-26 16:11 tools/test_controls.py：最初の地図の (1,1)（角）から上へ歩かせていて、一歩も動かず、斜めに歩けたかを確かめられていなかった。 出発点を world.start に変え、上へ・右上へ動いたかを確かめて、動かなければ errors と rc=1 にした。走らせて、上へ2マス・右上へ進んだのを確かめた、errors none。あわせて、写してきたほかのテスト道具を調べた：monkey.py の hoan・kemi・sekiyu は TELE（3つ目の引数）のときだけ使い、ない仲間は除く形なので害は無い。playthrough.py は乙4専用（前からの記録どおり）。test_sound.py の 'field' は音の名前。
 - 12-26 16:01 tools/regress3.py：戦闘が2つとも終わらなかったら「errors」を出して rc=1 で終わるようにした（何も試さずに通るのを防ぐ）。この本の regress3.py は、乙4の特技 miyaburu を前提にしていて、ページのエラー（reading 'user'）で戦闘が1つも始まらず、何も試さずに rc=0 で終わっていた（前からの不具合。15:42 までの記録の「regress3 欄が空」はこのため）。この本にある主人公の特技を使う形に直し、走らせて、雑魚とボスの2戦とも win を確かめた。 /tmp/runtools.sh も、各道具の rc をログに書くように直した。
 - 12-26 15:42 /tmp/runtools.sh に tools/test_asobiba.sh を足し（本の名前を引数で選べるようにもした）、6本で走らせた：smoke・test_sound のエラーは外部への接続失敗だけ、regress errors none、test_story・test_aiko・test_controls・test_pics_stage errors none、examtest（otsu4 は test_exam）errors none/[]、test_asobiba 全体 rc=0。regress3 は結果の行に error の語が出ない作りで、ログの欄は空になる（dokugeki で単独に走らせ rc=0・出力「[0,0] {}」を確かめた。ほかの本の regress3 の rc は見ていない）。1回目は背景の時間切れ（30分）で takken の test_asobiba と fp3・dokugeki が止まったので、そこから走らせ直した。

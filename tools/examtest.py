@@ -43,6 +43,7 @@ async def main():
             if m: texts.append(await m.inner_text()); await pg.mouse.click(200, 400); await pg.wait_for_timeout(130); continue
             await pg.wait_for_timeout(50)
         print('\n'.join(t for t in texts if '採点' in t or '合計' in t or '判定' in t or '：' in t and '／' in t)[:3000])
-        print('errors', errs, await pg.evaluate('window.__exerr || null'))
+        exerr = await pg.evaluate('window.__exerr || null'); print('errors', errs, exerr)
         await b.close()
+        if errs or exerr or not any('合計' in t or '判定' in t for t in texts): print('errors: 採点まで進まなかった、またはエラー'); raise SystemExit(1)   # 採点の画面まで行ったかも見る
 asyncio.run(main())

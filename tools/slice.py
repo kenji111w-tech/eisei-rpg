@@ -108,7 +108,9 @@ async def main():
             await run(40); await pg.screenshot(path=f'/tmp/e_boss_{T}.png')
             ok = await run(2500, "window.__dd===true"); print(T, 'boss', ok, await pg.evaluate("JSON.stringify([window.__game.state.map, !!window.__game.state.flags.cleared, !!window.__game.state.flags.endingSeen])"), await pg.evaluate("JSON.stringify(window.__game.state.cleared)"))
         print('steps', cnt, await pg.evaluate("document.getElementById('ui').innerText.slice(0,200)"))
-        print('noq', await pg.evaluate('window.__noq||[]'))
-        print('\n'.join(errs) or 'no errors')
+        noq = await pg.evaluate('window.__noq||[]'); print('noq', noq)
+        print('\n'.join(errs[:10]) or 'no errors')
+        fail = [e for e in errs if e.startswith('PAGEERR')] + (['noq ' + str(noq)] if noq else [])
         await b.close()
+        if fail: print('errors', fail[:5]); raise SystemExit(1)   # ページのエラー・答えの見つからない問題・倒せなかったボスがあれば失敗
 asyncio.run(main())

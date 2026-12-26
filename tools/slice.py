@@ -1,4 +1,5 @@
 # 試作の通しテスト：はじめから→オープニング→医務室（チュートリアル戦）→草原→ミャクの町→仲間→現場1つ
+# 使い方：引数なし＝はじめから S3 のボスまで。町を並べる（例 S2 S3 … Z3）と、その前の町を済ませた形にして、並べた町を順にボスまで通す
 import asyncio, sys
 from playwright.async_api import async_playwright
 PORT = int(__import__('os').environ.get('PORT', 8766))
@@ -11,7 +12,7 @@ STEP = """(acc) => { const g=window.__game, ui=document.getElementById('ui');
   const m=ui.querySelector('.msg'); if (m) { m.click(); return 'msg'; }
   const mm=ui.querySelector('.menu'); if (mm) { const inp=mm.querySelector('.inp'); const it=[...mm.querySelectorAll('.item')]; if (inp) { it.find(b=>b.textContent.startsWith('決定')).click(); return 'prompt'; }
     const t=(mm.querySelector('.title')||{}).textContent||''; const by=s=>it.find(b=>b.textContent.startsWith(s))||(s==='もどる'?mm.querySelector('.cancel'):undefined);
-    if (t.startsWith('役場')||t.startsWith('総務部')||t.startsWith('保健センター')) { (mm.querySelector('.cancel')||by('もどる')).click(); return 'office-x'; }
+    if (t.startsWith('役場')||t.startsWith('役所')||t.startsWith('総務部')||t.startsWith('保健センター')) { (mm.querySelector('.cancel')||by('もどる')).click(); return 'office-x'; }
     if (t.includes('のこうどう') && by('とくぎ') && Math.random() < .35) { by('とくぎ').click(); return 'skill'; }
     if (t === 'とくぎ') { const k = [by('見立て'), ...it].find(b => b && !b.disabled && !b.classList.contains('off')) || mm.querySelector('.cancel'); k.click(); return 'skill2'; }
     const c = by('はじめから')||by('説明を聞く')||by('たたかう')||by('事件の現場に入る')||by('現場へ向かう')||by('作戦会議をする')||it.find(b=>!b.classList.contains('off')&&!b.classList.contains('cancel'));
@@ -65,7 +66,12 @@ async def main():
                 await pg.evaluate(f"() => {{ const g=window.__game; g.healAll(); window.__dd=false; g.field.busy=true; g.stage('{T}-boss').then(()=>{{window.__dd=true; g.field.busy=false;}}); }}")
                 await run(40); await pg.screenshot(path=f'/tmp/e_boss_{T}.png')
                 ok = await run(2500, "window.__dd===true"); print(T, 'boss', ok, await pg.evaluate("JSON.stringify([window.__game.state.map, !!window.__game.state.flags.cleared, !!window.__game.state.flags.endingSeen])"), await pg.evaluate("JSON.stringify(Object.keys(window.__game.state.cleared).length)"), await pg.evaluate("JSON.stringify(window.__game.state.party)"))
-            print('noq', await pg.evaluate('window.__noq||[]')); print('\n'.join(errs) or 'no errors'); await b.close(); return
+            noq = await pg.evaluate('window.__noq||[]'); print('noq', noq); print('\n'.join(errs) or 'no errors')
+            notboss = [T for T in ONLY if not await pg.evaluate(f"!!window.__game.state.cleared['{T}-boss']")]
+            fail = [e for e in errs if e.startswith('PAGEERR')] + (['noq ' + str(noq)] if noq else []) + (['boss not cleared ' + ','.join(notboss)] if notboss else [])
+            await b.close()
+            if fail: print('errors', fail[:5]); raise SystemExit(1)   # 町を指定したときも、ページのエラー・答えの無い問題・倒せなかったボスで失敗
+            return
         # 草原→町
         await pg.evaluate("() => { const g=window.__game; g.field.busy=true; const f=g.world.floors.find(f=>f.map==='tS1'); g.onEvent({type:'exit',to:'tS1',tx:f.x,ty:f.y}).then(()=>{window.__d3=true; g.field.busy=false;}); }")
         await run(50, "window.__d3===true")

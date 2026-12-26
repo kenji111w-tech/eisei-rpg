@@ -60,6 +60,7 @@
 - 通しテスト（20:5x）：slice S1〜Z3 の全19町をボス・エンディングまで、問題切れ・エラーなし。examtest 第一種 400／400・第二種 300／300。
 - 残り：FACTS のうち niwell の行は 12-15 の決定（オススメ）で使い続ける。判断待ち1〜4は聞かない。
 
+- 12-27 01:44 check_swfiles.py が数える拡張子に m4a・jpg・webp を足した（運管のボス曲 m4a に合わせた）。この本は抜け0のまま。
 - 12-27 01:43 1.0.200：sw.js の FILES に assets/chars/hero.png（主人公の絵）を足した。js/art.js が data/assets.json の名前から assets/<種類>/<名前>.png を組み立てて読むので、check_swfiles.py の数えから漏れていた。sw.js は png を cacheFirst（持っていなければ取りに行くが、取ったものは持たない）で返すので、FILES に無いとオフラインで読めず、主人公が仮の絵になっていたはず（直す前にオフラインで確かめてはいない）。check_swfiles.py に data/assets.json の絵を数える行を足し、test_offline.py に「主人公の絵がオフラインで読めたか」を足した。走らせて6本とも bad none。js の中で名前を組み立てて読むのはこの1か所だけだった（grep で fetch・new Image・Audio・import を見た）。
 - 12-27 01:35 tools/check_swfiles.py（新規、サーバー不要）：index.html の src・href、js/*.js の import（動的な import('./…') も）・fetch・'data/…' などの文字、css の url() から、ゲームが読むファイルを集め、sw.js の FILES と突き合わせる（抜け・FILES にあるのに無いファイルがあれば rc=1）。FILES 34 読むファイル 31、抜け0。乙4で FILES から js/fire.js を外すと「抜け js/fire.js ← js/mini.js」と出て rc=1 になるのを確かめた（元にもどした）。文字を組み立てて作る名前（${…} を含むもの）は数えていない。README と /tmp/runtools.sh に足した。
 - 12-27 01:25 tools/test_offline.py（新規）：service worker が登録され（初めての登録のあと1回読み直すのを待つ）、ファイルを持ったあと、ネットを切って（set_offline）読み直し、タイトル→はじめから→地図に立つ、あそびばの最初のミニゲームも開けた。 読めなかったファイル0、ページのエラー0。ネットを切る前にオンラインで開いたファイルも service worker が持つ作り（networkFirst）なので、sw.js の FILES に無いファイルを、このテストだけで全部見つけられるわけではない。README と /tmp/runtools.sh に足した。

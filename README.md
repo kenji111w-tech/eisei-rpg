@@ -46,6 +46,7 @@
 - 地図の道：`python3 tools/check_reach.py`（入口から壁を通らずに、村人のとなり・出来事まで歩いて行けるか。サーバー不要）
 - ステージの順番：`python3 tools/check_order.py`（need の輪・地図に置かれていないステージ・あそびばの unlock。サーバー不要）
 - 問題とそれを使う所のつながり：`python3 tools/check_links.py`（練習問題が0問のステージ・敵の area に問題が有るか・あそびばが復習に回す kid が問題の knowledge_id に有るか。模試の回ごとの数も出す。サーバー不要）
+- 問題1つ1つの形：`python3 tools/check_qshape.py`（同じ選択肢が2つ・answer が範囲外・問題文や解説が空・選択肢ごとの解説の数・id の重複・同じ町で同じ文と選択肢の重複・出典の欄が空。サーバー不要）
 - 模試：`python3 tools/examtest.py "" 1`（模試を最後まで答えて採点）
 - 通し：`python3 tools/slice.py`（はじめから S3 のボスまで）、`python3 tools/slice.py S2 S3 … Z3`（並べた町を順にボスまで）／ `python3 tools/monkey.py <種> <秒>`（ランダムに押し続ける）。通しは環境変数 ACC で正解を選ぶ割合を変えられる（例 `ACC=0.5`、付けなければ 1）
 - tools/playthrough.py は乙4から写したもので、この本では単独では動かない（test_sound.py が中の関数を使うので残している）

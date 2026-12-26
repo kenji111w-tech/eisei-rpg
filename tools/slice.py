@@ -68,8 +68,10 @@ async def main():
                 await pg.evaluate(f"() => {{ const g=window.__game; g.healAll(); window.__dd=false; g.field.busy=true; g.stage('{T}-boss').then(()=>{{window.__dd=true; g.field.busy=false;}}); }}")
                 await run(40); await pg.screenshot(path=f'/tmp/e_boss_{T}.png')
                 ok = await run(2500, "window.__dd===true"); print(T, 'boss', ok, await pg.evaluate("JSON.stringify([window.__game.state.map, !!window.__game.state.flags.cleared, !!window.__game.state.flags.endingSeen])"), await pg.evaluate("JSON.stringify(Object.keys(window.__game.state.cleared).length)"), await pg.evaluate("JSON.stringify(window.__game.state.party)"))
+                if ACC < 1: await pg.evaluate(f"(() => {{ const s = window.__game.state; if (!s.cleared['{T}-boss']) {{ s.cleared['{T}-boss'] = true; (window.__lost = window.__lost || []).push('{T}'); }} }})()")   # 負けても次の町へ進めるように（負けた町は lost に記録）
             noq = await pg.evaluate('window.__noq||[]'); print('noq', noq); print('\n'.join(errs) or 'no errors')
             notboss = [T for T in ONLY if not await pg.evaluate(f"!!window.__game.state.cleared['{T}-boss']")]
+            print('lost', await pg.evaluate('window.__lost||[]'))
             fail = [e for e in errs if e.startswith('PAGEERR')] + (['noq ' + str(noq)] if noq else []) + (['boss not cleared ' + ','.join(notboss)] if notboss and ACC >= 1 else [])   # ACC<1 では負けることがあるので、倒せなかったボスは失敗に数えない
             await b.close()
             if fail: print('errors', fail[:5]); raise SystemExit(1)   # 町を指定したときも、ページのエラー・答えの無い問題・倒せなかったボスで失敗

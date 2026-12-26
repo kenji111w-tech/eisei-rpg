@@ -53,6 +53,7 @@
 - 通しテスト（20:5x）：slice S1〜Z3 の全19町をボス・エンディングまで、問題切れ・エラーなし。examtest 第一種 400／400・第二種 300／300。
 - 残り：FACTS のうち niwell の行は 12-15 の決定（オススメ）で使い続ける。判断待ち1〜4は聞かない。
 
+- 12-26 13:55 今日の変更の後に tools/slice.py を走らせ直した：126秒、rc=0、noq []、PAGEERR・Traceback 0（S3 のボスまで）。
 - 12-26 13:29 tools/test_asobiba.sh（新規）：あそびばのテスト（test_miniopen・test_playopen・test_playdeep 60手・test_minisize・test_storysize・test_bossnote）を1つの命令で走らせる。使い方 bash tools/test_asobiba.sh <PORT>（サーバーを先に起動）。各テストの rc と結果を1行ずつ出し、どれか失敗なら rc=1。 走らせて、全部 rc=0（全体 rc=0）。
 - 12-26 13:05 tools/test_storysize.py（新規）：新しいセーブ（あそびば全開）で、あそびばの MINIS 以外の遊び（まものあて・じゅんし・いいんかい・けんしん）を 320×568 と 844×390 で最初の画面（巡視の絵・議題・判断・点呼のカード・運行の選択・シルエット）まで進め、横のはみ出しと、スクロールしても届かないボタンを調べた。全部 ok、ページのエラー0。衛生・運管の横向きの絵を目で見た：枠の中は「▼ 下にもあります」でスクロールして下を見る形。CSS は変えていない。
 - 12-26 12:32 tools/test_bossnote.py を、MINIS の unlock を全部1つずつ試す形に広げた。この本の unlock 全部で、ボス後のあそびばの知らせが出て、エラー0。

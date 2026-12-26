@@ -38,5 +38,5 @@
 - 起動・全体：`python3 tools/smoke.py`（起動）／ `tools/regress.py`（記録・読み込み・戦いなど）／ `tools/regress3.py`（雑魚とボスに勝てるか）
 - 操作・音・絵：`tools/test_controls.py`（斜め歩き・話しかけ）／ `tools/test_sound.py`（曲の切りかえ・オフ）／ `tools/test_pics.py`（絵の文字のはみ出し）／ `tools/test_pics_stage.py`（授業の「絵で見る」）
 - 模試：`python3 tools/examtest.py "" 1`（模試を最後まで答えて採点）
-- 通し：`python3 tools/slice.py`（はじめから S3 のボスまで）、`python3 tools/slice.py S2 S3 … Z3`（並べた町を順にボスまで）／ `python3 tools/monkey.py <種> <秒>`（ランダムに押し続ける）
+- 通し：`python3 tools/slice.py`（はじめから S3 のボスまで）、`python3 tools/slice.py S2 S3 … Z3`（並べた町を順にボスまで）／ `python3 tools/monkey.py <種> <秒>`（ランダムに押し続ける）。通しは環境変数 ACC で正解を選ぶ割合を変えられる（例 `ACC=0.5`、付けなければ 1）
 - tools/playthrough.py は乙4から写したもので、この本では単独では動かない（test_sound.py が中の関数を使うので残している）

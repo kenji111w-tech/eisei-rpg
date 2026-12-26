@@ -2,12 +2,13 @@
 # 使い方：引数なし＝はじめから S3 のボスまで。町を並べる（例 S2 S3 … Z3）と、その前の町を済ませた形にして、並べた町を順にボスまで通す
 import asyncio, sys
 from playwright.async_api import async_playwright
+ACC = float(__import__('os').environ.get('ACC', '1'))   # 正解を選ぶ割合（0〜1）。付けなければ 1＝いつも正解。0.5 ならまちがいの多い遊び方
 PORT = int(__import__('os').environ.get('PORT', 8766))
 STEP = """(acc) => { const g=window.__game, ui=document.getElementById('ui');
   const res = ui.querySelector('.quiz.result'); if (res) { res.querySelector('.item').click(); return 'next'; }
   const qz = ui.querySelector('.quiz'); if (qz) { const txt = qz.querySelector('.qtext').textContent; const cts = [...qz.querySelectorAll('.choice .ct')].map(b => b.textContent);
     const q = g.questions.find(x => x.question === txt && cts.every(c => x.choices.includes(c))); const btns=[...qz.querySelectorAll('.choice')];
-    let t = btns[0]; if (q) t = btns.find(b => b.querySelector('.ct').textContent === q.choices[q.answer]) || t; if (!q) window.__noq=(window.__noq||[]).concat([txt.slice(0,30)]);
+    let t = btns[0]; if (q) t = btns.find(b => b.querySelector('.ct').textContent === q.choices[q.answer]) || t; if (q && Math.random() >= acc) { const w = btns.filter(b => b !== t); if (w.length) t = w[Math.floor(Math.random() * w.length)]; } if (!q) window.__noq=(window.__noq||[]).concat([txt.slice(0,30)]);
     t.click(); qz.querySelector('.ok').click(); return 'answer'; }
   const m=ui.querySelector('.msg'); if (m) { m.click(); return 'msg'; }
   const mm=ui.querySelector('.menu'); if (mm) { const inp=mm.querySelector('.inp'); const it=[...mm.querySelectorAll('.item')]; if (inp) { it.find(b=>b.textContent.startsWith('決定')).click(); return 'prompt'; }
@@ -31,7 +32,7 @@ async def main():
         cnt = {}
         async def run(n, until=None):
             for i in range(n):
-                r = await pg.evaluate(STEP, 0); cnt[r] = cnt.get(r, 0) + 1
+                r = await pg.evaluate(STEP, ACC); cnt[r] = cnt.get(r, 0) + 1
                 if until and await pg.evaluate(until): return True
                 await pg.wait_for_timeout(15)
             return False
@@ -69,7 +70,7 @@ async def main():
                 ok = await run(2500, "window.__dd===true"); print(T, 'boss', ok, await pg.evaluate("JSON.stringify([window.__game.state.map, !!window.__game.state.flags.cleared, !!window.__game.state.flags.endingSeen])"), await pg.evaluate("JSON.stringify(Object.keys(window.__game.state.cleared).length)"), await pg.evaluate("JSON.stringify(window.__game.state.party)"))
             noq = await pg.evaluate('window.__noq||[]'); print('noq', noq); print('\n'.join(errs) or 'no errors')
             notboss = [T for T in ONLY if not await pg.evaluate(f"!!window.__game.state.cleared['{T}-boss']")]
-            fail = [e for e in errs if e.startswith('PAGEERR')] + (['noq ' + str(noq)] if noq else []) + (['boss not cleared ' + ','.join(notboss)] if notboss else [])
+            fail = [e for e in errs if e.startswith('PAGEERR')] + (['noq ' + str(noq)] if noq else []) + (['boss not cleared ' + ','.join(notboss)] if notboss and ACC >= 1 else [])   # ACC<1 では負けることがあるので、倒せなかったボスは失敗に数えない
             await b.close()
             if fail: print('errors', fail[:5]); raise SystemExit(1)   # 町を指定したときも、ページのエラー・答えの無い問題・倒せなかったボスで失敗
             return

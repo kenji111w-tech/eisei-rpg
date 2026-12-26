@@ -994,7 +994,8 @@ class Game {
   }
   // 職場巡視（間違い探し）：解決した職場の絵から、法令に合わない所を探す
   // あそびば：ボスを倒すと開くミニゲーム。開いたものはいつでも遊べる。巡視・委員会・健診もここにまとめる
-  miniOpen(M) { return !M.unlock || !!(this.state && this.state.cleared[M.unlock]); }
+  // 試作のあいだは、あそびばのミニゲームを最初から全部遊べるようにする（ユーザーの依頼 2026-12-26）。ボスで開く形にもどすときは ALL を false にする
+  miniOpen(M) { const ALL = true; return ALL || !M.unlock || !!(this.state && this.state.cleared[M.unlock]); }
   async playground() {
     const s = this.state; s.miniBest = s.miniBest || {};
     while (true) {
@@ -1033,7 +1034,9 @@ class Game {
   }
   // まものあて：倒した魔物のシルエットとヒント（札の言葉）から名前を当てる。10問
   async monsterQuiz() {
-    const E = this.world.enemies, z = this.state.zukan || {}, met = Object.keys(z).filter(k => z[k].defeated && E[k]);
+    const E = this.world.enemies, z = this.state.zukan || {}, met0 = Object.keys(z).filter(k => z[k].defeated && E[k]);
+    // 試作のあいだは、倒した魔物が4種類より少なくても、全部の魔物から出して遊べるようにする（ユーザーの依頼 2026-12-26）
+    const met = met0.length < 4 ? Object.keys(E) : met0;
     if (met.length < 4) { await say(`まものあては、魔物を4種類以上倒すと遊べる。（いま${met.length}種類）`); return; }
     const AREA = this.story ? { S: 'からだの章', K: '法令の章', E: '労働衛生の章', Y: '新工場（有害業務）', Z: '工場の法令', t: '医務室' } : { L: '法令の国', D: '危険物施設の国', Q: '工事の現場', P: '物理・化学の国', H: '危険物の性質の国', F: '忘却の塔', R: '火の国', t: 'はじまりの野原' };
     const order = met.slice().sort(() => Math.random() - .5).slice(0, 10); let score = 0, right = 0;

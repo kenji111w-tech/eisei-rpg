@@ -59,6 +59,7 @@ async def main():
                     sid = T + '-' + k
                     await pg.evaluate("(sid) => { const g=window.__game; g.healAll(); window.__dd=false; g.field.busy=true; g.stage(sid).then(()=>{window.__dd=true; g.field.busy=false;}); }", sid)
                     ok = await run(1500, "window.__dd===true"); print(sid, ok)
+                    if not ok: await pg.screenshot(path=f'/tmp/e_stuck_{sid}.png'); print('  stuck:', (await pg.evaluate("document.getElementById('ui').innerText.slice(0,200)")).replace('\n',' / '), dict(list(cnt.items())[-6:]))
                 for i in range(14):
                     if await pg.evaluate(f"window.__game.meter('{T}').pct") >= 80: break
                     await pg.evaluate(f"() => {{ const g=window.__game; g.healAll(); window.__dd=false; g.field.busy=true; g.train('{T}').then(()=>{{window.__dd=true; g.field.busy=false;}}); }}")

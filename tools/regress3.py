@@ -7,7 +7,7 @@ async def main():
         pg = await b.new_page(viewport={'width':390,'height':844})
         await pg.add_init_script('window.setTimeout = ((st) => (f, ms, ...a) => st(f, Math.min(ms||0, 3), ...a))(window.setTimeout);')
         await pg.goto(f'http://localhost:{_PORT}/index.html'); await pg.wait_for_function('window.__game && window.__game.questions && window.__game.questions.length > 0', timeout=30000); await pg.wait_for_timeout(800)
-        await pg.evaluate("""(async()=>{ const g=window.__game; document.querySelectorAll('#ui > *').forEach(e=>e.remove()); g.state=g.newState('T'); g.state.party=Object.keys(g.state.members).slice(0,2); g.state.skills=['miyaburu']; g.enterWorld();
+        await pg.evaluate("""(async()=>{ const g=window.__game; document.querySelectorAll('#ui > *').forEach(e=>e.remove()); g.state=g.newState('T'); g.state.party=Object.keys(g.state.members).slice(0,2); g.state.skills=Object.keys(g.world.skills).filter(k=>g.world.skills[k].user==='hero').slice(0,1); /* この本にある主人公の特技を1つ（乙4の miyaburu はない） */ g.enterWorld();
           for (const id of g.state.party) Object.assign(g.state.members[id],{lv:30,hp:999,mhp:999,atk:80,def:40});
           const {Battle}=await import('./js/battle.js'); window.__out={};
           window.__iv=setInterval(()=>{ const ui=document.getElementById('ui'); const r=ui.querySelector('.quiz.result'); if(r){r.querySelector('.item').click();return;} const q=ui.querySelector('.quiz'); if(q){const txt=q.querySelector('.qtext').textContent; const btns=[...q.querySelectorAll('.choice')]; const cts=btns.map(b=>b.querySelector('.ct').textContent); const qq=g.questions.find(x=>x.question===txt&&cts.every(c=>x.choices.includes(c))); const rb=qq&&btns.find(b=>b.querySelector('.ct').textContent===qq.choices[qq.answer]); (rb||btns[0]).click(); q.querySelector('.ok').click(); return;} const m=ui.querySelector('.msg'); if(m){m.click();return;}
@@ -19,5 +19,8 @@ async def main():
             await pg.wait_for_timeout(1000)
             if await pg.evaluate("!!window.__fin"): break
         print(await pg.evaluate("JSON.stringify((()=>{const a=JSON.parse(localStorage.getItem('eiseirpg:learn')||'{\"answers\":[]}').answers;return [a.length,a.filter(x=>x.correct).length]})())"), await pg.evaluate("JSON.stringify(window.__out)"), await pg.evaluate("document.getElementById('ui').innerText.slice(0,100)"))
+        n = await pg.evaluate("Object.keys(window.__out||{}).length")
         await b.close()
+        if n < 2: print('errors: 戦闘が2つとも終わらなかった（' + str(n) + '）'); raise SystemExit(1)   # 何も試さずに終わったのを見逃さない
+        print('errors none')
 asyncio.run(main())

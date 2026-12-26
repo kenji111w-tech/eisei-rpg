@@ -1,3 +1,4 @@
+# 注意：この playthrough.py は乙4から写したもので、乙4専用（乙4の地図・仲間の名前を前提にしている）。この本で単独に走らせると途中で失敗する。test_sound.py が中の bot_step を読み込むので残している。通しのテストは tools/slice.py
 # 自動で試作品を最初から最後まで遊ぶ（UIを実際にタップして進める）
 import asyncio, sys, random, json
 from playwright.async_api import async_playwright

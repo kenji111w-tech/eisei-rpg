@@ -84,12 +84,31 @@ export function drawTile(ctx, ch, x, y, s, t = 0, extra = {}) {
   }
   if (night) { ctx.fillStyle = 'rgba(10,20,60,.45)'; ctx.fillRect(x, y, s, s); }
 }
-export function drawStageMark(ctx, x, y, s, t, cleared) {
-  const bob = Math.sin(t / 4) * s * .06;
-  ctx.fillStyle = cleared ? '#9a9a9a' : '#e53935';
-  ctx.beginPath(); ctx.arc(x + s / 2, y + s * .42 + bob, s * .3, 0, 7); ctx.fill();
-  ctx.fillStyle = '#fff'; ctx.font = `bold ${Math.round(s * .45)}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(cleared ? '✓' : '!', x + s / 2, y + s * .44 + bob);
+export function drawStageMark(ctx, x, y, s, t, st) { // st：'next' 金色の大きな「!」／'train' だいだい色の「!」／'locked' 灰色の錠前／'cleared' 灰色の「✓」（古い呼び方の true/false も受ける）
+  if (st === true) st = 'cleared'; else if (st === false || st === undefined) st = 'next';
+  const bob = Math.sin(t / 4) * s * .06, cx = x + s / 2;
+  if (st === 'locked') { // 錠前の形
+    ctx.fillStyle = '#8a8a92'; ctx.strokeStyle = '#8a8a92'; ctx.lineWidth = s * .07;
+    ctx.beginPath(); ctx.arc(cx, y + s * .42, s * .11, Math.PI, 0); ctx.stroke(); ctx.fillRect(cx - s * .17, y + s * .42, s * .34, s * .24); return;
+  }
+  const r = st === 'next' ? s * .4 : s * .3;
+  if (st === 'next') { ctx.strokeStyle = 'rgba(255,210,58,.9)'; ctx.lineWidth = s * .06; ctx.beginPath(); ctx.arc(cx, y + s * .42 + bob, r + s * .08 + Math.sin(t / 3) * s * .03, 0, 7); ctx.stroke(); }
+  ctx.fillStyle = st === 'cleared' ? '#9a9a9a' : st === 'train' ? '#ff8a1a' : '#ffc21a';
+  ctx.beginPath(); ctx.arc(cx, y + s * .42 + bob, r, 0, 7); ctx.fill();
+  ctx.fillStyle = st === 'next' ? '#3a2400' : '#fff'; ctx.font = `bold ${Math.round(r * 1.5)}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(st === 'cleared' ? '✓' : '!', cx, y + s * .44 + bob);
+}
+export function drawStageLabel(ctx, L, s, W, topBand, hero) { // 現場名の札（金色＝次の現場、だいだい色＝特訓が必要）
+  const head = L.st === 'next' ? '次の現場' : '特訓が必要', fs = Math.max(10, Math.round(s * .26));
+  ctx.font = `bold ${fs}px sans-serif`; const w = Math.min(W * .6, Math.max(ctx.measureText(L.name).width, ctx.measureText('▼ ' + head).width) + fs), h = fs * 2.6;
+  let x = Math.max(2, Math.min(W - w - 2, L.sx + s / 2 - w / 2)), y = L.sy - h - s * .02, below = false;
+  const onHero = yy => hero && hero.x < x + w && hero.x + s > x && hero.y < yy + h && hero.y + s > yy; // 主人公にかぶるときも下へ
+  if (y < topBand || onHero(y)) { y = L.sy + s * .95; below = true; }
+  ctx.fillStyle = 'rgba(20,14,0,.86)'; ctx.fillRect(x, y, w, h); ctx.strokeStyle = L.st === 'next' ? '#ffc21a' : '#ff8a1a'; ctx.lineWidth = 2; ctx.strokeRect(x, y, w, h);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = L.st === 'next' ? '#ffd76a' : '#ffb36a'; ctx.font = `bold ${Math.round(fs * .85)}px sans-serif`;
+  ctx.fillText((below ? '▲ ' : '▼ ') + head, x + w / 2, y + h * .3); ctx.fillStyle = '#fff'; ctx.font = `bold ${fs}px sans-serif`;
+  let t = L.name; while (ctx.measureText(t).width > w - 6 && t.length > 2) t = t.slice(0, -1); if (t !== L.name) t = t.slice(0, -1) + '…';
+  ctx.fillText(t, x + w / 2, y + h * .7);
 }
 
 // ---- 敵（中心 cx,cy、大きさ R） ----

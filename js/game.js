@@ -42,7 +42,7 @@ class Game {
     const FieldClass = use3d ? Field3D : Field;
     this.field = new FieldClass($('#field'), w, {
       onEvent: ev => this.onEvent(ev), onEncounter: () => this.encounter(), onTalk: n => this.talk(n), news: (k, d, m) => this.news(k, d, m),
-      stageVisible: id => this.stageVisible(id), stageCleared: id => !!(this.state && this.state.cleared[id]),
+      stageVisible: id => this.stageVisible(id), stageCleared: id => !!(this.state && this.state.cleared[id]), stageState: id => this.stageStateCached(id), stageName: id => (this.world.stages[id] || {}).name || '',
       isNight: () => this.state && this.state.flags.night,
       headcount: () => this.headcount(),
       chestOpen: id => !!(this.state && (this.state.chests || {})[id]),
@@ -324,6 +324,9 @@ class Game {
     while (m.lv < want) { m.lv++; m.mhp += 4; m.mmp += 2; m.atk += 1; m.def += 1; }
     if (J.catchUp) { m.hp = m.mhp; m.mp = m.mmp; }
     s.party = J.party.slice(); this.field.setParty ? this.field.setParty(s.party.slice(0, 2)) : (this.field.party = s.party.slice(0, 2));
+    this._stCache = null; // 印の色をすぐ変える
+    const first = ((this.world.maps[mapId] || {}).events || []).find(e => e.type === 'stage' && this.stageState(e.id) === 'next');
+    if (first) await say([[this.guide(), `最初の行き先は「${this.world.stages[first.id].name}」です。` + this.markWhere(first.id)]]);
   }
   async hoanJoin() {
     const n = this.state.name;
@@ -749,6 +752,31 @@ class Game {
     if (!S || !S.boss) return true; const pre = id.replace('boss', '4');
     return !!this.state.cleared[pre] || !!this.state.cleared[id];
   }
+  // 地図の印と案内で同じ判定を使う。'hidden'（印を出さない）・'cleared'（解決ずみ）・'locked'（前の事件がまだ）・'train'（ボスで、出題メーターが足りない）・'next'（いま行ける）
+  // まだこの職場の窓口で仲間に会っていないときは、どの現場にも入れないので 'locked' にする（窓口へ行くのが先）
+  stageState(id) {
+    const s = this.state, S = this.world.stages[id]; if (!s || !S || !this.stageVisible(id)) return 'hidden';
+    if (s.cleared[id]) return 'cleared';
+    if (!s.flags.hoan || this.needJoinHere()) return 'locked';
+    if (S.need && !s.cleared[S.need]) return 'locked';
+    const tw = id.split('-')[0];
+    if (S.boss && this.world.stages[tw + '-boss'] && tw !== 'F') { const m = this.meter(tw); if (m.pct < 80 && (s.flags['trainNoGain_' + tw] || 0) < 3) return 'train'; }
+    return 'next';
+  }
+  stageStateCached(id) { // 地図は毎こま聞くので、0.4秒ごとにまとめて計算する（出題メーターの計算が重いため）
+    const now = performance.now(), C = this._stCache;
+    if (!C || now - C.t > 400 || C.map !== (this.field && this.field.mapId) || C.st !== this.state) this._stCache = { t: now, map: this.field && this.field.mapId, st: this.state, v: {} };
+    const v = this._stCache.v; return v[id] || (v[id] = this.stageState(id));
+  }
+  needJoinHere() { const J = this.story && this.story.joins[this.field.mapId]; return !!J && !this.state.flags['join_' + (J.key || J.member)]; }
+  dirTo(id) { // いまの場所から、その現場の印がある向き（画面の向き。上＝奥）。この地図に無ければ ''
+    const ev = ((this.field.map || {}).events || []).find(e => e.type === 'stage' && e.id === id); if (!ev) return '';
+    const dx = ev.x - Math.round(this.field.x), dy = ev.y - Math.round(this.field.y);
+    if (Math.abs(dx) <= 1 && Math.abs(dy) <= 1) return 'すぐ近く';
+    const h = Math.abs(dx) <= Math.abs(dy) / 3 ? '' : dx > 0 ? '右' : '左', v = Math.abs(dy) <= Math.abs(dx) / 3 ? '' : dy < 0 ? '上' : '下';
+    return v && h ? h + v : (h || v);
+  }
+  markWhere(id) { const d = this.dirTo(id); return d ? `（${d === 'すぐ近く' ? 'すぐ近く' : `画面の${d}のほう`}の金色の印です）` : ''; }
   async building(ev) {
     const s = this.state;
     if (ev.id === 'firehouse' || ev.id === 'mentor') return this.roshi();
@@ -815,7 +843,7 @@ class Game {
       // 順番待ちの案内：すぐ前の事件もまだ開いていないときは、さかのぼって「いま行ける事件」を案内する
       let nid = S.need; for (let k = 0; k < 20; k++) { const p = this.world.stages[nid]; if (p && p.need && !s.cleared[p.need]) nid = p.need; else break; }
       const near = this.world.stages[S.need].name, go = this.world.stages[nid].name;
-      await say([[G, nid === S.need ? `ここはあとにしましょう。先に「${go}」の事件を。` : `ここはあとにしましょう。この前に「${near}」の事件があって、そのためには、まず「${go}」の事件からです。`]]); return;
+      await say([[G, (nid === S.need ? `ここはあとにしましょう。先に「${go}」の事件を。` : `ここはあとにしましょう。この前に「${near}」の事件があって、そのためには、まず「${go}」の事件からです。`) + this.markWhere(nid)]]); return;
     }
     if (S.boss && gated) { // ボスは、この場所の問題の80%以上に出会ってから
       const m = this.meter(tw);

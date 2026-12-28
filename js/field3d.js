@@ -42,6 +42,14 @@ function labelTexture(text, mode = '') { // mode：'next' 次の行き先（緑�
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 
+function markTexture(text, mode) { // 地図の印の上に出す小さな絵（解決ずみの ✓）
+  const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
+  x.fillStyle = mode === 'done' ? 'rgba(90,90,98,.92)' : 'rgba(0,0,0,.7)'; x.beginPath(); x.arc(64, 64, 54, 0, 7); x.fill();
+  x.lineWidth = 8; x.strokeStyle = '#e8e8ee'; x.stroke();
+  x.fillStyle = '#fff'; x.font = '900 76px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 64, 70);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
 export class Field3D {
   constructor(canvas, world, hooks) {
     this.cv = canvas; this.world = world; this.hooks = hooks;
@@ -164,11 +172,17 @@ export class Field3D {
     if (this.map.dungeon && this.map.theme !== 'pass') (this.map.torches || []).forEach(([i, j]) => { const fl = new THREE.Mesh(new THREE.SphereGeometry(.09, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffb040 })); fl.position.set(i, 1.25, j + .5); scene.add(fl); const pl = new THREE.PointLight(0xff9a40, 1.6, 5, 1.5); pl.position.set(i, 1.3, j + .7); scene.add(pl); });
     this.openChests();
     // 事件の現場の目印
-    this.marks = [];
+    // 印の形：いま行ける現場＝金色の大きな宝石と名前の札、ボスで特訓が必要＝だいだい色の宝石と「特訓が必要」の札、
+    // 前の事件がまだ＝灰色の小さな箱（錠前の形）、解決ずみ＝灰色の「✓」。色だけでなく、形と文字でも分ける（game.js の stageState と同じ判定）
+    (this.marks || []).forEach(m => m.label && m.label.remove()); this.marks = [];
     (this.map.events || []).filter(e => e.type === 'stage').forEach(e => {
       const g = new THREE.Group(); const gem = new THREE.Mesh(new THREE.OctahedronGeometry(.22), new THREE.MeshPhongMaterial({ color: 0xff3a2a, emissive: 0x801010, shininess: 80 }));
       gem.position.y = 1.1; g.add(gem); const ring = new THREE.Mesh(new THREE.RingGeometry(.3, .42, 24), new THREE.MeshBasicMaterial({ color: 0xff5a3a, transparent: true, opacity: .6, side: THREE.DoubleSide })); ring.rotation.x = -Math.PI / 2; ring.position.y = .02; g.add(ring);
-      g.position.set(e.x, 0, e.y); scene.add(g); this.marks.push({ e, g, gem, ring });
+      const lock = new THREE.Group(), lm = new THREE.MeshLambertMaterial({ color: 0x8a8a92 });
+      const body = new THREE.Mesh(new THREE.BoxGeometry(.3, .24, .14), lm); body.position.y = .62; lock.add(body);
+      const sh = new THREE.Mesh(new THREE.TorusGeometry(.09, .03, 6, 12, Math.PI), lm); sh.position.y = .74; lock.add(sh); g.add(lock);
+      const chk = new THREE.Sprite(new THREE.SpriteMaterial({ map: markTexture('✓', 'done'), transparent: true, depthWrite: false })); chk.scale.set(.5, .5, 1); chk.position.y = .8; g.add(chk);
+      g.position.set(e.x, 0, e.y); scene.add(g); this.marks.push({ e, g, gem, ring, lock, chk, st: null, label: null });
     });
     // 人物（板に描いた絵を常にカメラへ向ける）
     const mkChar = look => this.mkChar(look);
@@ -622,7 +636,13 @@ export class Field3D {
     const bob = walkingNow ? Math.abs(Math.sin(t * 14)) * .04 : Math.sin(t * 2) * .01;
     this.heroObj.userData.s.position.y = this.heroObj.userData.y0 + bob; if (this.mateObj) this.mateObj.userData.s.position.y = this.mateObj.userData.y0 + (walking ? Math.abs(Math.cos(t * 18)) * .06 : 0);
     this.npcs.forEach((g, i) => g.userData.s.position.y = g.userData.y0 + Math.abs(Math.sin(t * 1.5 + i)) * .03);
-    this.marks.forEach(m => { const vis = this.hooks.stageVisible(m.e.id), done = this.hooks.stageCleared(m.e.id); m.g.visible = vis; m.gem.rotation.y = t * 2; m.gem.position.y = 1.1 + Math.sin(t * 3) * .08; m.gem.material.color.set(done ? 0x9a9a9a : 0xff3a2a); m.gem.material.emissive.set(done ? 0x202020 : 0x801010); m.ring.material.color.set(done ? 0x888888 : 0xff5a3a); });
+    this.marks.forEach(m => {
+      const st = this.hooks.stageState ? this.hooks.stageState(m.e.id) : (this.hooks.stageVisible(m.e.id) ? (this.hooks.stageCleared(m.e.id) ? 'cleared' : 'next') : 'hidden');
+      if (st !== m.st) this.styleMark(m, st);
+      if (!m.g.visible) return;
+      m.gem.rotation.y = t * 2; m.gem.position.y = (st === 'next' ? 1.25 : 1.1) + Math.sin(t * 3) * .08;
+      if (st === 'next') { const k = 1 + Math.sin(t * 4) * .08; m.ring.scale.set(k, k, 1); }
+    });
     if (this.water) this.water.position.y = Math.sin(t * 1.5) * .015;
     if (this.waterTex && this.hd) { this.waterTex.offset.x = (t * .05) % 1; this.waterTex.offset.y = (t * .02) % 1; }
     if (this.night !== (this.hooks.isNight && this.hooks.isNight())) this.applyNight();
@@ -632,5 +652,54 @@ export class Field3D {
     const cx = this.cam.x, cz = this.cam.z; this.camera.position.set(cx, 19, cz + 10); this.camera.lookAt(cx, .2, cz - 1);
     this.sun.position.set(cx - 6, 12, cz + 6); this.sun.target.position.set(cx, 0, cz);
     this.renderer.render(this.scene, this.camera);
+    this.placeLabels();
+  }
+  styleMark(m, st) {
+    m.st = st; m.g.visible = st !== 'hidden';
+    const next = st === 'next', train = st === 'train', lock = st === 'locked', done = st === 'cleared';
+    m.gem.visible = next || train; m.lock.visible = lock; m.chk.visible = done;
+    const gc = next ? 0xffc21a : 0xff8a1a; m.gem.material.color.set(gc); m.gem.material.emissive.set(next ? 0x7a5200 : 0x6a2a00);
+    const sc = next ? 1.7 : train ? 1.3 : 1; m.gem.scale.set(sc, sc, sc);
+    m.ring.material.color.set(next ? 0xffd23a : train ? 0xff9a3a : 0x8a8a92); m.ring.material.opacity = next ? .95 : lock || done ? .35 : .7;
+    const rs = next ? 1.5 : train ? 1.2 : .8; m.ring.scale.set(rs, rs, 1);
+    if (next || train) {
+      if (!m.label) { m.label = document.createElement('div'); m.label.className = 'stlabel'; (this.cv.parentElement || document.body).appendChild(m.label); }
+      const name = this.hooks.stageName ? this.hooks.stageName(m.e.id) : '';
+      m.label.classList.toggle('train', train);
+      m.label.innerHTML = ''; m.label.append(Object.assign(document.createElement('small'), { textContent: next ? '次の現場' : '特訓が必要' }), name);
+    } else if (m.label) { m.label.remove(); m.label = null; }
+  }
+  // 札（現場名）を、宝石の上の画面の位置に置く。出題メーター・場所の名前・看板と重なるときは宝石の下に回し、それでも重なれば出さない
+  placeLabels() {
+    const L = (this.marks || []).filter(m => m.label); if (!L.length) return;
+    const cv = this.cv, wrap = cv.parentElement; if (!wrap) return;
+    const cr = cv.getBoundingClientRect(), wr = wrap.getBoundingClientRect();
+    const avoid = ['meter', 'mapname'].map(id => document.getElementById(id)).filter(e => e && e.offsetParent !== null && e.textContent).map(e => e.getBoundingClientRect());
+    const box = (x, y, z, hw, hh) => { const a = this.toScreen(x - hw, y + hh, z, cr, false), b = this.toScreen(x + hw, y - hh, z, cr, false); return a && b ? { left: Math.min(a.x, b.x), right: Math.max(a.x, b.x), top: Math.min(a.y, b.y), bottom: Math.max(a.y, b.y) } : null; };
+    const signs = (this.map.events || []).map(e => e.type === 'sign' ? box(e.x, 1.3, e.y + .3, .8, .4) : (e.type === 'building' || (e.type === 'exit' && e.label)) ? box(e.x, 2.3, e.y - .7, .9, .34) : null).filter(Boolean); // 看板と、建物・出口の名札
+    const hp = this.heroObj ? this.heroObj.position : null; if (hp) { const r = box(hp.x, .8, hp.z, .4, .8); if (r) signs.push(r); } // 主人公の上にもかぶせない
+    (this.marks || []).forEach(o => { if (o.g.visible) { const r = box(o.e.x, .75, o.e.y, .35, .45); if (r) o.box = r; else o.box = null; } else o.box = null; }); // ほかの印にもかぶせない
+    const hit = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+    L.forEach(m => {
+      const el = m.label;
+      const top = this.toScreen(m.e.x, 1.75, m.e.y, cr), bot = this.toScreen(m.e.x, -.15, m.e.y, cr);
+      if (!top || !bot) { el.style.display = 'none'; return; }
+      el.style.display = ''; const w = el.offsetWidth, h = el.offsetHeight;
+      const at = (p, up) => { const l = Math.max(cr.left + 2, Math.min(cr.right - w - 2, p.x - w / 2)); return { left: l, right: l + w, top: up ? p.y - h : p.y, bottom: up ? p.y : p.y + h }; }; // 左右は画面の中に寄せる
+      const hard = q => avoid.some(a => hit(q, a)) || signs.some(a => hit(q, a)) || q.left < cr.left || q.right > cr.right || q.top < cr.top || q.bottom > cr.bottom; // 重なってはいけないもの（出題メーター・場所の名前・看板・名札・主人公・画面の外）
+      const soft = q => L.concat(this.marks).some(o => o !== m && o.box && hit(q, o.box)); // できれば避けるもの（ほかの印）
+      const cand = [[at(top, true), false], [at(bot, false), true]];
+      const pick = cand.find(([q]) => !hard(q) && !soft(q)) || cand.find(([q]) => !hard(q));
+      if (!pick) { el.style.display = 'none'; return; }
+      const [r, below] = pick;
+      el.classList.toggle('below', below);
+      el.style.left = (r.left - wr.left) + 'px'; el.style.top = (r.top - wr.top) + 'px';
+    });
+  }
+  toScreen(x, y, z, cr, clip = true) { // 3Dの点を画面の点に（カメラの後ろは null。clip のときは canvas の外も null）
+    const v = new THREE.Vector3(x, y, z).project(this.camera); if (v.z > 1) return null;
+    const px = cr.left + (v.x + 1) / 2 * cr.width, py = cr.top + (1 - v.y) / 2 * cr.height;
+    if (clip && (px < cr.left - 4 || px > cr.right + 4 || py < cr.top - 4 || py > cr.bottom + 4)) return null;
+    return { x: px, y: py };
   }
 }

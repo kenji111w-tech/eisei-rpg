@@ -881,10 +881,12 @@ class Game {
     const tbItem = stb ? [{ label: '表で覚える（まとめ表）', value: 'tbl', note: tableById(stb).title }] : [];
     const pics = (S.pics || []).map(k => (this.pics || []).find(f => f.id === k)).filter(Boolean); // 絵で見る
     const picItem = pics.length ? [{ label: '絵で見る（イメージ）', value: 'pic', note: pics.map(f => f.name).slice(0, 3).join('・') + (pics.length > 3 ? ` ほか${pics.length - 3}` : '') }] : [];
-    if (S.core) { // 短い授業（3行まで）。くわしい話は「もっと聞く」で
-      await say(lines(S.core));
+    const firstLesson = S.core && !s.flags['lesson_' + id] && !s.cleared[id]; // はじめて来たときは、くわしい授業を必ず聞く（知識ゼロでも分かるように）
+    if (firstLesson) { await say(lines(S.lesson)); s.flags['lesson_' + id] = true; }
+    if (S.core) { // 2回目からは短い授業（3行まで）。くわしい話は「もっと聞く」で
+      if (!firstLesson) await say(lines(S.core));
       while (true) {
-        const more = await choose(`${GN}の話`, [{ label: '現場へ向かう', value: 'go' }, { label: 'もっと聞く（くわしい説明）', value: 'more' }].concat(picItem, tbItem), { cancel: false });
+        const more = await choose(`${GN}の話`, [{ label: '現場へ向かう', value: 'go' }, { label: firstLesson ? 'もう一度聞く（くわしい説明）' : 'もっと聞く（くわしい説明）', value: 'more' }].concat(picItem, tbItem), { cancel: false });
         if (more === 'more') await say(lines(S.lesson));
         else if (more === 'pic') await showPictures(pics);
         else if (more === 'tbl') await showTable(stb);

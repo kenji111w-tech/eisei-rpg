@@ -1,5 +1,5 @@
 // フィールド・町の表示と移動（Canvas）
-import { drawTile, drawPerson, drawStageMark } from './sprites.js';
+import { drawTile, drawPerson, drawStageMark, drawStageLabel } from './sprites.js';
 
 const VIEW = 13; // 表示するマス数（縦横）
 const BLOCK = new Set(['T', '~', '#', 'R', 'W', 'X', 'P']);
@@ -70,13 +70,14 @@ export class Field {
     const ox = px - (VIEW - 1) / 2, oy = py - (VIEW - 1) / 2;
     ctx.fillStyle = '#000'; ctx.fillRect(0, 0, this.cv.width, this.cv.height);
     const night = this.hooks.isNight && this.hooks.isNight();
+    const labels = []; // いま行ける現場の名前の札（人物の上に、あとでまとめて描く）
     for (let j = -1; j <= VIEW; j++) for (let i = -1; i <= VIEW; i++) {
       const mx = Math.floor(ox) + i, my = Math.floor(oy) + j; const c = this.tile(mx, my);
       const sx = Math.round((mx - ox) * ts), sy = Math.round((my - oy) * ts);
       const fill = (c === '#' && (mx < 0 || my < 0 || my >= this.map.tiles.length || mx >= this.map.tiles[0].length)) ? (this.map.encounter || this.mapId === 'village' ? 'T' : '#') : c;
       drawTile(ctx, fill, sx, sy, ts + 1, Math.floor(this.t / 20), { night });
       const ev = this.eventAt(mx, my);
-      if (ev && ev.type === 'stage' && this.hooks.stageVisible(ev.id)) drawStageMark(ctx, sx, sy, ts, this.t, this.hooks.stageCleared(ev.id));
+      if (ev && ev.type === 'stage') { const st = this.hooks.stageState ? this.hooks.stageState(ev.id) : (this.hooks.stageVisible(ev.id) ? (this.hooks.stageCleared(ev.id) ? 'cleared' : 'next') : 'hidden'); if (st !== 'hidden') { drawStageMark(ctx, sx, sy, ts, this.t, st); if (st === 'next' || st === 'train') labels.push({ sx, sy, st, name: this.hooks.stageName ? this.hooks.stageName(ev.id) : '' }); } }
       if (ev && ev.type === 'building') { ctx.fillStyle = 'rgba(0,0,0,.65)'; const lw = ts * 1.6; ctx.fillRect(sx + ts / 2 - lw / 2, sy - ts * .45, lw, ts * .38); ctx.fillStyle = '#fff'; ctx.font = `${Math.round(ts * .28)}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(ev.label, sx + ts / 2, sy - ts * .26); }
     }
     (this.map.npcs || []).forEach(n => drawPerson(ctx, Math.round((n.x - ox) * ts), Math.round((n.y - oy) * ts), ts, n.look, 'down', Math.floor(this.t / 40) % 2));
@@ -86,6 +87,8 @@ export class Field {
       const [dx, dy] = DIRS[this.dir]; drawPerson(ctx, Math.round((px - dx * .9 - ox) * ts), Math.round((py - dy * .9 - oy) * ts), ts, this.party[1], this.dir, walking);
     }
     drawPerson(ctx, Math.round((px - ox) * ts), Math.round((py - oy) * ts), ts, 'hero', this.dir, walking);
+    // 現場の札：宝石の上に。上の帯（地名・出題メーター）にかかるときは下に
+    { const hx = Math.round((px - ox) * ts), hy = Math.round((py - oy) * ts); labels.forEach(L => drawStageLabel(ctx, L, ts, this.cv.width, ts * 1.05, { x: hx, y: hy })); }
     // 地名
     ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(0, 0, this.cv.width, ts * .55); ctx.fillStyle = '#fff'; ctx.font = `${Math.round(ts * .32)}px sans-serif`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(this.map.name, ts * .2, ts * .28);
   }

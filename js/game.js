@@ -42,7 +42,7 @@ class Game {
     const FieldClass = use3d ? Field3D : Field;
     this.field = new FieldClass($('#field'), w, {
       onEvent: ev => this.onEvent(ev), onEncounter: () => this.encounter(), onTalk: n => this.talk(n), news: (k, d, m) => this.news(k, d, m),
-      stageVisible: id => this.stageVisible(id), stageCleared: id => !!(this.state && this.state.cleared[id]),
+      stageVisible: id => this.stageVisible(id), stageCleared: id => !!(this.state && this.state.cleared[id]), stageState: id => this.stageStateCached(id), stageName: id => (this.world.stages[id] || {}).name || '',
       isNight: () => this.state && this.state.flags.night,
       headcount: () => this.headcount(),
       chestOpen: id => !!(this.state && (this.state.chests || {})[id]),
@@ -258,8 +258,9 @@ class Game {
     await say([[MN, this.story ? 'それから、仕事に役立つ「メニュー」を使えるようにしておきますね。右下のボタンです。' : 'それから、旅に役立つ「メニュー」を使えるようにしておこう。右下のボタンじゃ。']]);
     const v = await choose('メニューの使い方', [{ label: '説明を聞く', value: 'y' }, { label: '知っているので飛ばす', value: 'n', note: '2周目の人など' }], { cancel: false });
     if (v === 'y') await say([
-      [MN, hl('「つよさ」「とくぎ」で仲間の力と技、「ふくろ」で道具・《合言葉帳》・《事件の手帳》が見られます。')],
-      [MN, hl('「きろく」は勉強の成績、「にがて」は苦手な所の練習、「ずかん」は出会った魔物です。')],
+      [MN, hl('いちばん上の「ふくろ」で、道具・《合言葉帳》・《事件の手帳》が見られます。')],
+      [MN, hl('「べんきょう」には、苦手な所の練習の「にがて」、勉強の成績の「きろく」、「まとめ表」が入っています。')],
+      [MN, hl('「つよさ」「とくぎ」で仲間の力と技、「ずかん」で出会った魔物が見られます。')],
       [MN, hl('「せってい」では《音の設定》やバックアップができます。さっそく一度、開いてみてください。')],
     ]);
   }
@@ -274,6 +275,10 @@ class Game {
     const t = this.mapTown(); if (!t || !this.state || this.state.cleared[`${t}-boss`]) { box.classList.add('hide'); return; }
     const m = this.meter(t); box.classList.remove('hide'); box.classList.toggle('ok', m.pct >= 80);
     box.innerHTML = `<span class="ml">出題メーター</span><span class="mb"><i style="width:${m.pct}%"></i><b></b></span><span class="mp">${m.pct}%</span>`;
+  }
+  async firstMeter() { // 出題メーターがはじめて出たときに、1回だけ説明する（説明の文は meterHelp と同じ）
+    const t = this.mapTown(); if (!this.state || this.state.flags.meterHelp || !t || this.state.cleared[`${t}-boss`]) return;
+    this.state.flags.meterHelp = true; this.updateMeter(); await this.meterHelp();
   }
   async meterHelp() {
     const t = this.mapTown(), m = t ? this.meter(t) : null;
@@ -324,6 +329,10 @@ class Game {
     while (m.lv < want) { m.lv++; m.mhp += 4; m.mmp += 2; m.atk += 1; m.def += 1; }
     if (J.catchUp) { m.hp = m.mhp; m.mp = m.mmp; }
     s.party = J.party.slice(); this.field.setParty ? this.field.setParty(s.party.slice(0, 2)) : (this.field.party = s.party.slice(0, 2));
+    this._stCache = null; // 印の色をすぐ変える
+    const first = ((this.world.maps[mapId] || {}).events || []).find(e => e.type === 'stage' && this.stageState(e.id) === 'next');
+    await this.firstMeter();
+    if (first) await say([[this.guide(), `最初の行き先は「${this.world.stages[first.id].name}」です。` + this.markWhere(first.id)]]);
   }
   async hoanJoin() {
     const n = this.state.name;
@@ -712,7 +721,7 @@ class Game {
       if (ev.need && !s.cleared[ev.need]) { await say(ev.needmsg || 'まだ先へは進めない。'); { const f = this.field, pv = f.prev || { x: f.x, y: f.y + 1 }; f.x = pv.x; f.y = pv.y; f.px = pv.x; f.py = pv.y; f.vec = null; } return; }
       this.field.load(ev.to, ev.tx, ev.ty); s.map = ev.to;
       { const A = this.world.maps[ev.to].arrive; if (A && !s.flags['arr_' + ev.to]) { s.flags['arr_' + ev.to] = true; await say(this.lines(A)); } }
-      if (this.story) return;
+      if (this.story) { if (!this.needJoinHere()) await this.firstMeter(); return; }
       if (ev.to === 'dungeon1' && !s.flags.dungeon1) { s.flags.dungeon1 = true; await say(['基準の砦に入った。', '冷たい石の通路に、たいまつの火がゆれている。', ['ホアン', 'ここは施設の「位置・構造・設備の基準」を守るための砦でした。魔物たちが数字をねじ曲げています。'], ['ホアン', '砦の中は魔物が多い。青く光る泉で休めます。宝箱も探してみましょう。']]); }
       if (ev.to === 'pass2' && !s.flags.pass2) { s.flags.pass2 = true; await say(['運搬の峠に出た。', '細い山道を、荷車やタンクローリーの魔物が行き来している。', ['ホアン', 'ここは危険物を「運ぶ」ときの決まりを学ぶ場所です。容器に入れて運ぶ「運搬」と、タンクローリーで運ぶ「移送」。'], ['ホアン', 'この峠にも宿屋はありません。泉と宝箱を探しましょう。']]); }
       if (ev.to === 'town4' && !s.flags.chapter2) { await this.chapter2Start(); }
@@ -749,6 +758,31 @@ class Game {
     if (!S || !S.boss) return true; const pre = id.replace('boss', '4');
     return !!this.state.cleared[pre] || !!this.state.cleared[id];
   }
+  // 地図の印と案内で同じ判定を使う。'hidden'（印を出さない）・'cleared'（解決ずみ）・'locked'（前の事件がまだ）・'train'（ボスで、出題メーターが足りない）・'next'（いま行ける）
+  // まだこの職場の窓口で仲間に会っていないときは、どの現場にも入れないので 'locked' にする（窓口へ行くのが先）
+  stageState(id) {
+    const s = this.state, S = this.world.stages[id]; if (!s || !S || !this.stageVisible(id)) return 'hidden';
+    if (s.cleared[id]) return 'cleared';
+    if (!s.flags.hoan || this.needJoinHere()) return 'locked';
+    if (S.need && !s.cleared[S.need]) return 'locked';
+    const tw = id.split('-')[0];
+    if (S.boss && this.world.stages[tw + '-boss'] && tw !== 'F') { const m = this.meter(tw); if (m.pct < 80 && (s.flags['trainNoGain_' + tw] || 0) < 3) return 'train'; }
+    return 'next';
+  }
+  stageStateCached(id) { // 地図は毎こま聞くので、0.4秒ごとにまとめて計算する（出題メーターの計算が重いため）
+    const now = performance.now(), C = this._stCache;
+    if (!C || now - C.t > 400 || C.map !== (this.field && this.field.mapId) || C.st !== this.state) this._stCache = { t: now, map: this.field && this.field.mapId, st: this.state, v: {} };
+    const v = this._stCache.v; return v[id] || (v[id] = this.stageState(id));
+  }
+  needJoinHere() { const J = this.story && this.story.joins[this.field.mapId]; return !!J && !this.state.flags['join_' + (J.key || J.member)]; }
+  dirTo(id) { // いまの場所から、その現場の印がある向き（画面の向き。上＝奥）。この地図に無ければ ''
+    const ev = ((this.field.map || {}).events || []).find(e => e.type === 'stage' && e.id === id); if (!ev) return '';
+    const dx = ev.x - Math.round(this.field.x), dy = ev.y - Math.round(this.field.y);
+    if (Math.abs(dx) <= 1 && Math.abs(dy) <= 1) return 'すぐ近く';
+    const h = Math.abs(dx) <= Math.abs(dy) / 3 ? '' : dx > 0 ? '右' : '左', v = Math.abs(dy) <= Math.abs(dx) / 3 ? '' : dy < 0 ? '上' : '下';
+    return v && h ? h + v : (h || v);
+  }
+  markWhere(id) { const d = this.dirTo(id); return d ? `（${d === 'すぐ近く' ? 'すぐ近く' : `画面の${d}のほう`}の金色の印です）` : ''; }
   async building(ev) {
     const s = this.state;
     if (ev.id === 'firehouse' || ev.id === 'mentor') return this.roshi();
@@ -762,6 +796,7 @@ class Game {
       const v = await choose('エレベーター（行き先の階）', opts); if (!v) return;
       const f = F.find(x => x.map === v); Sound.se && Sound.se('ok'); this.field.load(f.map, f.x, f.y); s.map = f.map; s.x = f.x; s.y = f.y; Sound.bgm(this.mapBgm());
       const A = (this.world.maps[f.map] || {}).arrive; if (A && !s.flags['arr_' + f.map]) { s.flags['arr_' + f.map] = true; await say(this.lines(A)); } else await say(`${f.label.replace(/（.*）/, '')}に着いた。`);
+      if (!this.needJoinHere()) await this.firstMeter(); // 仲間が加わる職場では、加わったあとに説明する
       return;
     }
     if (ev.id === 'room') { await say(this.lines(ev.text || [ev.label + 'だ。'])); return; }
@@ -815,7 +850,7 @@ class Game {
       // 順番待ちの案内：すぐ前の事件もまだ開いていないときは、さかのぼって「いま行ける事件」を案内する
       let nid = S.need; for (let k = 0; k < 20; k++) { const p = this.world.stages[nid]; if (p && p.need && !s.cleared[p.need]) nid = p.need; else break; }
       const near = this.world.stages[S.need].name, go = this.world.stages[nid].name;
-      await say([[G, nid === S.need ? `ここはあとにしましょう。先に「${go}」の事件を。` : `ここはあとにしましょう。この前に「${near}」の事件があって、そのためには、まず「${go}」の事件からです。`]]); return;
+      await say([[G, (nid === S.need ? `ここはあとにしましょう。先に「${go}」の事件を。` : `ここはあとにしましょう。この前に「${near}」の事件があって、そのためには、まず「${go}」の事件からです。`) + this.markWhere(nid)]]); return;
     }
     if (S.boss && gated) { // ボスは、この場所の問題の80%以上に出会ってから
       const m = this.meter(tw);
@@ -853,10 +888,12 @@ class Game {
     const tbItem = stb ? [{ label: '表で覚える（まとめ表）', value: 'tbl', note: tableById(stb).title }] : [];
     const pics = (S.pics || []).map(k => (this.pics || []).find(f => f.id === k)).filter(Boolean); // 絵で見る
     const picItem = pics.length ? [{ label: '絵で見る（イメージ）', value: 'pic', note: pics.map(f => f.name).slice(0, 3).join('・') + (pics.length > 3 ? ` ほか${pics.length - 3}` : '') }] : [];
-    if (S.core) { // 短い授業（3行まで）。くわしい話は「もっと聞く」で
-      await say(lines(S.core));
+    const firstLesson = S.core && !s.flags['lesson_' + id] && !s.cleared[id]; // はじめて来たときは、くわしい授業を必ず聞く（知識ゼロでも分かるように）
+    if (firstLesson) { await say(lines(S.lesson)); s.flags['lesson_' + id] = true; }
+    if (S.core) { // 2回目からは短い授業（3行まで）。くわしい話は「もっと聞く」で
+      if (!firstLesson) await say(lines(S.core));
       while (true) {
-        const more = await choose(`${GN}の話`, [{ label: '現場へ向かう', value: 'go' }, { label: 'もっと聞く（くわしい説明）', value: 'more' }].concat(picItem, tbItem), { cancel: false });
+        const more = await choose(`${GN}の話`, [{ label: '現場へ向かう', value: 'go' }, { label: firstLesson ? 'もう一度聞く（くわしい説明）' : 'もっと聞く（くわしい説明）', value: 'more' }].concat(picItem, tbItem), { cancel: false });
         if (more === 'more') await say(lines(S.lesson));
         else if (more === 'pic') await showPictures(pics);
         else if (more === 'tbl') await showTable(stb);
@@ -870,7 +907,7 @@ class Game {
       }
     }
     if (S.skill && !s.skills.includes(S.skill)) {
-      s.skills.push(S.skill); const K = this.world.skills[S.skill];
+      s.skills.push(S.skill); const K = this.world.skills[S.skill]; if (S.skill === 'miyaburu' || (K.effect && K.effect.type === 'identify')) s.flags._regenJust = true; // すぐあとの戦いで、同じ説明をくり返さない
       await say([`${K.user === 'hero' ? s.name : this.world.memberNames[K.user] || K.user}は「${K.name}」を覚えた！`, K.desc].concat((S.skill === 'miyaburu' || (K.effect && K.effect.type === 'identify')) && s.skills.filter(x => x === 'miyaburu' || ((this.world.skills[x] || {}).effect || {}).type === 'identify').length === 1 ? [[G, `大事なことです。「再生」する魔物は、正体を見抜かないと、何回こうげきしても倒せません。戦いが始まったら、まず「とくぎ」→「${K.name}」を使いましょう！`]] : []));
     }
     const BL = S.boss && (this.chars.boss || {})[id];
@@ -947,9 +984,15 @@ class Game {
     if (this.field.busy || !(this.state && this.state.flags.menu)) return; this.field.busy = true; $('#btnM').classList.remove('glow');
     try {
       while (true) {
-        const v = await choose('メニュー', [
-          { label: 'つよさ', value: 'st' }, { label: 'なかま', value: 'nk', note: '口ぐせと覚え方' }, { label: 'とくぎ', value: 'sk' }, { label: 'ふくろ', value: 'bag' },
-          { label: 'きろく（学習）', value: 'rec' }, { label: 'にがて', value: 'weak' }, { label: 'ずかん', value: 'zk' }, { label: 'まとめ表', value: 'tbl', note: '大事な数字や組み合わせを表で覚える' }, ...((this.pics || []).length ? [{ label: '絵で覚える', value: 'pic', note: `照度・気積などを絵と要点で（${this.pics.length}枚）` }] : []), { label: 'あそびば', value: 'ab', note: 'ミニゲーム・巡視・委員会・健診' }, { label: 'せってい', value: 'set' }, { label: '📖 攻略サイト', value: 'guide', note: '別の画面で開く（ゲームはこのまま）' }]);
+        // よく使うものを上に。勉強の道具は「べんきょう」にまとめる（機能はどれも残す。2026-12-28）
+        let v = await choose('メニュー', [
+          { label: 'ふくろ', value: 'bag', note: 'どうぐを使う' }, { label: 'べんきょう', value: 'study', note: 'にがて・きろく・まとめ表' + ((this.pics || []).length ? '・絵' : '') }, { label: 'あそびば', value: 'ab', note: 'ミニゲーム・巡視・委員会・健診' },
+          { label: 'つよさ', value: 'st' }, { label: 'とくぎ', value: 'sk' }, { label: 'なかま', value: 'nk', note: '口ぐせと覚え方' }, { label: 'ずかん', value: 'zk' },
+          { label: 'せってい', value: 'set' }, { label: '📖 攻略サイト', value: 'guide', note: '別の画面で開く（ゲームはこのまま）' }]);
+        if (v === 'study') {
+          v = await choose('べんきょう', [{ label: 'にがて', value: 'weak', note: 'まちがえた・迷った問題' }, { label: 'きろく（学習）', value: 'rec' }, { label: 'まとめ表', value: 'tbl', note: '大事な数字や組み合わせを表で覚える' }, ...((this.pics || []).length ? [{ label: '絵で覚える', value: 'pic', note: `照度・気積などを絵と要点で（${this.pics.length}枚）` }] : [])]);
+          if (!v) continue;
+        }
         if (!v) break;
         if (v === 'guide') { const w = window.open('guide/index.html', '_blank'); if (!w) await say(['攻略サイトを開けませんでした。タイトル画面の「📖 攻略サイト」からも開けます。']); continue; }
         if (v === 'st') await say(this.state.party.map(id => { const m = this.state.members[id]; return `${m.name}　Lv${m.lv}　HP ${m.hp}/${m.mhp}　MP ${m.mp}/${m.mmp}　こうげき ${m.atk}　まもり ${m.def}`; }).concat([`所持金 ${this.state.gold}G`]));
@@ -1245,7 +1288,7 @@ class Game {
     await say([head, `まだ身についていない項目が ${w.length}こ あります。苦手な順に${top.length < w.length ? `上から${top.length}こ` : ''}示します。`,
       top.map((x, i) => { const where = this.whereTaught(x.kid); return `${i + 1}. ${x.it.item}\n　正答率${x.rate}%（${x.n}問）` + (where ? `\n　→ 復習：${where}` : ''); }).join('\n')]);
     const v = await choose(afterClear ? 'にがての項目を、いま練習しますか？' : 'どの項目を練習しますか？', top.map(x => ({ label: x.it.item, note: `${x.rate}%`, value: x.it.id })));
-    if (!v) { if (afterClear) await say([[this.story ? this.story.mentor.name : 'ショウボウ老師', this.story ? 'メニューの「にがて」から、いつでもこのまとめを見て練習できますよ。' : 'メニューの「にがて」から、いつでもこのまとめを見て練習できるぞ。']]); return; }
+    if (!v) { if (afterClear) await say([[this.story ? this.story.mentor.name : 'ショウボウ老師', this.story ? 'メニューの「べんきょう」→「にがて」から、いつでもこのまとめを見て練習できますよ。' : 'メニューの「べんきょう」→「にがて」から、いつでもこのまとめを見て練習できるぞ。']]); return; }
     return this.weakPractice(top.find(x => x.it.id === v).it);
   }
   trickRate() { // 「誤っているもの」などを選ぶ問題（ひっかけ）の、最近の正答率

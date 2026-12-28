@@ -561,4 +561,4 @@ explanation と legal_reference の条番号を全部取り出した（118種）
 | 授業の一言説明：日和見感染＝防御能が落ちたとき、通常ではほとんど病気をおこさない病原体で起こる感染（E4「ふだんは害のない菌」） | 長寿科学振興財団 健康長寿ネット「日和見感染症」 | https://www.tyojyu.or.jp/net/byouki/kansenshou/hiyorimikansen.html | 確認済み（2026-12-29） |
 | 授業の一言説明：腸管出血性大腸菌は激しい腹痛、水様性の下痢、血便を特徴とし、溶血性尿毒症症候群を起こすことがある（E4「血の混じった下痢」） | 厚生労働省「腸管出血性大腸菌Q&A」 | https://www.mhlw.go.jp/www1/o-157/o157q_a/index.html | 確認済み（2026-12-29） |
 | 授業の一言説明：一次救命処置は心肺蘇生とAEDを用いた電気ショックなど。心肺蘇生は胸骨圧迫と人工呼吸（E4） | 横浜市 救命処置とは／札幌市消防局 救命処置テキスト | https://www.city.yokohama.lg.jp/kurashi/bousai-kyukyu-bohan/kyukyu/okyu/20130319172838.html ／ https://www.city.sapporo.jp/shobo/yobo/kodomo/documents/kyumeisyoti_1.pdf | 確認済み（2026-12-29） |
-| 授業の一言説明：生殖腺の確認に加え、脊髄は脊椎（背骨）の中を通る神経（S3「背骨の中を通る神経の束」） | MSDマニュアル家庭版「脊髄」 | https://www.msdmanuals.com/ja-jp/home/09-脳-脊髄-末梢神経の病気/神経系の生物学/脊髄 | 確認済み（2026-12-29） |
+| 授業の一言説明：脊髄は脊椎（背骨）の中を通る神経（S3「背骨の中を通る神経の束」） | MSDマニュアル家庭版「脊髄」 | https://www.msdmanuals.com/ja-jp/home/09-脳-脊髄-末梢神経の病気/神経系の生物学/脊髄 | 確認済み（2026-12-29） |

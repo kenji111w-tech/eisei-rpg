@@ -114,10 +114,12 @@ export class Battle {
         if (this.e.hp <= 0) return 'win';
       }
       if (this.e.hp <= 0) return 'win';
+      await this.autoIdentify();
       if (this.e.boss && !this.e.askedBoss && this.e.hp < this.e.mhp / 2) { await this.bossQuestion(); if (this.e.hp <= 0) return 'win'; }
       await this.enemyTurn();
       if (this.e.hp > 0) await this.allyTurn();
       if (!this.alive().length) return 'lose';
+      if (this.e.hp > 0) await this.autoIdentify();
       if (this.e.hp <= 0) return 'win';
     }
   }
@@ -163,7 +165,7 @@ export class Battle {
     const e = this.e, d = this.dmg(m, mult); e.hp -= d; this.flash = 8;
     await this.msg(`${label || m.name + 'のこうげき！'} ${e.name}に${d}のダメージ！`, 800);
     // 強い敵は、正体を見抜かないと倒れない。ボスは、くずれた時しかとどめが通らない（第4-4節）
-    if (e.hp <= 0 && e.regen > 0 && !e.identified) { e.hp = 1; const once = e._held !== this.round; e._held = this.round; const nm = this.idSkill(); if (once) await this.msg(`${e.name}は倒れない！ 正体を見抜かなければ、とどめはさせない……。` + (nm ? `（とくぎ「${nm}」で見抜こう。MPがなければ、にげるか、どうぐでMPを回復）` : '（正体を見抜くとくぎが必要）'), 1400); }
+    if (e.hp <= 0 && e.regen > 0 && !e.identified) { e.hp = 1; const once = e._held !== this.round; e._held = this.round; if (once) { e._holds = (e._holds || 0) + 1; if (e._holds >= 2) e._needAutoId = true; } /* 2つのターンで倒れなかったら、正体の問題を自動で出す（下の autoIdentify） */ const nm = this.idSkill(); if (once) await this.msg(`${e.name}は倒れない！ 正体を見抜かなければ、とどめはさせない……。` + (nm ? `（とくぎ「${nm}」で見抜こう。MPがなければ、にげるか、どうぐでMPを回復）` : '（正体を見抜くとくぎが必要）'), 1400); }
     else if (e.hp <= 0 && this.opt.tutorial && e.turn <= 2) { e.hp = 1; if (!e._tutHold) { e._tutHold = true; await this.msg(`${e.name}はまだ倒れない！（予告の問題で、くずしてみよう）`, 800); } } // チュートリアル：予告とくずれを一度体験してから倒れる
     else if (e.hp <= 0 && e.boss && !e.broken) { e.hp = 1; if (e._held === this.round) { /* 同じターンの追い打ちでは知らせない */ } else if ((e._held = this.round, e.fumi)) await this.msg(`${e.name}はふみとどまった！（予告を待とう）`, 700); else { e.fumi = true; await this.msg(`${e.name}はふみとどまった！ とどめは、くずれた時しか通らない……。（予告の問題に正しく答えて、くずそう。とどめが通るのは、くずれた直後のターンの、味方のこうげきだけ）`, 1400); } } // 長い説明は1戦に1回
   }
@@ -317,6 +319,20 @@ export class Battle {
     if (id === 'tankanokaiten') { await this.hit(m, 2, 'セキユが油の知恵で、敵の守りをひっくり返した！'); if (this.e.hp > 0) { this.e.broken = 1; this.e.brokenFresh = true; await this.msg(`${this.e.name}はくずれた！（次の味方の攻撃はダメージ2倍）`, 800); } return; }
     if (id === 'shoukanochie') return this.hit(m, /^P/.test(this.e.area || '') ? 2.5 : 1.5, '火事に合った消し方で、弱点を突いた！');
     if (id === 'tetsuzuki') return this.hit(m, this.e.area === 'L2' ? 2.5 : 1.5, 'ホアンが手続きの違反を見抜いた！');
+  }
+  async autoIdentify() { // 「倒れない！」が2つのターンで起きたら、仲間が助言して、正体の問題をMPなしで自動で出す（まちがえても戦いは続き、次の「倒れない！」でまた出す）
+    const e = this.e; if (!e._needAutoId) return; e._needAutoId = false;
+    if (e.identified || !(e.regen > 0) || !this.alive().length) return;
+    const mate = this.alive().find(x => x.id !== 'hero'), G = this.g.world.story ? this.g.guide() : null, who = mate ? mate.name : G;
+    const tip = `${e.name}は、正体を見抜かないと倒れないみたい。いっしょに正体を考えましょう！`;
+    await say([who ? [who, tip] : `（${tip}）`]);
+    this._idCost = null;
+    const z = this.g.state.zukan[e.id] || (this.g.state.zukan[e.id] = {}), q = this.g.questions.find(x => x.id === 'ID-' + e.id);
+    if (!q || z.identified) { e.identified = true; await this.msg(`${e.name}の正体を見抜いた！ 再生が止まった！`, 900); this.refresh(); return; }
+    const r = await this.askQ(q, 'identify', `${e.name}の正体は？（MPは使わない）`);
+    if (r.correct) { e.identified = true; z.identified = true; z.weak = e.weak; await this.msg(`見抜いた！ 弱点は「${e.weak}」。再生が止まった！ これで、とどめがさせる。`, 1100); }
+    else await this.msg('見抜けなかった……。戦いは続く。次に「倒れない！」となったら、もう一度見抜くチャンスがある。', 1000);
+    this.refresh();
   }
   async identify(skName) {
     const z = this.g.state.zukan[this.e.id] || (this.g.state.zukan[this.e.id] = {});

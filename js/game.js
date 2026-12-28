@@ -258,8 +258,9 @@ class Game {
     await say([[MN, this.story ? 'それから、仕事に役立つ「メニュー」を使えるようにしておきますね。右下のボタンです。' : 'それから、旅に役立つ「メニュー」を使えるようにしておこう。右下のボタンじゃ。']]);
     const v = await choose('メニューの使い方', [{ label: '説明を聞く', value: 'y' }, { label: '知っているので飛ばす', value: 'n', note: '2周目の人など' }], { cancel: false });
     if (v === 'y') await say([
-      [MN, hl('「つよさ」「とくぎ」で仲間の力と技、「ふくろ」で道具・《合言葉帳》・《事件の手帳》が見られます。')],
-      [MN, hl('「きろく」は勉強の成績、「にがて」は苦手な所の練習、「ずかん」は出会った魔物です。')],
+      [MN, hl('いちばん上の「ふくろ」で、道具・《合言葉帳》・《事件の手帳》が見られます。')],
+      [MN, hl('「べんきょう」には、苦手な所の練習の「にがて」、勉強の成績の「きろく」、「まとめ表」が入っています。')],
+      [MN, hl('「つよさ」「とくぎ」で仲間の力と技、「ずかん」で出会った魔物が見られます。')],
       [MN, hl('「せってい」では《音の設定》やバックアップができます。さっそく一度、開いてみてください。')],
     ]);
   }
@@ -983,9 +984,15 @@ class Game {
     if (this.field.busy || !(this.state && this.state.flags.menu)) return; this.field.busy = true; $('#btnM').classList.remove('glow');
     try {
       while (true) {
-        const v = await choose('メニュー', [
-          { label: 'つよさ', value: 'st' }, { label: 'なかま', value: 'nk', note: '口ぐせと覚え方' }, { label: 'とくぎ', value: 'sk' }, { label: 'ふくろ', value: 'bag' },
-          { label: 'きろく（学習）', value: 'rec' }, { label: 'にがて', value: 'weak' }, { label: 'ずかん', value: 'zk' }, { label: 'まとめ表', value: 'tbl', note: '大事な数字や組み合わせを表で覚える' }, ...((this.pics || []).length ? [{ label: '絵で覚える', value: 'pic', note: `照度・気積などを絵と要点で（${this.pics.length}枚）` }] : []), { label: 'あそびば', value: 'ab', note: 'ミニゲーム・巡視・委員会・健診' }, { label: 'せってい', value: 'set' }, { label: '📖 攻略サイト', value: 'guide', note: '別の画面で開く（ゲームはこのまま）' }]);
+        // よく使うものを上に。勉強の道具は「べんきょう」にまとめる（機能はどれも残す。2026-12-28）
+        let v = await choose('メニュー', [
+          { label: 'ふくろ', value: 'bag', note: 'どうぐを使う' }, { label: 'べんきょう', value: 'study', note: 'にがて・きろく・まとめ表' + ((this.pics || []).length ? '・絵' : '') }, { label: 'あそびば', value: 'ab', note: 'ミニゲーム・巡視・委員会・健診' },
+          { label: 'つよさ', value: 'st' }, { label: 'とくぎ', value: 'sk' }, { label: 'なかま', value: 'nk', note: '口ぐせと覚え方' }, { label: 'ずかん', value: 'zk' },
+          { label: 'せってい', value: 'set' }, { label: '📖 攻略サイト', value: 'guide', note: '別の画面で開く（ゲームはこのまま）' }]);
+        if (v === 'study') {
+          v = await choose('べんきょう', [{ label: 'にがて', value: 'weak', note: 'まちがえた・迷った問題' }, { label: 'きろく（学習）', value: 'rec' }, { label: 'まとめ表', value: 'tbl', note: '大事な数字や組み合わせを表で覚える' }, ...((this.pics || []).length ? [{ label: '絵で覚える', value: 'pic', note: `照度・気積などを絵と要点で（${this.pics.length}枚）` }] : [])]);
+          if (!v) continue;
+        }
         if (!v) break;
         if (v === 'guide') { const w = window.open('guide/index.html', '_blank'); if (!w) await say(['攻略サイトを開けませんでした。タイトル画面の「📖 攻略サイト」からも開けます。']); continue; }
         if (v === 'st') await say(this.state.party.map(id => { const m = this.state.members[id]; return `${m.name}　Lv${m.lv}　HP ${m.hp}/${m.mhp}　MP ${m.mp}/${m.mmp}　こうげき ${m.atk}　まもり ${m.def}`; }).concat([`所持金 ${this.state.gold}G`]));
@@ -1281,7 +1288,7 @@ class Game {
     await say([head, `まだ身についていない項目が ${w.length}こ あります。苦手な順に${top.length < w.length ? `上から${top.length}こ` : ''}示します。`,
       top.map((x, i) => { const where = this.whereTaught(x.kid); return `${i + 1}. ${x.it.item}\n　正答率${x.rate}%（${x.n}問）` + (where ? `\n　→ 復習：${where}` : ''); }).join('\n')]);
     const v = await choose(afterClear ? 'にがての項目を、いま練習しますか？' : 'どの項目を練習しますか？', top.map(x => ({ label: x.it.item, note: `${x.rate}%`, value: x.it.id })));
-    if (!v) { if (afterClear) await say([[this.story ? this.story.mentor.name : 'ショウボウ老師', this.story ? 'メニューの「にがて」から、いつでもこのまとめを見て練習できますよ。' : 'メニューの「にがて」から、いつでもこのまとめを見て練習できるぞ。']]); return; }
+    if (!v) { if (afterClear) await say([[this.story ? this.story.mentor.name : 'ショウボウ老師', this.story ? 'メニューの「べんきょう」→「にがて」から、いつでもこのまとめを見て練習できますよ。' : 'メニューの「べんきょう」→「にがて」から、いつでもこのまとめを見て練習できるぞ。']]); return; }
     return this.weakPractice(top.find(x => x.it.id === v).it);
   }
   trickRate() { // 「誤っているもの」などを選ぶ問題（ひっかけ）の、最近の正答率

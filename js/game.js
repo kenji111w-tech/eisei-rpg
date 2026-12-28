@@ -275,6 +275,10 @@ class Game {
     const m = this.meter(t); box.classList.remove('hide'); box.classList.toggle('ok', m.pct >= 80);
     box.innerHTML = `<span class="ml">出題メーター</span><span class="mb"><i style="width:${m.pct}%"></i><b></b></span><span class="mp">${m.pct}%</span>`;
   }
+  async firstMeter() { // 出題メーターがはじめて出たときに、1回だけ説明する（説明の文は meterHelp と同じ）
+    const t = this.mapTown(); if (!this.state || this.state.flags.meterHelp || !t || this.state.cleared[`${t}-boss`]) return;
+    this.state.flags.meterHelp = true; this.updateMeter(); await this.meterHelp();
+  }
   async meterHelp() {
     const t = this.mapTown(), m = t ? this.meter(t) : null;
     await say([[this.guide(), hl(`出題メーターは、この場所の問題のうち、もう出会った問題が何%あるかを示します。いまは${m ? `${m.seen}問／${m.total}問で${m.pct}%` : '―'}です。`)],
@@ -326,6 +330,7 @@ class Game {
     s.party = J.party.slice(); this.field.setParty ? this.field.setParty(s.party.slice(0, 2)) : (this.field.party = s.party.slice(0, 2));
     this._stCache = null; // 印の色をすぐ変える
     const first = ((this.world.maps[mapId] || {}).events || []).find(e => e.type === 'stage' && this.stageState(e.id) === 'next');
+    await this.firstMeter();
     if (first) await say([[this.guide(), `最初の行き先は「${this.world.stages[first.id].name}」です。` + this.markWhere(first.id)]]);
   }
   async hoanJoin() {
@@ -715,7 +720,7 @@ class Game {
       if (ev.need && !s.cleared[ev.need]) { await say(ev.needmsg || 'まだ先へは進めない。'); { const f = this.field, pv = f.prev || { x: f.x, y: f.y + 1 }; f.x = pv.x; f.y = pv.y; f.px = pv.x; f.py = pv.y; f.vec = null; } return; }
       this.field.load(ev.to, ev.tx, ev.ty); s.map = ev.to;
       { const A = this.world.maps[ev.to].arrive; if (A && !s.flags['arr_' + ev.to]) { s.flags['arr_' + ev.to] = true; await say(this.lines(A)); } }
-      if (this.story) return;
+      if (this.story) { if (!this.needJoinHere()) await this.firstMeter(); return; }
       if (ev.to === 'dungeon1' && !s.flags.dungeon1) { s.flags.dungeon1 = true; await say(['基準の砦に入った。', '冷たい石の通路に、たいまつの火がゆれている。', ['ホアン', 'ここは施設の「位置・構造・設備の基準」を守るための砦でした。魔物たちが数字をねじ曲げています。'], ['ホアン', '砦の中は魔物が多い。青く光る泉で休めます。宝箱も探してみましょう。']]); }
       if (ev.to === 'pass2' && !s.flags.pass2) { s.flags.pass2 = true; await say(['運搬の峠に出た。', '細い山道を、荷車やタンクローリーの魔物が行き来している。', ['ホアン', 'ここは危険物を「運ぶ」ときの決まりを学ぶ場所です。容器に入れて運ぶ「運搬」と、タンクローリーで運ぶ「移送」。'], ['ホアン', 'この峠にも宿屋はありません。泉と宝箱を探しましょう。']]); }
       if (ev.to === 'town4' && !s.flags.chapter2) { await this.chapter2Start(); }
@@ -790,6 +795,7 @@ class Game {
       const v = await choose('エレベーター（行き先の階）', opts); if (!v) return;
       const f = F.find(x => x.map === v); Sound.se && Sound.se('ok'); this.field.load(f.map, f.x, f.y); s.map = f.map; s.x = f.x; s.y = f.y; Sound.bgm(this.mapBgm());
       const A = (this.world.maps[f.map] || {}).arrive; if (A && !s.flags['arr_' + f.map]) { s.flags['arr_' + f.map] = true; await say(this.lines(A)); } else await say(`${f.label.replace(/（.*）/, '')}に着いた。`);
+      if (!this.needJoinHere()) await this.firstMeter(); // 仲間が加わる職場では、加わったあとに説明する
       return;
     }
     if (ev.id === 'room') { await say(this.lines(ev.text || [ev.label + 'だ。'])); return; }
@@ -900,7 +906,7 @@ class Game {
       }
     }
     if (S.skill && !s.skills.includes(S.skill)) {
-      s.skills.push(S.skill); const K = this.world.skills[S.skill];
+      s.skills.push(S.skill); const K = this.world.skills[S.skill]; if (S.skill === 'miyaburu' || (K.effect && K.effect.type === 'identify')) s.flags._regenJust = true; // すぐあとの戦いで、同じ説明をくり返さない
       await say([`${K.user === 'hero' ? s.name : this.world.memberNames[K.user] || K.user}は「${K.name}」を覚えた！`, K.desc].concat((S.skill === 'miyaburu' || (K.effect && K.effect.type === 'identify')) && s.skills.filter(x => x === 'miyaburu' || ((this.world.skills[x] || {}).effect || {}).type === 'identify').length === 1 ? [[G, `大事なことです。「再生」する魔物は、正体を見抜かないと、何回こうげきしても倒せません。戦いが始まったら、まず「とくぎ」→「${K.name}」を使いましょう！`]] : []));
     }
     const BL = S.boss && (this.chars.boss || {})[id];

@@ -23,9 +23,11 @@ export class Battle {
       await this.msg(prefix);
       if (E.look && !opt.revived && !((this.g.state.zukan[this.e.id] || {}).defeated)) await say(E.look);
       if (opt.revived && opt.reviveQ) await this.revivalTrial(opt.reviveQ);
-      if (!opt.tutorial) await this.teach('answer', '問題に答えるときのコツです。自信がないときは「迷ったけど決定」を選ぶと、あとで「にがて」でもう一度練習できます。「ヒント」（相談）は、主人公のMPを1使います。すばやく、ヒントなしで正解すると、会心の一撃や、こうげきをかわすことができます。');
+      const F = this.g.state.flags; if (!opt.tutorial) F.nBattle = (F.nBattle || 0) + 1;
+      if (!opt.tutorial && F.nBattle >= 2) await this.teach('answer', '問題に答えるときのコツです。自信がないときは「迷ったけど決定」を選ぶと、あとで「にがて」でもう一度練習できます。「ヒント」（相談）は、主人公のMPを1使います。すばやく、ヒントなしで正解すると、会心の一撃や、こうげきをかわすことができます。');
       if (E.boss && !opt.tutorial) await this.teach('boss', 'ボス戦です。ボスは「くずれた」ときしか、とどめをさせません。くずすには、ボスが「力を溜めている」ときの予告の問題に、次のターンで正しく答えること。くずれたら、こうげきのダメージは2倍です。ボス戦は、にげられません。');
-      if (this.e.regen > 0 && !opt.tutorial && !((this.g.state.zukan || {})[this.e.id] || {}).identified) { const nm = this.idSkill(); await say([[this.g.guide(), `${E.name}は「再生」する魔物です。正体を見抜かないと、何回こうげきしても倒せません！` + (nm ? `まず「とくぎ」→「${nm}」で、正体を見抜きましょう。` : '正体を見抜くとくぎを覚えてから、来ましょう。')]]); }
+      if (this.e.regen > 0 && !opt.tutorial && F._regenJust) F._regenJust = false; // 見立てを覚えたときに話したばかりなので、くり返さない
+      else if (this.e.regen > 0 && !opt.tutorial && !((this.g.state.zukan || {})[this.e.id] || {}).identified) { const nm = this.idSkill(); await say([[this.g.guide(), `${E.name}は「再生」する魔物です。正体を見抜かないと、何回こうげきしても倒せません！` + (nm ? `まず「とくぎ」→「${nm}」で、正体を見抜きましょう。` : '正体を見抜くとくぎを覚えてから、来ましょう。')]]); }
       this.weak = (E.boss || E.midboss) ? this.weakQs() : [];
       if (window.__log && (E.boss || E.midboss)) window.__log.push('weakpool:' + this.weak.length);
       if (this.weak.length) await say([[this.g.guide(), `気をつけて。この章で${this.g.state.name}さんが苦手だった問題も、ぶつけてくるみたい。`]]);
@@ -127,7 +129,7 @@ export class Battle {
   async command(m) {
     this.log.textContent = `${m.name}はどうする？`; this.refresh();
     while (true) {
-      const items = [{ label: 'たたかう', value: 'atk', note: '3択' }, { label: 'じゅもん', value: 'spell', note: '5択・MP2・2.2倍', disabled: m.mp < 2 }];
+      const items = [{ label: 'たたかう', value: 'atk', note: '3択' }, { label: 'じゅもん', value: 'spell', note: `${this.spellChoices()}択・MP2・2.2倍`, disabled: m.mp < 2 }];
       const users = this.alive().map(p => p.id);
       const isId = s => { const K = this.g.world.skills[s]; return s === 'miyaburu' || (K && K.effect && K.effect.type === 'identify'); };
       const sk = this.g.state.skills.filter(s => users.includes(this.g.world.skills[s].user) || (isId(s) && !this.e.identified)); // 見抜く技は、持ち主が倒れていても仲間が使える
@@ -250,12 +252,15 @@ export class Battle {
     await this.hit(m, mult, crit ? `すばやい正解！ ${m.name}の会心の一撃！` : (this.combo > 1 ? `${this.combo}連続正解！ ${m.name}のこうげき！` : null));
     return this.followUp(m);
   }
+  spellChoices() { // じゅもんで出る問題の選択肢の数（5択がまだ無いとき＝導入などは、状況の3択になる）
+    const e = this.e; return this.g.questions.some(q => q.kind === 'mcq5' && this.taught(q) && q.topic !== 'identify' && !q.call && q.pool !== 'mock' && (!e.subjects || e.subjects.includes(q.subject))) ? 5 : 3;
+  }
   async spell(m) {
     if (m.mp < 2) return this.msg('MPが足りない！', 600);
     m.mp -= 2; this.refresh();
     await this.msg(`${m.name}は知恵の呪文をとなえた！`, 500);
     const q = this.pickQ(['mcq5']) || this.pickQ(['situation']);
-    const r = await this.askQ(q, 'battle', '知恵の呪文：本番と同じ5択');
+    const r = await this.askQ(q, 'battle', q.choices.length >= 5 ? '知恵の呪文：本番と同じ5択' : `知恵の呪文：${q.choices.length}択`);
     if (!r.correct) { this.combo = 0; return this.msg('呪文は不発に終わった……。', 800); }
     this.combo = (this.combo || 0) + 1;
     await this.hit(m, 2.2, `呪文が炸裂した！`);
@@ -421,8 +426,8 @@ export class Battle {
     if (e.calls.length && (e.turn === 4 || (e.boss && e.turn === 7))) {
       const qs = e.calls.map(id => this.g.qById[id]).filter(Boolean); let cand = qs.filter(q => !e.used.has(q.id)); if (!cand.length) cand = qs;
       const q = pick(cand); if (q) { e.used.add(q.id); e.tele = { q, answered: false, ok: false, guard: false, call: true, ally: q.ally };
-      if (q) await this.teach('call', '仲間を呼ぶ予告です。次のターンの問題に正しく答えると、仲間は帰っていきます。まちがえると、仲間が加わって、こうげきが激しくなります。');
-        await say([[e.name + 'の仲間呼び', q.question]]); this.log.textContent = `${e.name}が仲間を呼んでいる！ 次のターン、問題に正しく答えれば仲間は帰る。`; return; }
+      if (q) await this.teach('call', '仲間を呼ぶ予告です。次のターンに自動で出る問題に正しく答えると、仲間は帰っていきます。まちがえると、仲間が加わって、こうげきが激しくなります。');
+        await say([[e.name + 'の仲間呼び', q.question]]); this.log.textContent = `${e.name}が仲間を呼んでいる！ 次のターンに自動で出る問題に正しく答えれば、仲間は帰る。`; return; }
     }
     // 予告するか
     const willTele = e.pool && e.pool.length && (e.teleRate >= 1 ? e.turn % 3 === 2 : Math.random() < e.teleRate) || (this.opt.tutorial && e.turn === 1);
@@ -433,13 +438,13 @@ export class Battle {
       const q = pick(cand); e.used.add(q.id); e.lastQ = q.id;
       e.tele = { q, answered: false, ok: false, guard: false };
       const QE = q.enemy && q.enemy !== e.id && ((this.g.world.enemies || {})[q.enemy] || {}).name; // 手下の台詞の問題は「〇〇の手口」と示す
-      await say([[e.name + 'の予告' + (QE ? `（${QE}の手口）` : ''), q.question], `${e.name}は力を溜めている！ 次のターンの問題に正しく答えれば、大技は不発になる。`]);
+      await say([[e.name + 'の予告' + (QE ? `（${QE}の手口）` : ''), q.question], `${e.name}は力を溜めている！ 次のターンに自動で出る問題に正しく答えれば、大技は不発になる。`]);
       if (e.boss) { // ボスが力を溜めたら、仲間が声をかける（仲間がみな倒れていても、同じことが画面の文でわかる）
         const hero = this.g.state.members.hero, mate = this.alive().find(x => x !== hero), tip = '正解してくずしたら、次のターンのこうげきが、とどめのチャンスです！';
         if (mate) await say([[mate.name, '来ます！ 次の問題が勝負です！ ' + tip]]);
         else await say(['（仲間はみな倒れている。次の問題が勝負だ！ ' + tip.replace('です！', 'だ！') + '）']);
       }
-      { const gn = this.guardSkill(); await this.teach('tele', '「力を溜めている」のは、大技の前ぶれです。次のターンの問題（たいさく）に正しく答えると、大技は不発になり、敵がくずれます。くずれた敵には、こうげきが2倍で当たります。' + (gn ? `予告が出ているあいだに、とくぎ「${gn}」を使っておくと、まちがえても大技のダメージが半分になります。` : '')); }
+      { const gn = this.guardSkill(); await this.teach('tele', '「力を溜めている」のは、大技の前ぶれです。次のターンに自動で出る問題に正しく答えると、大技は不発になり、敵がくずれます。くずれた敵には、こうげきが2倍で当たります。' + (gn ? `予告が出ているあいだに、とくぎ「${gn}」を使っておくと、まちがえても大技のダメージが半分になります。` : '')); }
       this.log.textContent = `${e.name}が力を溜めている！`; return;
     }
     const tgt = pick(this.alive());

@@ -7422,7 +7422,10 @@
    "big": 8,
    "pool": [
     "TUT-S01",
-    "TUT-S02"
+    "TUT-S02",
+    "TUT-S03",
+    "TUT-S04",
+    "TUT-S05"
    ],
    "weak": "衛生管理者の選任と試験のしくみ",
    "area": "tutorial",

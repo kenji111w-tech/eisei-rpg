@@ -1361,7 +1361,7 @@ def en(name, hp, atk, df, exp, gold, regen, tele, big, pool, weak, area, art, bo
     if boss: d['boss'] = True
     return d
 ENEMIES = {
-    'tsukare': en('ツカレ・ゴースト', 14, 6, 1, 6, 5, 0, .2, 8, ['TUT-S01', 'TUT-S02'], '衛生管理者の選任と試験のしくみ', 'tutorial', None),
+    'tsukare': en('ツカレ・ゴースト', 14, 6, 1, 6, 5, 0, .2, 8, ['TUT-S01', 'TUT-S02', 'TUT-S03', 'TUT-S04', 'TUT-S05'], '衛生管理者の選任と試験のしくみ', 'tutorial', None),
     'hemato': en('ヘマト・スライム', 56, 9, 3, 30, 30, 10, 2, 14, ['S1-S01', 'S1-S02', 'S1-S03', 'S1-S04'], '血液の成分（赤血球・白血球・血小板・血漿）', 'S1', None),
     'shinzou': en('ドウキ・ドラム', 62, 10, 3, 34, 32, 10, 2, 15, ['S1-S05', 'S1-S06', 'S1-S07', 'S1-S08'], '心臓の部屋と血液の流れ（体循環・肺循環）', 'S1', None),
     'mumeneki': en('ムメンエキ・ゴースト', 66, 10, 4, 36, 34, 11, 2, 15, ['S1-S09', 'S1-S10', 'S1-S11', 'S1-S12'], '抗原と抗体、体液性免疫と細胞性免疫', 'S1', None),

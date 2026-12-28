@@ -210,7 +210,9 @@ export class Battle {
       if (w.length) { const q = pick(w); this.e.used.add(q.id); return q; }
     }
     const e = this.e, all = this.g.questions.filter(q => kinds.includes(q.kind) && this.taught(q) && q.topic !== 'identify' && !q.call && q.pool !== 'mock' && (!e.subjects || e.subjects.includes(q.subject)));
-    let cand = all.filter(q => !e.used.has(q.id)); if (!cand.length) cand = all.filter(q => !(e.tele && e.tele.q === q)); if (!cand.length) cand = all; // 予告中の問題は、ほかの問いに出さない
+    let cand = all.filter(q => !e.used.has(q.id));
+    if (!cand.length && all.length) { e.used = new Set([e.tele && e.tele.q && e.tele.q.id, e.lastQ].filter(Boolean)); cand = all.filter(q => !e.used.has(q.id)); } // 全部出たら、ひと回りしてから同じ問題を出す（予告中の問題は、ほかの問いに出さない）
+    if (!cand.length) cand = all;
     { const own = cand.filter(q => q.kind !== 'situation' || q.enemy === e.id); if (own.length) cand = own; } // 状況問題は魔物の台詞の話なので、いま戦っている魔物の問題だけにする
     const area = cand.filter(q => q.town === e.area), pref = prefer ? cand.filter(prefer) : [];
     if ((this.opt.focusUnseen || this.g.state.flags['focus_' + e.area]) && !this.g.state.cleared[e.area + '-boss'] && Math.random() < .85) { // 特訓：まだ出会っていない問題を中心に
@@ -219,7 +221,7 @@ export class Battle {
     }
     const due = cand.filter(q => Learn.isDue(q.knowledge_id)); // 復習の時期が来た知識を、半分くらいの確率で優先して出す
     const q = pick(pref.length ? pref : due.length && Math.random() < .5 ? due : area.length && Math.random() < .75 ? area : cand) || pick(this.g.questions.filter(x => x.town === 'V0'));
-    if (q) e.used.add(q.id); return q;
+    if (q) e.used.add(q.id); if (q) e.lastQ = q.id; return q;
   }
   three(q) { // 5択を、正解＋まちがい2つの3択にする（たたかう・受け流し用）
     if (q.choices.length <= 3) return q;
@@ -410,9 +412,9 @@ export class Battle {
     const willTele = e.pool && e.pool.length && (e.teleRate >= 1 ? e.turn % 3 === 2 : Math.random() < e.teleRate) || (this.opt.tutorial && e.turn === 1);
     if (willTele) {
       const qs = e.pool.map(id => this.g.qById[id]).filter(Boolean);
-      let cand = qs.filter(q => !e.used.has(q.id)); if (!cand.length) cand = qs;
+      let cand = qs.filter(q => !e.used.has(q.id)); if (!cand.length) { qs.forEach(q => q.id !== e.lastQ && e.used.delete(q.id)); cand = qs.filter(q => q.id !== e.lastQ); if (!cand.length) cand = qs; } // 予告の問題も、ひと回りするまで同じものを出さない
       { const own = cand.filter(q => !q.enemy || q.enemy === e.id); if (own.length && Math.random() < .7) cand = own; } // 自分の台詞の問題を多めに
-      const q = pick(cand); e.used.add(q.id);
+      const q = pick(cand); e.used.add(q.id); e.lastQ = q.id;
       e.tele = { q, answered: false, ok: false, guard: false };
       const QE = q.enemy && q.enemy !== e.id && ((this.g.world.enemies || {})[q.enemy] || {}).name; // 手下の台詞の問題は「〇〇の手口」と示す
       await say([[e.name + 'の予告' + (QE ? `（${QE}の手口）` : ''), q.question], `${e.name}は力を溜めている！ 次のターンの問題に正しく答えれば、大技は不発になる。`]);

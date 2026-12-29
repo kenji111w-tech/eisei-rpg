@@ -15,7 +15,7 @@ const canvasTex = (w, h, draw, rep) => { const c = document.createElement('canva
 const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0], ul: [-1, -1], ur: [1, -1], dl: [-1, 1], dr: [1, 1] };
 export function dir8(dx, dy) { const a = Math.atan2(dy, dx), k = ((Math.round(a / (Math.PI / 4)) % 8) + 8) % 8; return ['right', 'dr', 'down', 'dl', 'left', 'ul', 'up', 'ur'][k]; }
 const FACE = { ul: 'left', dl: 'left', ur: 'right', dr: 'right' };
-const STEP_MS = 200;
+const STEP_MS = 160; // 1マス歩く時間（12-30：少し速く）
 
 function charTexture(look, dir, fr = 0) {
   let c;
@@ -66,8 +66,10 @@ export class Field3D {
     this.bindSwipe();
   }
   resize() {
-    const w = Math.min(this.cv.parentElement.clientWidth || 390, 480), h = Math.round(w * 1.0);
-    this.renderer.setSize(w, h); this.camera.aspect = w / h; this.camera.updateProjectionMatrix();
+    const w = Math.min(this.cv.parentElement.clientWidth || 390, 480), h = Math.max(w, Math.min(Math.round(w * 1.35), (innerHeight || 844) - 250)); // 縦長のスマホでは地図を縦に広く（下の操作の場所を少しつめる）
+    this.renderer.setSize(w, h); this.camera.aspect = w / h;
+    if (!this.fov0) this.fov0 = this.camera.fov; this.camera.fov = 2 * Math.atan(Math.tan(this.fov0 * Math.PI / 360) * h / w) * 180 / Math.PI; // 縦に広げても、横に見える広さは変えない
+    this.camera.updateProjectionMatrix();
   }
   tex(look, dir, fr = 0) { const k = look + ':' + dir + ':' + fr; return this.texCache[k] || (this.texCache[k] = charTexture(look, dir, fr)); }
   tile(x, y) { const r = this.map.tiles[y]; return r ? (r[x] || '#') : '#'; }
@@ -538,7 +540,7 @@ export class Field3D {
     const night = this.hooks.isNight && this.hooks.isNight(); this.night = night;
     if (this.map.dungeon && this.map.theme !== 'pass') { this.hemi.intensity = .8; this.sun.intensity = 1.3; this.sun.color.set(0xd8d0ff); this.scene.background.set(0x14121a); this.scene.fog.color.set(0x14121a); this.scene.fog.near = 20; this.scene.fog.far = 38; return; }
     if (this.indoor && this.indoor !== 'roof') { const off = this.indoor !== 'factory'; this.hemi.color.set(0xffffff); this.hemi.groundColor.set(off ? 0x8a8a8a : 0x707070); this.hemi.intensity = 1.35; this.sun.intensity = 1.6; this.sun.color.set(off ? 0xfff6ea : 0xf0f4ff); const bg = off ? 0xdcd8d0 : 0x5a6068; this.scene.background.set(bg); this.scene.fog.color.set(bg); this.scene.fog.near = 22; this.scene.fog.far = 50; (this.windows || []).forEach(w => w.material.emissive.set(0x000000)); return; }
-    this.hemi.intensity = night ? .35 : 1.1; this.sun.intensity = night ? .25 : 2.2; this.sun.color.set(night ? 0x8aa0ff : 0xfff2d8);
+    this.hemi.intensity = night ? .7 : 1.1; this.sun.intensity = night ? .6 : 2.2; // 夜も地図が見えるくらいの明るさに（12-30） this.sun.color.set(night ? 0x8aa0ff : 0xfff2d8);
     this.scene.background.set(night ? 0x0c1430 : 0x9ccfff); this.scene.fog.color.set(night ? 0x0c1430 : 0x9ccfff);
     if (this.hd && !night) { // 昼：少し暖かい光と、遠くがかすむ空気
       this.hemi.color.set(0xd8ecff); this.hemi.groundColor.set(0x6a7a48); this.hemi.intensity = 1.0; this.sun.intensity = 2.5; this.sun.color.set(0xffe6c2);
@@ -598,6 +600,12 @@ export class Field3D {
   }
   // 目の前の相手や建物を調べる。nearby のときは、まわり8マスにいる相手にも向きを変えて話しかける
   target(dx, dy) { const n = this.npcAt(this.x + dx, this.y + dy); if (n) return { n }; const ev = this.eventAt(this.x + dx, this.y + dy); return ev && ev.type === 'building' ? { ev } : null; }
+  focusKind() { // 「しらべる／はなす」ボタンで今できること（action と同じ探し方）：'talk' 人と話せる・'look' 建物などを調べられる・'' 何もない
+    if (this.busy || this.anim) return this._focus || '';
+    let t = this.target(...DIRS[this.dir]);
+    if (!t) for (const d of ['up', 'down', 'left', 'right', 'ul', 'ur', 'dl', 'dr']) { t = this.target(...DIRS[d]); if (t) break; }
+    return !t ? '' : t.n ? 'talk' : 'look';
+  }
   async action(nearby = false) {
     if (this.busy || this.anim) return false;
     let [dx, dy] = DIRS[this.dir], t = this.target(dx, dy);
@@ -615,6 +623,7 @@ export class Field3D {
     const now = performance.now(), t = now / 1000, dt = Math.min(.05, (now - this.lastT) / 1000); this.lastT = now;
     this.perf(dt);
     if (this.anim && now - this.anim.t0 >= STEP_MS) { this.anim = null; this.arrive(); }
+    if (!this._focusT || now - this._focusT > 150) { this._focusT = now; const k = this.focusKind(); if (k !== this._focus) { this._focus = k; this.hooks.onFocus && this.hooks.onFocus(k); } }
     (this.exitMarks || []).forEach(m => { const k = Math.sin(now / 300); m.ar.position.y = .9 + k * .12; m.ring.material.opacity = .55 + k * .25; });
     let hx = this.x, hy = this.y, walking = 0;
     if (this.anim) { const k = Math.min(1, (now - this.anim.t0) / STEP_MS); hx = this.anim.fx + (this.x - this.anim.fx) * k; hy = this.anim.fy + (this.y - this.anim.fy) * k; walking = 1; this.px = this.x; this.py = this.y; }

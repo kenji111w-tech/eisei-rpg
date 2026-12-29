@@ -229,3 +229,15 @@ textarea.inp { height: 160px; }
 .stlabel.train { border-color: #ff8a1a; }
 .stlabel.train small { color: #ffb36a; }
 .stlabel.below small::before { content: '▲ '; }
+
+/* 12-30 スマホで地図を広く見せる */
+.msg { min-height: 0; font-size: 16px; line-height: 1.5; padding: 9px 12px 10px; } /* 会話の窓を小さく（地図と人物が見えるように） */
+.msg .who { font-size: 13px; margin-bottom: 0; }
+#pad { min-height: 150px; padding: 8px 18px; }
+.stick { width: 140px; height: 140px; } .stick-ring { inset: 18px; } .knob { width: 60px; height: 60px; margin: -30px 0 0 -30px; }
+.dpad { transform: scale(.85); transform-origin: left center; }
+.abtns button { width: 104px; height: 56px; }
+#btnA { opacity: .7; transition: opacity .2s, box-shadow .2s; }
+#btnA.ready { opacity: 1; box-shadow: 0 0 0 3px rgba(255,215,106,.55), 0 0 14px rgba(255,215,106,.6); font-size: 17px; } /* 目の前に人や物があるときだけ光る */
+.titlemenu .item.primary { min-height: 68px; font-size: 21px; font-weight: bold; background: linear-gradient(#5a3a10, #3a2408); border: 2px solid #ffd76a; box-shadow: 0 0 12px rgba(255,215,106,.45); }
+.titlemenu .item.primary .note { color: #ffe9b0; }

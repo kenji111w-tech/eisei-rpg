@@ -31,8 +31,12 @@ for k in stages:
     at[k] = taught
 def used(t):
     t = YOMI.sub('', t); found = []
-    for v in VOCAB:  # 長い語から。ふくまれる短い語は、長い語で数えたら外す
-        if v in t and not any(v in f for f in found): found.append(v)
+    for v in sorted(STOP, key=len, reverse=True): t = t.replace(v, '＊')  # ふつうの言葉は先に消す（「家庭裁判所」の中の「裁判所」などを数えない）
+    i = 0  # 前から順に、その位置で始まるいちばん長い語を取る（「登記名義」は「登記」と読み、「記名」とは数えない）
+    while i < len(t):
+        v = next((v for v in VOCAB if t.startswith(v, i)), None)
+        if v: (found.append(v) if v not in found else None); i += len(v)
+        else: i += 1
     return found
 problems = []
 for q in Q:
